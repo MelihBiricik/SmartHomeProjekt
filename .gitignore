@@ -14,3 +14,10 @@ coverage/
 out/
 next-env.d.ts
 *.tsbuildinfo
+
+# Local data and databases
+/data/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
