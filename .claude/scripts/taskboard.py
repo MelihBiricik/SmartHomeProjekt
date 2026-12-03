@@ -10,9 +10,10 @@ Usage:
   taskboard.py move <n> "<Backlog|To Do|In progress|Done>"
   taskboard.py label <n> <label> [--remove]
   taskboard.py comment <n> "<text>"
-  taskboard.py branch <n>                             # create/switch to feature/<n>-<slug> from up-to-date main
+  taskboard.py base                                   # print the base branch (BASE_BRANCH) PRs go into
+  taskboard.py branch <n>                             # create/switch to feature/<n>-<slug> from the up-to-date base branch
   taskboard.py pr <n> "<commit subject>" [--body B]   # commit all changes, push, open PR "Closes #n"
-  taskboard.py merge <n>                              # squash-merge the issue's PR, delete branch, back to main, card -> Done
+  taskboard.py merge <n>                              # squash-merge the issue's PR, delete branch, back to the base branch, card -> Done
 
 Project and field IDs are looked up with `gh project view/field-list` (cached per run).
 """
@@ -28,6 +29,9 @@ import time
 REPO = "MelihBiricik/SmartHomeProjekt"
 OWNER = "MelihBiricik"
 PROJECT_NUM = "7"
+# Branch that issue branches start from and PRs merge into. "rewrite/nextjs" until #23 merges the
+# Next.js rewrite; then set it back to "main".
+BASE_BRANCH = "rewrite/nextjs"
 BOARD_FIELDS = ("Status", "Priority", "Size")
 LABELS = {"needs-design": ("d93f0b", "Needs a design decision by Claude/the user before coding")}
 NEVER_COMMIT = (".claude/settings.local.json", ".env", ".DS_Store", ".pem", ".key", ".p12", "id_rsa", "id_ed25519")
@@ -194,6 +198,10 @@ def cmd_comment(a):
     print(run("gh", "issue", "comment", str(a.n), "-R", REPO, "--body", a.text))
 
 
+def cmd_base(_a):
+    print(BASE_BRANCH)
+
+
 def branch_name(n: int) -> str:
     return f"feature/{n}-{slug(issue(n)['title'])}"
 
@@ -205,7 +213,7 @@ def cmd_branch(a):
         return
     if run("git", "status", "--porcelain"):
         sys.exit("taskboard: working tree not clean — commit or stash before starting a task")
-    run("git", "checkout", "main")
+    run("git", "checkout", BASE_BRANCH)
     run("git", "pull", "--ff-only")
     if run("git", "branch", "--list", name):
         run("git", "checkout", name)
@@ -237,7 +245,7 @@ def cmd_pr(a):
         print(existing)
         return
     body = f"{a.body or a.subject}\n\nCloses #{a.n}\n\n{PR_FOOTER}"
-    print(run("gh", "pr", "create", "-R", REPO, "--head", name, "--base", "main", "--title", a.subject, "--body", body))
+    print(run("gh", "pr", "create", "-R", REPO, "--head", name, "--base", BASE_BRANCH, "--title", a.subject, "--body", body))
 
 
 def cmd_merge(a):
@@ -249,10 +257,12 @@ def cmd_merge(a):
     title = re.sub(r"^(WIP:\s*)+", "", title)  # a PR that recovered from the Fail path keeps a clean title
     run("gh", "pr", "edit", pr, "-R", REPO, "--title", title)
     run("gh", "pr", "merge", pr, "-R", REPO, "--squash", "--delete-branch", "--subject", f"{title} (#{pr})")
-    run("git", "checkout", "main")
+    run("git", "checkout", BASE_BRANCH)
     run("git", "pull", "--ff-only")
     run("git", "branch", "-D", name, check=False)
     run("git", "fetch", "--prune", check=False)  # drop stale origin/<branch> refs deleted by the merge
+    if BASE_BRANCH != "main":  # "Closes #n" only fires for PRs into the default branch
+        run("gh", "issue", "close", str(a.n), "-R", REPO, "--reason", "completed", check=False)
     set_field(item_for(a.n)["id"], "Status", "Done")
     print(f"PR #{pr} merged, #{a.n} -> Done")
 
@@ -273,6 +283,7 @@ def main():
     x = s.add_parser("label"); x.add_argument("n", type=int); x.add_argument("label")
     x.add_argument("--remove", action="store_true"); x.set_defaults(f=cmd_label)
     x = s.add_parser("comment"); x.add_argument("n", type=int); x.add_argument("text"); x.set_defaults(f=cmd_comment)
+    s.add_parser("base").set_defaults(f=cmd_base)
     x = s.add_parser("branch"); x.add_argument("n", type=int); x.set_defaults(f=cmd_branch)
     x = s.add_parser("pr"); x.add_argument("n", type=int); x.add_argument("subject")
     x.add_argument("--body"); x.set_defaults(f=cmd_pr)

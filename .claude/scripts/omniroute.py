@@ -3,7 +3,7 @@
 
 Usage:
   .claude/scripts/omniroute.py "<task>" [file ...]
-  .claude/scripts/omniroute.py --apply "<task>" [file ...]   # write the returned files (public/, tests/, root server/config files)
+  .claude/scripts/omniroute.py --apply "<task>" [file ...]   # write the returned files (src/, messages/, scripts/, drizzle/, .github/, root config files)
   .claude/scripts/omniroute.py --apply --out <path> "<task>" [file ...]
         # one target file: also accepts an answer without the '=== FILE:' header (single code block)
   .claude/scripts/omniroute.py --region <path>:<start>-<end> "<task>" [context ...]
@@ -31,23 +31,27 @@ KEY = os.environ.get("OMNIROUTE_API_KEY", "")
 MODELS = [m.strip() for m in os.environ.get("OMNIROUTE_MODEL", "").split(",") if m.strip()]
 
 SYSTEM = (
-    "You are an expert JavaScript developer working on 'ITSol SmartHome', a school project website: "
-    "Node.js 18+ with Express 4 and mysql2/promise on the server (CommonJS: require/module.exports, NOT ES "
-    "modules), and a vanilla JS frontend in public/ (classic <script> files, no modules, no framework, no "
-    "bundler, NO CDN or external libraries; charts use the own SVG renderer MiniChart in public/js/minichart.js). "
-    "Database SmartHomeDB2 (MySQL): Raum(RaumID, Name), Sensor(SensorID, Typ, RaumID), Messwerte(MesswerteID, "
-    "Zeitpunkt, Temperatur, Luftfeuchtigkeit, Luftdruck, SensorID). "
-    "CODE IS GERMAN: identifiers, comments and UI texts (ae/oe/ue/ss in identifiers and comments, umlauts are "
-    "fine in UI strings), e.g. ladeRaeume, zeigeToast, erstelleApp. Prices in Euro and dates in German format "
-    "via the helpers in public/js/common.js (formatEuro, formatDatumZeit). "
-    "Routes live in app.js inside erstelleApp(pool); the pool is injected, so never create a pool there. "
-    "Every SQL value goes through '?' placeholders with a params array, never string concatenation; clamp and "
-    "parseInt query parameters like the existing routes; errors go through dbError(res, err). "
-    "Tests use Vitest + supertest with a fake pool (import { describe, it, expect, vi } from 'vitest'; "
-    "import request from 'supertest'; import { erstelleApp } from '../app.js'). "
+    "You are an expert TypeScript developer working on 'ITSol SmartHome', a school project website: "
+    "Next.js 16 App Router with TypeScript strict (noUncheckedIndexedAccess), React 19, SQLite through "
+    "better-sqlite3 + Drizzle ORM, zod for every input, next-intl for German/English UI, Auth.js for login. "
+    "Localhost only. Layout: src/app/ (pages, route handlers src/app/api/**/route.ts), src/components/, "
+    "src/lib/ (queries.ts, api-error.ts, env.ts, format helpers), src/db/ (schema.ts, client.ts with "
+    "createDb(path) and getDb()), messages/de.json + messages/en.json, scripts/ (tsx scripts). "
+    "IDENTIFIERS AND COMMENTS ARE ENGLISH (camelCase functions, PascalCase components/types). "
+    "UI TEXT NEVER IN CODE: every visible string is a next-intl key that exists in BOTH messages/de.json and "
+    "messages/en.json. Numbers, dates and Euro prices through the locale-aware helpers in src/lib. "
+    "Route handlers stay thin: parse query/body with a zod schema (coerce, default, min/max clamp; invalid "
+    "input -> 400), call a query function from src/lib that takes the db as its first parameter, return "
+    "NextResponse.json; catch errors with apiError(err) (logs details server-side, returns {error, code}). "
+    "Database access only with the Drizzle query builder; the sql`` tag only with bound values, never "
+    "sql.raw or string concatenation with input. Read configuration only through src/lib/env.ts, never "
+    "process.env elsewhere. No dangerouslySetInnerHTML, no CDN, no chart library (charts are own SVG React "
+    "components). Prefer Server Components; 'use client' only where state or effects are needed. "
+    "Tests: Vitest, next to the code as *.test.ts, with createDb(':memory:') and route handlers called "
+    "directly with new Request(...); assert the response body and the DB state. "
     "Style: double quotes, semicolons, 2-space indent, printWidth 100. Small functions with names that say "
-    "what they do, no magic numbers (named constants), no copied code, no dead code, no TODOs, no console.log "
-    "(console.error for DB errors and console.warn in the browser are allowed). "
+    "what they do, no magic numbers (named constants), no copied code, no dead code, no TODOs, no "
+    "console.log (console.error on the server and console.warn in the browser are allowed), no 'any'. "
     "Follow the style of the files you are given. "
     "You have NO tools and cannot read files: everything you need is in this message, so answer with code "
     "right away. "
@@ -65,9 +69,9 @@ FORMAT_REGION = (
     "```\n    get a() { return 1; }\n}\n```\nrequest 'add getter b' -> reply\n"
     "```js\n    get a() { return 1; }\n\n    get b() { return 2; }\n}\n```"
 )
-WRITE_ROOTS = ("public", "tests")
-WRITE_FILES = ("app.js", "server.js", "seed.js", "smartHomeNeue.sql", "README.md", "package.json",
-               "eslint.config.mjs", "vitest.config.mjs")
+WRITE_ROOTS = ("src", "messages", "scripts", "drizzle", ".github")
+WRITE_FILES = ("README.md", "package.json", "next.config.ts", "drizzle.config.ts", "tsconfig.json",
+               "eslint.config.mjs", "vitest.config.mts")
 SPEC_RE = re.compile(r"^(.+?):(\d+)-(\d+)$")
 
 
@@ -243,6 +247,8 @@ def readable(path: str) -> bool:
 def writable(path: str) -> str | None:
     """Real path if the file lies under an allowed directory or is an allowed root file, else None."""
     real = os.path.realpath(path)
+    if SECRET_RE.search(real):
+        return None
     for root in WRITE_ROOTS:
         if real.startswith(os.path.realpath(root) + os.sep):
             return real
