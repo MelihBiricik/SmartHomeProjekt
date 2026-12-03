@@ -1,0 +1,9 @@
+:root {
+  --color-primary: #026773;
+  --color-primary-dark: #024959;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}

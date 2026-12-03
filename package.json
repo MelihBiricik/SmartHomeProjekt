@@ -1,27 +1,36 @@
 {
   "name": "itsol-smarthome-web",
   "version": "1.0.0",
-  "description": "ITSol SmartHome - Website mit WebShop und Live-Dashboard (Projekt SmartHome)",
-  "main": "server.js",
+  "description": "ITSol SmartHome - Website mit WebShop und Live-Dashboard (Next.js)",
   "scripts": {
-    "start": "node server.js",
-    "seed": "node seed.js",
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1",
+    "lint": "eslint . && prettier --check \"**/*.{ts,tsx,js,mjs,json,css}\"",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint . && prettier --check \"**/*.{js,mjs,html,css}\"",
-    "format": "prettier --write \"**/*.{js,mjs,html,css}\""
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,css}\"",
+    "legacy:start": "node server.js",
+    "legacy:seed": "node seed.js"
   },
   "dependencies": {
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
-    "mysql2": "^3.11.0"
+    "mysql2": "^3.11.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.16.0",
-    "globals": "^17.15.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
     "prettier": "^3.10.2",
-    "supertest": "^7.3.2",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.2"
-  }
+  },
+  "private": true
 }
