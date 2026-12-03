@@ -7,10 +7,12 @@ Website in Deutsch, Farbthema **#026773 / #024959**, Preise in Euro, Datum/Uhrze
 
 ```
 smarthome-web/
-├── server.js            Express-Server + MySQL-API
+├── server.js            Startpunkt: DB-Pool anlegen + Server starten
+├── app.js               Express-App: API-Routen + statische Dateien (erstelleApp(pool))
 ├── seed.js              Testdaten-Generator (7 Tage Messwerte)
 ├── .env.example         Vorlage für die DB-Zugangsdaten
 ├── package.json
+├── tests/               API-Tests (Vitest + supertest, ohne echte Datenbank)
 └── public/
     ├── index.html       Startseite
     ├── shop.html        WebShop (Produktreihe SmartHome)
@@ -45,6 +47,14 @@ npm start
 ```
 
 Danach im Browser öffnen: **http://localhost:3000**
+
+## Prüfen (Lint + Tests)
+
+```bash
+npm run lint     # ESLint + Prettier-Check
+npm test         # API-Tests mit Fake-Datenbank (kein MySQL nötig)
+npm run format   # Code automatisch formatieren
+```
 
 ## API-Endpunkte (für das Dashboard)
 

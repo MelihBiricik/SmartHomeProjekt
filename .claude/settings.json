@@ -1,0 +1,42 @@
+{
+  "env": {
+    "OMNIROUTE_BASE_URL": "http://localhost:20128/v1",
+    "OMNIROUTE_MODEL": "cfp/deepseek-ai/deepseek-v4-flash-0731,cfp/moonshotai/kimi-k2.7-code,cfp/zai-org/glm-5.2"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python3 .claude/scripts/omniroute.py:*)",
+      "Bash(python3 .claude/scripts/taskboard.py list:*)",
+      "Bash(python3 .claude/scripts/taskboard.py next:*)",
+      "Bash(python3 .claude/scripts/taskboard.py show:*)",
+      "Bash(.claude/scripts/check.sh:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run lint:*)",
+      "Bash(npx prettier --write:*)",
+      "Bash(gh issue list:*)",
+      "Bash(gh issue view:*)",
+      "Bash(gh project item-list:*)",
+      "Bash(gh project field-list:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./.claude/settings.local.json)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(~/.ssh/**)",
+      "Read(~/.config/gh/**)",
+      "Bash(cat .env:*)",
+      "Bash(cat .claude/settings.local.json:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(gh repo edit:*)",
+      "Bash(gh repo delete:*)",
+      "Bash(gh secret:*)",
+      "Bash(gh auth token:*)"
+    ]
+  }
+}
