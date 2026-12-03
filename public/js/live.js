@@ -19,9 +19,15 @@ let letzteLiveDaten = null;
 
 const $ = (id) => document.getElementById(id);
 const de = (n, stellen = 1) =>
-  Number(n).toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
+  Number(n).toLocaleString("de-DE", {
+    minimumFractionDigits: stellen,
+    maximumFractionDigits: stellen,
+  });
 const esc = (s) =>
-  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  String(s ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
 
 // ---------- Status-Anzeige ----------
 function setzeStatus(ok) {
@@ -51,20 +57,26 @@ async function ladeKacheln() {
   if (!res.ok) throw new Error("DB offline");
   const daten = await res.json();
 
-  $("kachelRaster").innerHTML = daten.map((d) => {
-    if (!d.Zeitpunkt) {
-      return `
+  $("kachelRaster").innerHTML =
+    daten
+      .map((d) => {
+        if (!d.Zeitpunkt) {
+          return `
     <div class="kachel kachel-leer">
       <div class="raum"><span class="puls" style="background: var(--text-gedimmt); animation: none;"></span> ${esc(d.RaumName) || "Ohne Raum"}</div>
       <div class="zeit">${d.SensorID ? `Sensor ${esc(d.SensorID)} – noch keine Messwerte` : "Kein Sensor zugeordnet"}</div>
       <div class="werte"><div class="wert">–<small>Keine Daten</small></div></div>
     </div>`;
-    }
-    return `
+        }
+        return `
     <div class="kachel">
       <div class="raum"><span class="puls" style="background: var(--gruen);"></span> ${esc(d.RaumName) || "Ohne Raum"}</div>
       <div class="zeit">${new Date(d.Zeitpunkt).toLocaleString("de-DE", {
-        day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
       })} Uhr</div>
       <div class="werte">
         <div class="wert">${de(d.Temperatur)} °C<small>Temperatur</small></div>
@@ -72,7 +84,9 @@ async function ladeKacheln() {
         <div class="wert">${de(d.Luftdruck, 0)} hPa<small>Druck</small></div>
       </div>
     </div>`;
-  }).join("") || '<p style="color: var(--text-gedimmt);">Noch keine Messwerte in der Datenbank.</p>';
+      })
+      .join("") ||
+    '<p style="color: var(--text-gedimmt);">Noch keine Messwerte in der Datenbank.</p>';
 }
 
 // ---------- Rohdaten → Datasets je Raum ----------
@@ -86,7 +100,9 @@ function baueDatasets(daten, feld) {
   return Object.entries(gruppen)
     .sort((a, b) => a[0].localeCompare(b[0], "de"))
     .map(([raum, points], i) => ({
-      label: raum, color: RAUM_FARBEN[i % RAUM_FARBEN.length], points,
+      label: raum,
+      color: RAUM_FARBEN[i % RAUM_FARBEN.length],
+      points,
     }));
 }
 
@@ -95,7 +111,10 @@ function zeichneDiagramm() {
   const sets = baueDatasets(letzteLiveDaten, aktuellesFeld);
   MiniChart.legende($("legende"), sets);
   MiniChart.zeichne($("chartLive"), sets, {
-    einheit: aktuelleEinheit, yStellen: aktuelleStellen, titel: aktuellesFeld, punkte: true,
+    einheit: aktuelleEinheit,
+    yStellen: aktuelleStellen,
+    titel: aktuellesFeld,
+    punkte: true,
   });
   $("diagrammEinheit").textContent = `${aktuelleEinheit} · nach Raum · jeder Punkt = eine Messung`;
 }
@@ -109,7 +128,11 @@ async function ladeDiagramm() {
   zeichneDiagramm();
 
   // Info-Zeile: Anzahl Messpunkte + Zeitpunkt der letzten Aktualisierung
-  const jetzt = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const jetzt = new Date().toLocaleTimeString("de-DE", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
   $("liveInfo").innerHTML =
     `Aktualisierung alle 5&nbsp;Sekunden · <b>${letzteLiveDaten.length.toLocaleString("de-DE")}</b> Messpunkte im Fenster · zuletzt ${jetzt} Uhr`;
 }

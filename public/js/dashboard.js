@@ -10,10 +10,16 @@ const RAUM_FARBEN = ["#026773", "#e8a33d", "#024959", "#5aa9b2", "#c0708a", "#6b
 let refreshTimer = null;
 const $ = (id) => document.getElementById(id);
 const de = (n, stellen = 1) =>
-  Number(n).toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
+  Number(n).toLocaleString("de-DE", {
+    minimumFractionDigits: stellen,
+    maximumFractionDigits: stellen,
+  });
 // HTML-Sonderzeichen entschaerfen (Raumnamen kommen aus der DB → kein rohes HTML einfuegen)
 const esc = (s) =>
-  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  String(s ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
 
 // ---------- Status-Anzeige ----------
 function setzeStatus(ok) {
@@ -52,21 +58,27 @@ async function ladeKacheln() {
   const raumId = $("raumFilter").value;
   const gefiltert = raumId ? daten.filter((d) => String(d.RaumID) === raumId) : daten;
 
-  $("kachelRaster").innerHTML = gefiltert.map((d) => {
-    // Raum ohne Sensor oder ohne Messwerte → graue "Keine Daten"-Kachel
-    if (!d.Zeitpunkt) {
-      return `
+  $("kachelRaster").innerHTML =
+    gefiltert
+      .map((d) => {
+        // Raum ohne Sensor oder ohne Messwerte → graue "Keine Daten"-Kachel
+        if (!d.Zeitpunkt) {
+          return `
     <div class="kachel kachel-leer">
       <div class="raum"><span class="puls" style="background: var(--text-gedimmt); animation: none;"></span> ${esc(d.RaumName) || "Ohne Raum"}</div>
       <div class="zeit">${d.SensorID ? `Sensor ${esc(d.SensorID)} – noch keine Messwerte` : "Kein Sensor zugeordnet"}</div>
       <div class="werte"><div class="wert">–<small>Keine Daten</small></div></div>
     </div>`;
-    }
-    return `
+        }
+        return `
     <div class="kachel">
       <div class="raum"><span class="puls" style="background: var(--gruen);"></span> ${esc(d.RaumName) || "Ohne Raum"}</div>
       <div class="zeit">${new Date(d.Zeitpunkt).toLocaleString("de-DE", {
-        day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
       })} Uhr</div>
       <div class="werte">
         <div class="wert">${de(d.Temperatur)} °C<small>Temperatur</small></div>
@@ -74,7 +86,9 @@ async function ladeKacheln() {
         <div class="wert">${de(d.Luftdruck, 0)} hPa<small>Druck</small></div>
       </div>
     </div>`;
-  }).join("") || '<p style="color: var(--text-gedimmt);">Noch keine Messwerte in der Datenbank.</p>';
+      })
+      .join("") ||
+    '<p style="color: var(--text-gedimmt);">Noch keine Messwerte in der Datenbank.</p>';
 }
 
 // ---------- Statistik ----------
@@ -84,7 +98,10 @@ async function ladeStatistik() {
   const res = await fetch(`/api/statistik?stunden=${stunden}${raumId ? "&raumId=" + raumId : ""}`);
   if (!res.ok) throw new Error("DB offline");
   const s = await res.json();
-  if (!s || !s.Anzahl) { $("statistikZeile").innerHTML = ""; return; }
+  if (!s || !s.Anzahl) {
+    $("statistikZeile").innerHTML = "";
+    return;
+  }
 
   $("statistikZeile").innerHTML = `
     <div class="stat">Temperatur&nbsp; Min <b>${de(s.TempMin)}</b> · Ø <b>${de(s.TempAvg)}</b> · Max <b>${de(s.TempMax)}</b> °C</div>
@@ -107,7 +124,9 @@ function baueDatasets(daten, feld) {
   return Object.entries(gruppen)
     .sort((a, b) => a[0].localeCompare(b[0], "de"))
     .map(([raum, points], i) => ({
-      label: raum, color: RAUM_FARBEN[i % RAUM_FARBEN.length], points,
+      label: raum,
+      color: RAUM_FARBEN[i % RAUM_FARBEN.length],
+      points,
     }));
 }
 
@@ -115,14 +134,24 @@ function zeichneDiagramme(daten) {
   const tempSets = baueDatasets(daten, "Temperatur");
   MiniChart.legende($("legendeTemp"), tempSets);
   MiniChart.zeichne($("chartTemp"), tempSets, { einheit: "°C", yStellen: 1, titel: "Temperatur" });
-  MiniChart.zeichne($("chartFeuchte"), baueDatasets(daten, "Luftfeuchtigkeit"), { einheit: "%", yStellen: 0, titel: "Luftfeuchtigkeit" });
-  MiniChart.zeichne($("chartDruck"), baueDatasets(daten, "Luftdruck"), { einheit: "hPa", yStellen: 0, titel: "Luftdruck" });
+  MiniChart.zeichne($("chartFeuchte"), baueDatasets(daten, "Luftfeuchtigkeit"), {
+    einheit: "%",
+    yStellen: 0,
+    titel: "Luftfeuchtigkeit",
+  });
+  MiniChart.zeichne($("chartDruck"), baueDatasets(daten, "Luftdruck"), {
+    einheit: "hPa",
+    yStellen: 0,
+    titel: "Luftdruck",
+  });
 }
 
 async function ladeDiagramme() {
   const raumId = $("raumFilter").value;
   const stunden = $("zeitFilter").value;
-  const res = await fetch(`/api/messwerte?stunden=${stunden}&limit=3000${raumId ? "&raumId=" + raumId : ""}`);
+  const res = await fetch(
+    `/api/messwerte?stunden=${stunden}&limit=3000${raumId ? "&raumId=" + raumId : ""}`,
+  );
   if (!res.ok) throw new Error("DB offline");
   letzteDiagrammDaten = await res.json();
   zeichneDiagramme(letzteDiagrammDaten);
@@ -142,7 +171,11 @@ async function alleDatenLaden() {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-  try { await ladeRaeume(); } catch { /* Status wird in alleDatenLaden gesetzt */ }
+  try {
+    await ladeRaeume();
+  } catch {
+    /* Status wird in alleDatenLaden gesetzt */
+  }
   await alleDatenLaden();
 
   $("raumFilter").addEventListener("change", alleDatenLaden);
@@ -151,7 +184,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   let resizeTimer;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { if (letzteDiagrammDaten) zeichneDiagramme(letzteDiagrammDaten); }, 200);
+    resizeTimer = setTimeout(() => {
+      if (letzteDiagrammDaten) zeichneDiagramme(letzteDiagrammDaten);
+    }, 200);
   });
 
   refreshTimer = setInterval(alleDatenLaden, 30000);

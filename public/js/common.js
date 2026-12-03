@@ -5,20 +5,30 @@
 // --- Deutsche Formatierung ---
 const EUR = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
 const DATUM_ZEIT = new Intl.DateTimeFormat("de-DE", {
-  day: "2-digit", month: "2-digit", year: "numeric",
-  hour: "2-digit", minute: "2-digit",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
 });
 const NUR_ZEIT = new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit" });
 
-function formatEuro(betrag) { return EUR.format(betrag); }
-function formatDatumZeit(iso) { return DATUM_ZEIT.format(new Date(iso)) + " Uhr"; }
+function formatEuro(betrag) {
+  return EUR.format(betrag);
+}
+function formatDatumZeit(iso) {
+  return DATUM_ZEIT.format(new Date(iso)) + " Uhr";
+}
 
 // --- Warenkorb (localStorage) ---
 const KORB_KEY = "itsol_warenkorb";
 
 function ladeKorb() {
-  try { return JSON.parse(localStorage.getItem(KORB_KEY)) || []; }
-  catch { return []; }
+  try {
+    return JSON.parse(localStorage.getItem(KORB_KEY)) || [];
+  } catch {
+    return [];
+  }
 }
 function speichereKorb(korb) {
   localStorage.setItem(KORB_KEY, JSON.stringify(korb));
@@ -58,9 +68,12 @@ function zeichneKorb() {
   const korb = ladeKorb();
 
   if (korb.length === 0) {
-    liste.innerHTML = '<p class="korb-leer">Ihr Warenkorb ist leer.<br>Legen Sie ein Produkt aus dem WebShop hinein.</p>';
+    liste.innerHTML =
+      '<p class="korb-leer">Ihr Warenkorb ist leer.<br>Legen Sie ein Produkt aus dem WebShop hinein.</p>';
   } else {
-    liste.innerHTML = korb.map((p) => `
+    liste.innerHTML = korb
+      .map(
+        (p) => `
       <div class="korb-eintrag">
         <div>
           <div class="name">${p.name}</div>
@@ -73,7 +86,9 @@ function zeichneKorb() {
         </div>
         <div class="zeilensumme">${formatEuro(p.preis * p.menge)}</div>
       </div>
-    `).join("");
+    `,
+      )
+      .join("");
   }
   if (summeEl) summeEl.textContent = formatEuro(korbSumme(korb));
 }
@@ -89,7 +104,10 @@ function schliesseKorb() {
 }
 function bestellungAbschicken() {
   const korb = ladeKorb();
-  if (korb.length === 0) { zeigeToast("Der Warenkorb ist leer."); return; }
+  if (korb.length === 0) {
+    zeigeToast("Der Warenkorb ist leer.");
+    return;
+  }
   speichereKorb([]);
   zeichneKorb();
   zeigeToast("Vielen Dank! Ihre Bestellung wurde aufgenommen (Demo).");

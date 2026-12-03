@@ -43,10 +43,10 @@ async function main() {
   //  fehlende Raeume/Sensoren wurden so nie ergaenzt.)
   let neueRaeume = 0;
   for (let i = 0; i < RAEUME.length; i++) {
-    const [r] = await conn.query(
-      "INSERT IGNORE INTO Raum (RaumID, Name) VALUES (?, ?);",
-      [i + 1, RAEUME[i]]
-    );
+    const [r] = await conn.query("INSERT IGNORE INTO Raum (RaumID, Name) VALUES (?, ?);", [
+      i + 1,
+      RAEUME[i],
+    ]);
     neueRaeume += r.affectedRows;
   }
 
@@ -55,7 +55,7 @@ async function main() {
   for (const s of SENSOREN) {
     const [r] = await conn.query(
       "INSERT IGNORE INTO Sensor (SensorID, Typ, RaumID) VALUES (?, 'BME280', ?);",
-      [s.SensorID, s.RaumID]
+      [s.SensorID, s.RaumID],
     );
     neueSensoren += r.affectedRows;
   }
@@ -101,12 +101,12 @@ async function main() {
   for (let i = 0; i < werte.length; i += block) {
     await conn.query(
       "INSERT INTO Messwerte (Zeitpunkt, Temperatur, Luftfeuchtigkeit, Luftdruck, SensorID) VALUES ?",
-      [werte.slice(i, i + block)]
+      [werte.slice(i, i + block)],
     );
   }
 
   console.log(
-    `${anzahl} Messwerte für ${sensoren.length} Sensor(en) eingefügt (7 Tage, 15-Minuten-Takt).`
+    `${anzahl} Messwerte für ${sensoren.length} Sensor(en) eingefügt (7 Tage, 15-Minuten-Takt).`,
   );
   await conn.end();
 }
