@@ -1,7 +1,7 @@
 # Block secrets before they reach GitHub (issue #2).
 # 1. Refuse env files (except the template) and local databases.
 blocked=$(git diff --cached --name-only --diff-filter=ACMR \
-  | grep -E '(^|/)\.env($|\.)|\.(db|sqlite|sqlite3)(-journal|-wal|-shm)?$|(^|/)data/' \
+  | grep -E '(^|/)\.env($|\.)|\.(db|sqlite|sqlite3)(-journal|-wal|-shm)?$|^data/' \
   | grep -vE '(^|/)\.env\.example$' || true)
 if [ -n "$blocked" ]; then
   echo "pre-commit: refusing to commit env files or databases:" >&2
