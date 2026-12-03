@@ -1,5 +1,6 @@
 ---
 name: work-task
+model: sonnet
 description: Automatic pipeline that pulls the next issue from the SmartHomeProjekt Taskboard and takes it all the way to a merged PR. Spec by Claude Sonnet and code by the free OmniRoute models (issue-runner), check.sh gate, Claude Sonnet review (code-reviewer), auto-merge, card to Done. Use when the user says "work on the board", "next task", "do issue #n", "process the Taskboard", or runs /work-task (alone or via /loop /work-task). Optional argument: an issue number.
 ---
 
@@ -43,7 +44,7 @@ A later session only sees GitHub and the repo, not this chat. After every merge,
    - <non-blocking nits/bugs, with the follow-up issue number if one was created, or "none">
    ```
 2. **Follow-up issues**: a non-blocking finding that is a real bug (wrong behaviour, not style) gets its own card: `taskboard.py create --title … --body … --prio P2 --size S` with Goal / Files / Acceptance criteria like the other issues. Style nits are only listed in the comment.
-3. **CLAUDE.md**: if the issue added a class, changed a constructor/event/contract, or finished a milestone, update the "Current state" section and the structure list, then `git commit -m "Update CLAUDE.md after #<n>"` and `git push` on `main`. Skip when nothing architectural changed.
+3. **CLAUDE.md**: if the issue added a class, changed a constructor/event/contract, or finished a milestone, update the "Current state" section (and "Design decisions" if a contract changed), then `git commit -m "Update CLAUDE.md after #<n>"` and `git push` on `main`. Skip when nothing architectural changed.
 
 ## Fail
 `taskboard.py comment <n> "Pipeline stopped: <reason, check errors or review findings>, branch <name>, PR <url or none>, what is done and what is missing"`, then `git checkout main`. The card stays **In progress** and the PR stays open for a human. In `/loop`, continue with the next issue.

@@ -18,15 +18,6 @@ Design decisions later work must respect:
 - Frontend scripts are classic `<script>` files that share globals: every page loads `common.js` first (German formatting `formatEuro`/`formatDatumZeit`, cart, toast), chart pages then load `minichart.js` (`MiniChart`, own SVG renderer). Cross-file globals are listed in `FRONTEND_GLOBALS` in `eslint.config.mjs`.
 - Theme colours `#026773` / `#024959`; prices in Euro; dates and times in German format.
 
-## Structure
-- `server.js`: entry point. Loads `.env`, creates the pool, `erstelleApp(pool)`, `listen(PORT)`.
-- `app.js`: Express app factory. Static files from `public/`, all `/api/*` routes, `dbError`.
-- `seed.js`: idempotent test data generator (`npm run seed`).
-- `smartHomeNeue.sql`: schema of `SmartHomeDB2`: `Raum(RaumID, Name)`, `Sensor(SensorID, Typ, RaumID → Raum)`, `Messwerte(MesswerteID, Zeitpunkt, Temperatur, Luftfeuchtigkeit, Luftdruck, SensorID → Sensor)`, index `idx_sensor_zeit`.
-- `public/`: `index.html`, `shop.html`, `dashboard.html`, `live.html`, `css/style.css`, `js/` (`common.js`, `minichart.js`, `shop.js`, `dashboard.js`, `live.js`).
-- `tests/`: Vitest + supertest tests against `erstelleApp(fakePool)` (`tests/app.test.js`).
-- `README.md`: setup and the API endpoint table (German). Keep the table in sync with `app.js`.
-
 ## Code language
 - **Code is German:** identifiers, comments and UI texts (`ladeRaeume`, `zeigeToast`, `erstelleApp`). Use ae/oe/ue/ss in identifiers and comments; umlauts are fine in UI strings.
 - **English:** agents, skills, scripts, commit messages, PR titles and issue titles.
@@ -44,6 +35,7 @@ Design decisions later work must respect:
 - `.claude/scripts/check.sh` runs `npm run lint` (ESLint + `prettier --check`) and then `npm test` (Vitest). Exit code 0 means green. It needs no database. This is the gate for every PR (see the `check` skill).
 - `npm run format` formats everything with Prettier (double quotes, 2 spaces, printWidth 100).
 - `npm start` serves http://localhost:3000 (needs MySQL with `smartHomeNeue.sql` and a `.env`); `npm run seed` fills test data.
+- `README.md` holds setup and the API endpoint table (German). Keep the table in sync with `app.js`.
 
 ## Work routing (Claude + free models)
 - **Main session (Claude):** planning (`plan-feature`), design decisions (schema, API shape, UX), hard debugging. It coordinates the pipeline.
