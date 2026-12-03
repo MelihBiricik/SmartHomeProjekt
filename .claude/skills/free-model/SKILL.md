@@ -10,9 +10,9 @@ OmniRoute runs locally (`http://localhost:20128/v1`, OpenAI-compatible). Claude 
 ## Routing rule
 | Claude (main session / sonnet) | Free model (via `issue-runner` / `free-coder`) |
 |---|---|
-| Planning, splitting features into tasks | New API routes modelled on an existing one |
-| DB schema, API shape and UX decisions | Vitest + supertest tests from a written list of cases |
-| Code review (`code-reviewer`, sonnet) | Page scripts and HTML/CSS modelled on existing pages |
+| Planning, splitting features into tasks | New route handlers and query functions modelled on an existing one |
+| DB schema, API shape and UX decisions | Vitest tests (in-memory SQLite) from a written list of cases |
+| Code review (`code-reviewer`, sonnet) | Components, pages and CSS modules modelled on existing ones |
 | Specs for board issues (`work-task`, `plan-feature`) | Boilerplate, renames, seed data, small bug fixes |
 | Debugging hard SQL, test or runtime errors | First drafts of README sections and comments |
 
@@ -25,15 +25,15 @@ Rule of thumb: if you can describe the change exactly in 3–5 sentences and poi
 ## Calling it directly
 ```bash
 python3 .claude/scripts/omniroute.py --models                                              # what's available
-python3 .claude/scripts/omniroute.py "<task>" app.js:200-235                                # get code back
-python3 .claude/scripts/omniroute.py --apply --out tests/statistik.test.js "<task>" tests/app.test.js
-python3 .claude/scripts/omniroute.py --region app.js:228-240 "<add route X after /api/statistik>" app.js:1-30
+python3 .claude/scripts/omniroute.py "<task>" src/lib/queries.ts:1-40                         # get code back
+python3 .claude/scripts/omniroute.py --apply --out src/app/api/stats/route.test.ts "<task>" src/app/api/rooms/route.test.ts
+python3 .claude/scripts/omniroute.py --region src/lib/queries.ts:80-120 "<add getStats after getLatest>" src/db/schema.ts:1-40
 ```
-Output comes as `=== FILE: <path> ===` blocks. `--apply` only writes into `public/`, `tests/` and the root server/config files (`app.js`, `server.js`, `seed.js`, `smartHomeNeue.sql`, `README.md`, `package.json`, `eslint.config.mjs`, `vitest.config.mjs`). Always apply through an agent that reads, writes and runs `check.sh`; never trust the output unchecked.
+Output comes as `=== FILE: <path> ===` blocks. `--apply` only writes into `src/`, `messages/`, `scripts/`, `drizzle/`, `.github/` and the root files `README.md`, `package.json`, `next.config.ts`, `drizzle.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `vitest.config.mts`, never secret file names. Always apply through an agent that reads, writes and runs `check.sh`; never trust the output unchecked.
 
 ## Safety
 - Free providers may log prompts: never send keys, `.env`, `settings.local.json` or DB passwords. The script refuses secret files.
-- Free models are weaker: always run `code-reviewer` before committing their code (SQL injection is the main risk here).
+- Free models are weaker: always run `code-reviewer` before committing their code (missing auth, unvalidated input and outdated Next.js APIs are the main risks here).
 - If OmniRoute is down or the key is missing, the script exits with a clear error. Fall back to Claude (haiku) and tell the user.
 
 ## Config
