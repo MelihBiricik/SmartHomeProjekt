@@ -1,0 +1,13 @@
+# Block secrets before they reach GitHub (issue #2).
+# 1. Refuse env files (except the template) and local databases.
+blocked=$(git diff --cached --name-only --diff-filter=ACMR \
+  | grep -E '(^|/)\.env($|\.)|\.(db|sqlite|sqlite3)(-journal|-wal|-shm)?$|(^|/)data/' \
+  | grep -vE '(^|/)\.env\.example$' || true)
+if [ -n "$blocked" ]; then
+  echo "pre-commit: refusing to commit env files or databases:" >&2
+  echo "$blocked" >&2
+  exit 1
+fi
+
+# 2. Scan the staged files for secrets.
+npx --no-install lint-staged
