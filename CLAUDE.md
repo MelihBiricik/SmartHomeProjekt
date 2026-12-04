@@ -5,14 +5,14 @@ School project website ("LS-SmartHome", it.schule stuttgart) for the C# project 
 ## Current state: Next.js rewrite in progress
 - **`main`** = legacy Express 4 + MySQL + vanilla JS site (tag `v1-express`). Frozen; no new work there.
 - **`rewrite/nextjs`** = integration branch of the rewrite (issues #1–#23). Every issue branch starts from it and every PR targets it (`BASE_BRANCH` in `.claude/scripts/taskboard.py`). #23 removes the legacy code and merges the branch into `main`; then set `BASE_BRANCH` back to `"main"`.
-- Done: #1 scaffold (Next.js 16 App Router, TypeScript strict, ESLint 9 flat config, Vitest), #2 pre-commit secret scan (husky + lint-staged + secretlint), #4 tooling adapted to the new stack.
+- Done: #1 scaffold (Next.js 16 App Router, TypeScript strict, ESLint 9 flat config, Vitest), #2 pre-commit secret scan (husky + lint-staged + secretlint), #4 tooling adapted to the new stack, #5 Drizzle schema + `createDb`/`getDb` + `env.ts`.
 - Legacy files (`app.js`, `server.js`, `seed.js`, `public/*.html`, `public/js/`, `public/css/`, `tests/`, `smartHomeNeue.sql`) stay until #23 as the **source to port from**. They are excluded from lint, typecheck and tests and run via `npm run legacy:start` / `legacy:seed`. Don't change them.
 
 What each issue did, its review findings and its open nits are in the **closing comment on each GitHub issue** (`taskboard.py show <n>`). Read that before touching code from an earlier issue.
 
 ## Target stack and design decisions
 - **Next.js 16 App Router + TypeScript strict** (`noUncheckedIndexedAccess`), React 19, localhost only (`dev`/`start` bind to 127.0.0.1, `poweredByHeader: false`). Import alias `@/*` → `src/*`.
-- **SQLite via better-sqlite3 + Drizzle ORM** (#5). `src/db/schema.ts`, migrations in `drizzle/`, file `data/smarthome.db` (gitignored). `src/db/client.ts` exports `createDb(path)` (applies migrations; tests use `":memory:"`) and `getDb()` (app singleton). Timestamps are epoch ms.
+- **SQLite via better-sqlite3 + Drizzle ORM** (#5). `src/db/schema.ts`, migrations in `drizzle/`, file `data/smarthome.db` (gitignored). `src/db/client.ts` exports `createDb(path)` (applies migrations; tests use `":memory:"`) and `getDb()` (app singleton). Timestamps are epoch ms, money is integer cents, SQL names are snake_case. Enums (`METRICS`, `ROLES`, `ORDER_STATUSES` in `schema.ts`) are TS-only: validate them with zod. Schema change → edit `schema.ts`, `npm run db:generate`, commit `drizzle/`. Run scripts from the repo root (`migrationsFolder` is CWD-relative).
 - **Data access through query functions in `src/lib/` that take `db` as their first parameter** (dependency injection, testable). Route handlers (`src/app/api/**/route.ts`) stay thin: zod-parse input → query function → `NextResponse.json`.
 - **Errors:** `apiError(err)` from `src/lib/api-error.ts` logs details with `console.error` and returns only `{ error, code }` with the right status. Invalid input → 400.
 - **Config only through `src/lib/env.ts`** (zod-validated, read lazily so `next build` works without secrets). No `process.env` anywhere else. Secrets in `.env.local` (template `.env.example`).
@@ -39,7 +39,7 @@ What each issue did, its review findings and its open nits are in the **closing 
 ## Build, test, run
 - `.claude/scripts/check.sh` = `npm run lint` (ESLint + `prettier --check`), `npm run typecheck` (tsc), `npm test` (Vitest), `npm run build` (next build). Exit 0 = green. Needs no secrets and no DB file. It is the gate for every PR (see the `check` skill).
 - `npm run format` = Prettier (double quotes, 2 spaces, printWidth 100).
-- `npm run dev` / `npm start` serve http://127.0.0.1:3000. Later issues add `db:migrate` (#5), `seed` (#6) and `create-admin` (#13).
+- `npm run dev` / `npm start` serve http://127.0.0.1:3000. `npm run db:migrate` creates `data/smarthome.db`. Later issues add `seed` (#6) and `create-admin` (#13).
 - `README.md` holds setup and the API endpoint table (German, rewritten in #23). Keep it in sync with `src/app/api/`.
 
 ## Work routing (Claude + free models)
