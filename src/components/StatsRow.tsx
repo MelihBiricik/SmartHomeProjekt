@@ -2,8 +2,7 @@
 
 import { useTranslations, useLocale } from "next-intl";
 import type { SensorStats } from "@/lib/queries";
-import type { Metric } from "@/lib/dashboard-options";
-import { METRIC_UNITS, METRIC_DIGITS } from "@/lib/dashboard-options";
+import { type Metric, METRIC_DIGITS } from "@/lib/metrics";
 import { formatNumber } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 import styles from "./StatsRow.module.css";
@@ -19,14 +18,14 @@ function formatStat(value: number | null, locale: Locale, metric: Metric): strin
 }
 
 export function StatsRow({ stats, metric }: StatsRowProps) {
-  const t = useTranslations("Dashboard");
+  const t = useTranslations("Readings");
   const locale = useLocale() as Locale;
 
   if (stats.length === 0) {
     return null;
   }
 
-  const unit = METRIC_UNITS[metric];
+  const unit = t(`units.${metric}`);
 
   return (
     <div className={styles.row}>

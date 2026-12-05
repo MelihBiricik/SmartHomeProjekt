@@ -25,29 +25,6 @@
   cursor: pointer;
 }
 
-.metrics {
-  display: inline-flex;
-  border: 1.5px solid var(--color-line);
-  border-radius: 10px;
-  overflow: hidden;
-  background: #fff;
-}
-
-.metrics button {
-  padding: 10px 14px;
-  border: none;
-  background: transparent;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--color-primary-dark);
-  cursor: pointer;
-}
-
-.active {
-  background: var(--color-primary);
-  color: #fff;
-}
-
 .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));

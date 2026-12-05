@@ -36,26 +36,32 @@
       "168": "Letzte 7 Tage",
       "720": "Letzte 30 Tage"
     },
-    "metricLabel": "Messgröße auswählen",
-    "metrics": {
-      "temperature": "Temperatur",
-      "humidity": "Luftfeuchtigkeit",
-      "pressure": "Luftdruck"
+    "noTiles": "Noch keine Messwerte in der Datenbank.",
+    "chartTitle": "Verlauf: {metric}",
+    "chartSubtitle": "{unit} · nach Raum"
+  },
+  "Readings": {
+    "units": {
+      "temperature": "°C",
+      "humidity": "%",
+      "pressure": "hPa"
     },
     "noRoom": "Ohne Raum",
     "noData": "Keine Daten",
     "noSensor": "Kein Sensor zugeordnet",
     "noReadings": "{sensor} – noch keine Messwerte",
     "updatedAt": "Stand {time} Uhr",
-    "noTiles": "Noch keine Messwerte in der Datenbank.",
-    "chartTitle": "Verlauf: {metric}",
-    "chartSubtitle": "{unit} · nach Raum",
     "noChartData": "Keine Messwerte im gewählten Zeitraum.",
     "stats": {
       "min": "Min",
       "max": "Max",
       "avg": "Ø",
       "count": "{count} Messwerte im Zeitraum"
+    },
+    "metrics": {
+      "temperature": "Temperatur",
+      "humidity": "Luftfeuchtigkeit",
+      "pressure": "Luftdruck"
     },
     "status": {
       "loading": "Verbinde …",
@@ -68,6 +74,33 @@
       "internal": "Der Server meldet einen internen Fehler.",
       "network": "Der Server ist nicht erreichbar.",
       "unknown": "Unerwartete Antwort des Servers."
-    }
+    },
+    "metricLabel": "Messgröße auswählen"
+  },
+  "Live": {
+    "eyebrow": "Live-Überwachung",
+    "title": "Echtzeit-Messwerte aller Räume",
+    "info": "Aktualisierung alle 5 Sekunden",
+    "roomLabel": "Raum auswählen",
+    "allRooms": "Alle Räume",
+    "windowLabel": "Zeitfenster auswählen",
+    "windows": {
+      "5": "Letzte 5 Minuten",
+      "15": "Letzte 15 Minuten",
+      "60": "Letzte 60 Minuten",
+      "360": "Letzte 6 Stunden",
+      "1440": "Letzte 24 Stunden"
+    },
+    "noTiles": "Noch keine Messwerte in der Datenbank.",
+    "chartTitle": "Live-Verlauf: {metric}",
+    "chartSubtitle": "{unit} · nach Raum · jeder Punkt = eine Messung",
+    "tableTitle": "Neueste Messwerte",
+    "noTableData": "Keine Messwerte im gewählten Zeitfenster.",
+    "columns": {
+      "time": "Zeit",
+      "room": "Raum",
+      "sensor": "Sensor"
+    },
+    "sensorName": "Sensor {id}"
   }
 }

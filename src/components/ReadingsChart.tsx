@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import type { ChartRow, SeriesInfo } from "@/lib/chart-data";
 import { TS_KEY } from "@/lib/chart-data";
-import { Metric, METRIC_UNITS, METRIC_DIGITS } from "@/lib/dashboard-options";
+import { Metric, METRIC_DIGITS } from "@/lib/metrics";
 import { formatNumber, formatDateTime } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 import styles from "./ReadingsChart.module.css";
@@ -36,8 +36,10 @@ interface ReadingsChartProps {
 }
 
 export function ReadingsChart({ rows, series, metric }: ReadingsChartProps) {
-  const t = useTranslations("Dashboard");
+  const t = useTranslations("Readings");
   const locale = useLocale() as Locale;
+
+  const unit = t(`units.${metric}`);
 
   if (rows.length === 0) {
     return <p className={styles.empty}>{t("noChartData")}</p>;
@@ -57,7 +59,7 @@ export function ReadingsChart({ rows, series, metric }: ReadingsChartProps) {
             tick={{ fontSize: 11 }}
           />
           <YAxis
-            unit={` ${METRIC_UNITS[metric]}`}
+            unit={` ${unit}`}
             tick={{ fontSize: 11 }}
             width={70}
             domain={["auto", "auto"]}
@@ -67,7 +69,7 @@ export function ReadingsChart({ rows, series, metric }: ReadingsChartProps) {
             labelFormatter={(label) => formatDateTime(Number(label), locale)}
             formatter={(value) =>
               typeof value === "number"
-                ? `${formatNumber(value, locale, METRIC_DIGITS[metric])} ${METRIC_UNITS[metric]}`
+                ? `${formatNumber(value, locale, METRIC_DIGITS[metric])} ${unit}`
                 : String(value)
             }
           />

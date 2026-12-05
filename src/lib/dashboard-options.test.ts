@@ -1,13 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  HOUR_OPTIONS,
-  DEFAULT_HOURS_OPTION,
-  isHourOption,
-  METRICS,
-  METRIC_UNITS,
-  METRIC_DIGITS,
-  REFRESH_MS,
-} from "./dashboard-options";
+import { HOUR_OPTIONS, DEFAULT_HOURS_OPTION, isHourOption, REFRESH_MS } from "./dashboard-options";
 
 describe("dashboard-options", () => {
   describe("HOUR_OPTIONS", () => {
@@ -33,15 +25,6 @@ describe("dashboard-options", () => {
 
     it("is false for 0", () => {
       expect(isHourOption(0)).toBe(false);
-    });
-  });
-
-  describe("METRICS", () => {
-    it("every METRIC has a unit and digits entry", () => {
-      for (const metric of METRICS) {
-        expect(METRIC_UNITS[metric]).toBeDefined();
-        expect(METRIC_DIGITS[metric]).toBeDefined();
-      }
     });
   });
 

@@ -12,7 +12,7 @@ function errorKey(code: string | null): string {
 }
 
 export function DbStatus({ state, errorCode }: { state: DbState; errorCode?: string | null }) {
-  const t = useTranslations("Dashboard");
+  const t = useTranslations("Readings");
 
   const message =
     (state === "error" || state === "offline") && errorCode ? (
