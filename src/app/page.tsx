@@ -1,8 +1,12 @@
-export default function HomePage() {
+import { getTranslations } from "next-intl/server";
+
+export default async function HomePage() {
+  const t = await getTranslations("Home");
+
   return (
     <main>
-      <h1>ITSol SmartHome</h1>
-      <p>Next.js rewrite in progress.</p>
+      <h1>{t("title")}</h1>
+      <p>{t("subtitle")}</p>
     </main>
   );
 }
