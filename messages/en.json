@@ -1,0 +1,27 @@
+{
+  "Meta": {
+    "title": "ITSol SmartHome",
+    "description": "SmartHome dashboard, live readings and demo shop"
+  },
+  "Header": {
+    "brand": "ITSol SmartHome",
+    "tagline": "LS-SmartHome",
+    "navLabel": "Main navigation",
+    "home": "Home",
+    "shop": "Shop",
+    "dashboard": "Dashboard",
+    "live": "Live"
+  },
+  "LanguageSwitch": {
+    "label": "Language",
+    "de": "Deutsch",
+    "en": "English"
+  },
+  "Footer": {
+    "text": "ITSol SmartHome – school project of it.schule stuttgart"
+  },
+  "Home": {
+    "title": "ITSol SmartHome",
+    "subtitle": "The Next.js rewrite is in progress."
+  }
+}

@@ -1,0 +1,13 @@
+.footer {
+  background: var(--color-primary-dark);
+  color: white;
+  padding: 28px 0;
+  margin-top: 48px;
+  font-size: 14px;
+}
+
+.inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}

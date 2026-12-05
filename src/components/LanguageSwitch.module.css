@@ -1,0 +1,20 @@
+.switch {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #d8e4e5;
+  background-color: #fff;
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.active {
+  background-color: var(--color-primary-dark);
+  color: #fff;
+  border-color: var(--color-primary-dark);
+}
