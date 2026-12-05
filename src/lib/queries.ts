@@ -33,15 +33,29 @@ export function listSensors(db: Db) {
     .all();
 }
 
-export function getLatestReadings(db: Db): LatestReading[] {
-  const latest = db
+function latestReadingIds(db: Db) {
+  const maxTs = db
     .select({
       sensorId: readings.sensorId,
       maxTs: max(readings.ts).as("max_ts"),
     })
     .from(readings)
     .groupBy(readings.sensorId)
+    .as("max_ts");
+
+  return db
+    .select({
+      sensorId: readings.sensorId,
+      latestId: max(readings.id).as("latest_id"),
+    })
+    .from(readings)
+    .innerJoin(maxTs, and(eq(readings.sensorId, maxTs.sensorId), eq(readings.ts, maxTs.maxTs)))
+    .groupBy(readings.sensorId)
     .as("latest");
+}
+
+export function getLatestReadings(db: Db): LatestReading[] {
+  const latest = latestReadingIds(db);
 
   const queryA = db
     .select({
@@ -57,7 +71,7 @@ export function getLatestReadings(db: Db): LatestReading[] {
     .from(rooms)
     .leftJoin(sensors, eq(sensors.roomId, rooms.id))
     .leftJoin(latest, eq(latest.sensorId, sensors.id))
-    .leftJoin(readings, and(eq(readings.sensorId, sensors.id), eq(readings.ts, latest.maxTs)))
+    .leftJoin(readings, eq(readings.id, latest.latestId))
     .orderBy(asc(rooms.id), asc(sensors.id));
 
   const queryB = db
@@ -71,7 +85,7 @@ export function getLatestReadings(db: Db): LatestReading[] {
     })
     .from(sensors)
     .leftJoin(latest, eq(latest.sensorId, sensors.id))
-    .leftJoin(readings, and(eq(readings.sensorId, sensors.id), eq(readings.ts, latest.maxTs)))
+    .leftJoin(readings, eq(readings.id, latest.latestId))
     .where(isNull(sensors.roomId))
     .orderBy(asc(sensors.id));
 

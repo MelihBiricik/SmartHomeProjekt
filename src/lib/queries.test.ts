@@ -54,7 +54,7 @@ describe("listSensors", () => {
   });
 });
 
-describe("getLatestReadings", () => {
+describe("getLatestReadings - rooms and sensors", () => {
   it("returns newest reading for room with sensor", () => {
     const db = createDb(":memory:");
     db.insert(rooms).values({ id: 1, name: "Room 1" }).run();
@@ -101,7 +101,9 @@ describe("getLatestReadings", () => {
       },
     ]);
   });
+});
 
+describe("getLatestReadings - empty rooms and sensors", () => {
   it("returns row with null values for sensor without readings in a room", () => {
     const db = createDb(":memory:");
     db.insert(rooms).values({ id: 1, name: "Room 1" }).run();
@@ -122,7 +124,9 @@ describe("getLatestReadings", () => {
       },
     ]);
   });
+});
 
+describe("getLatestReadings - sensors without room", () => {
   it("returns row with null room fields for sensor without room with a reading", () => {
     const db = createDb(":memory:");
     db.insert(sensors)
@@ -151,7 +155,9 @@ describe("getLatestReadings", () => {
       },
     ]);
   });
+});
 
+describe("getLatestReadings - ordering", () => {
   it("orders results by roomId then sensorId", () => {
     const db = createDb(":memory:");
     db.insert(rooms).values({ id: 2, name: "Room 2" }).run();
@@ -208,5 +214,42 @@ describe("getLatestReadings", () => {
         pressure: 1013,
       },
     ]);
+  });
+});
+
+describe("getLatestReadings - ties", () => {
+  it("returns exactly one row carrying the reading with the higher id when two readings share the same ts", () => {
+    const db = createDb(":memory:");
+    db.insert(rooms).values({ id: 1, name: "Room 1" }).run();
+    db.insert(sensors)
+      .values({
+        id: 1,
+        name: "Sensor 1",
+        type: "temp",
+        roomId: 1,
+        lastSeenAt: 1700000000000,
+      })
+      .run();
+    db.insert(readings)
+      .values({
+        sensorId: 1,
+        ts: 1700000000000,
+        temperature: 20,
+        humidity: 50,
+        pressure: 1013,
+      })
+      .run();
+    db.insert(readings)
+      .values({
+        sensorId: 1,
+        ts: 1700000000000,
+        temperature: 25,
+        humidity: 55,
+        pressure: 1015,
+      })
+      .run();
+    const result = getLatestReadings(db);
+    expect(result).toHaveLength(1);
+    expect(result[0]?.temperature).toBe(25);
   });
 });

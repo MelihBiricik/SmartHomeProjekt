@@ -66,7 +66,18 @@ Die CI (`.github/workflows/check.yml`) führt `.claude/scripts/check.sh` (Lint, 
 2. Settings > Code security: "Secret scanning" und "Push protection" aktivieren.
 3. Dependabot alerts aktivieren.
 
-## API-Endpunkte (für das Dashboard)
+## API-Endpunkte (Next.js)
+
+| Endpunkt                   | Antwort (JSON)                                                                      | Beschreibung                                                                                                          |
+| -------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/rooms`           | `[{ id, name }]`                                                                    | Alle Räume                                                                                                            |
+| `GET /api/sensors`         | `[{ id, name, type, roomId, roomName, lastSeenAt }]`                                | Alle Sensoren; `roomId`/`roomName` sind `null` ohne Raum                                                              |
+| `GET /api/readings/latest` | `[{ roomId, roomName, sensorId, sensorName, ts, temperature, humidity, pressure }]` | Neuester Messwert je Sensor; Räume ohne Sensor oder Messwert mit `null`-Werten, Sensoren ohne Raum mit `roomId: null` |
+| `GET /api/status`          | `{ db: "ok" }` oder `{ db: "offline" }`                                             | Prüft die Datenbank-Verbindung                                                                                        |
+
+Fehler bei den Datenrouten: `500 { error, code }`; ungültige Eingaben: `400 { error, code }`.
+
+## Legacy-API-Endpunkte (Express, bis #23)
 
 | Endpunkt                               | Beschreibung                                                                                           |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------ |
