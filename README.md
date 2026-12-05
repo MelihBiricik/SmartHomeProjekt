@@ -56,17 +56,27 @@ npm test         # API-Tests mit Fake-Datenbank (kein MySQL nötig)
 npm run format   # Code automatisch formatieren
 ```
 
+## CI und GitHub-Einstellungen
+
+Die CI (`.github/workflows/check.yml`) führt `.claude/scripts/check.sh` (Lint, Typecheck, Tests, Build) bei jedem Pull Request und bei Pushes auf `main` und `rewrite/nextjs` aus. Dependabot (`.github/dependabot.yml`) prüft npm und GitHub Actions wöchentlich.
+
+### Manuelle Einstellungen (einmalig, Repo-Owner)
+
+1. Settings > Branches: Branch-Protection-Regel für `main` anlegen. Pull Request verlangen, den Status-Check `check` (Workflow CI) als Pflicht setzen und "Require branches to be up to date" aktivieren.
+2. Settings > Code security: "Secret scanning" und "Push protection" aktivieren.
+3. Dependabot alerts aktivieren.
+
 ## API-Endpunkte (für das Dashboard)
 
-| Endpunkt                     | Beschreibung                                  |
-| ---------------------------- | --------------------------------------------- |
-| `/api/raeume`                | Alle Räume mit Sensor-Anzahl                  |
-| `/api/sensoren`              | Alle Sensoren mit Raumnamen                   |
-| `/api/messwerte/aktuell`     | Neuester Messwert pro Raum/Sensor (Räume ohne Daten inklusive) |
+| Endpunkt                               | Beschreibung                                                                                           |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `/api/raeume`                          | Alle Räume mit Sensor-Anzahl                                                                           |
+| `/api/sensoren`                        | Alle Sensoren mit Raumnamen                                                                            |
+| `/api/messwerte/aktuell`               | Neuester Messwert pro Raum/Sensor (Räume ohne Daten inklusive)                                         |
 | `/api/messwerte/live?minuten=&raumId=` | **Rohe** Messwerte (keine Mittelung) für ein kurzes Fenster – ein Punkt je Messung, für die Live-Seite |
-| `/api/messwerte?raumId=&stunden=` | Verlauf (serverseitig gemittelt), nach Raum & Zeitraum |
-| `/api/statistik?raumId=&stunden=` | Min / Max / Durchschnitt                |
-| `/api/status`                | Prüft die Datenbank-Verbindung                |
+| `/api/messwerte?raumId=&stunden=`      | Verlauf (serverseitig gemittelt), nach Raum & Zeitraum                                                 |
+| `/api/statistik?raumId=&stunden=`      | Min / Max / Durchschnitt                                                                               |
+| `/api/status`                          | Prüft die Datenbank-Verbindung                                                                         |
 
 ## Hinweise
 
