@@ -1,11 +1,7 @@
 /**
- * Application configuration constants
- */
-
-/**
  * Refresh interval in milliseconds for polling data
  */
-export const REFRESH_MS = 5_000;
+export const LIVE_REFRESH_MS = 5_000;
 
 /**
  * Allowed time window options in minutes

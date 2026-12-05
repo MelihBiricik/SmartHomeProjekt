@@ -1,5 +1,6 @@
-import type { DbState } from "@/components/DbStatus";
 import { ApiRequestError } from "./fetch-json";
+
+export type DbState = "loading" | "ok" | "offline" | "error";
 
 export type StatusResponse = {
   db: "ok" | "offline";

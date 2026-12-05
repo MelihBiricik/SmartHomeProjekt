@@ -6,6 +6,7 @@ import styles from "./RoomTile.module.css";
 import { formatNumber, formatDateTime } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 import { METRIC_DIGITS, METRICS, type Metric } from "@/lib/metrics";
+import { EMPTY_VALUE } from "@/lib/empty-value";
 
 interface RoomTileProps {
   reading: LatestReading;
@@ -52,7 +53,8 @@ export function RoomTile({ reading }: RoomTileProps) {
       <div className={styles.values}>
         {isEmpty ? (
           <div className={styles.value}>
-            –<small>{t("noData")}</small>
+            {EMPTY_VALUE}
+            <small>{t("noData")}</small>
           </div>
         ) : (
           METRICS.map((metric) => (

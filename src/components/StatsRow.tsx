@@ -4,6 +4,7 @@ import { useTranslations, useLocale } from "next-intl";
 import type { SensorStats } from "@/lib/queries";
 import { type Metric, METRIC_DIGITS } from "@/lib/metrics";
 import { formatNumber } from "@/lib/format";
+import { EMPTY_VALUE } from "@/lib/empty-value";
 import type { Locale } from "@/i18n/config";
 import styles from "./StatsRow.module.css";
 
@@ -13,7 +14,7 @@ interface StatsRowProps {
 }
 
 function formatStat(value: number | null, locale: Locale, metric: Metric): string {
-  if (value === null) return "–";
+  if (value === null) return EMPTY_VALUE;
   return formatNumber(value, locale, METRIC_DIGITS[metric]);
 }
 

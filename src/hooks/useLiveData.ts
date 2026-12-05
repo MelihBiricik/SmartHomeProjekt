@@ -3,7 +3,7 @@
 import { useCallback, useMemo } from "react";
 import { fetchJson } from "@/lib/fetch-json";
 import { usePolledData } from "./usePolledData";
-import { REFRESH_MS, LIVE_LIMIT } from "@/lib/live-options";
+import { LIVE_REFRESH_MS, LIVE_LIMIT } from "@/lib/live-options";
 import { deriveDbState, StatusResponse } from "@/lib/db-state";
 import type { LatestReading, LiveReading } from "@/lib/queries";
 
@@ -27,7 +27,7 @@ export function useLiveData(roomId: number | null, minutes: number) {
     return { status, latest, readings };
   }, [roomId, minutes]);
 
-  const { data, error } = usePolledData(fetcher, REFRESH_MS);
+  const { data, error } = usePolledData(fetcher, LIVE_REFRESH_MS);
 
   const { dbState, errorCode } = deriveDbState(data?.status ?? null, error);
 

@@ -1,8 +1,4 @@
-/**
- * Dashboard configuration constants and types
- */
-
-export const REFRESH_MS = 30_000;
+export const DASHBOARD_REFRESH_MS = 30_000;
 
 export const HOUR_OPTIONS = [6, 24, 168, 720] as const;
 export type HourOption = (typeof HOUR_OPTIONS)[number];

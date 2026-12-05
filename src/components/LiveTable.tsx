@@ -6,7 +6,9 @@ import { METRICS, METRIC_DIGITS } from "@/lib/metrics";
 import { formatNumber, formatDateTime } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 import type { LatestReading, LiveReading } from "@/lib/queries";
-import styles from "./LiveView.module.css";
+import styles from "./LiveTable.module.css";
+import layoutStyles from "./ReadingsLayout.module.css";
+import { EMPTY_VALUE } from "@/lib/empty-value";
 
 interface LiveTableProps {
   readings: LiveReading[];
@@ -19,11 +21,11 @@ export function LiveTable({ readings, sensors }: LiveTableProps) {
   const locale = useLocale() as Locale;
 
   if (readings.length === 0) {
-    return <p className={styles.hint}>{t("noTableData")}</p>;
+    return <p className={layoutStyles.hint}>{t("noTableData")}</p>;
   }
 
   return (
-    <section className={styles.card}>
+    <section className={layoutStyles.card}>
       <h2>{t("tableTitle")}</h2>
       <div className={styles.tableWrap}>
         <table className={styles.table}>
@@ -50,7 +52,7 @@ export function LiveTable({ readings, sensors }: LiveTableProps) {
                     return (
                       <td key={m}>
                         {value === null
-                          ? "–"
+                          ? EMPTY_VALUE
                           : formatNumber(value, locale, METRIC_DIGITS[m]) + " " + tr(`units.${m}`)}
                       </td>
                     );

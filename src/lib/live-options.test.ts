@@ -3,7 +3,7 @@ import {
   WINDOW_OPTIONS,
   DEFAULT_WINDOW,
   isWindowOption,
-  REFRESH_MS,
+  LIVE_REFRESH_MS,
   TABLE_ROWS,
 } from "./live-options";
 
@@ -22,8 +22,8 @@ describe("./live-options", () => {
     expect(isWindowOption(0)).toBe(false);
   });
 
-  it("REFRESH_MS is 5000", () => {
-    expect(REFRESH_MS).toBe(5000);
+  it("LIVE_REFRESH_MS is 5000", () => {
+    expect(LIVE_REFRESH_MS).toBe(5000);
   });
 
   it("TABLE_ROWS is 20", () => {

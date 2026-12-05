@@ -27,8 +27,6 @@
   "Dashboard": {
     "eyebrow": "Live-Dashboard",
     "title": "Messwerte aus Ihrer Datenbank",
-    "roomLabel": "Raum auswählen",
-    "allRooms": "Alle Räume",
     "rangeLabel": "Zeitraum auswählen",
     "ranges": {
       "6": "Letzte 6 Stunden",
@@ -36,7 +34,6 @@
       "168": "Letzte 7 Tage",
       "720": "Letzte 30 Tage"
     },
-    "noTiles": "Noch keine Messwerte in der Datenbank.",
     "chartTitle": "Verlauf: {metric}",
     "chartSubtitle": "{unit} · nach Raum"
   },
@@ -75,14 +72,14 @@
       "network": "Der Server ist nicht erreichbar.",
       "unknown": "Unerwartete Antwort des Servers."
     },
-    "metricLabel": "Messgröße auswählen"
+    "metricLabel": "Messgröße auswählen",
+    "roomLabel": "Raum auswählen",
+    "allRooms": "Alle Räume",
+    "noTiles": "Noch keine Messwerte in der Datenbank."
   },
   "Live": {
     "eyebrow": "Live-Überwachung",
     "title": "Echtzeit-Messwerte aller Räume",
-    "info": "Aktualisierung alle 5 Sekunden",
-    "roomLabel": "Raum auswählen",
-    "allRooms": "Alle Räume",
     "windowLabel": "Zeitfenster auswählen",
     "windows": {
       "5": "Letzte 5 Minuten",
@@ -91,7 +88,6 @@
       "360": "Letzte 6 Stunden",
       "1440": "Letzte 24 Stunden"
     },
-    "noTiles": "Noch keine Messwerte in der Datenbank.",
     "chartTitle": "Live-Verlauf: {metric}",
     "chartSubtitle": "{unit} · nach Raum · jeder Punkt = eine Messung",
     "tableTitle": "Neueste Messwerte",

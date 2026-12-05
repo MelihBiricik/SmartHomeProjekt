@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createRequestGuard } from "@/lib/request-guard";
 import { usePolling } from "./usePolling";
 
@@ -16,10 +16,10 @@ export function usePolledData<T>(
     error: null,
   });
 
-  const guard = useRef(createRequestGuard());
+  const [guard] = useState(createRequestGuard);
 
   const run = useCallback(async () => {
-    const isCurrent = guard.current.begin();
+    const isCurrent = guard.begin();
     try {
       const data = await fetcher();
       if (isCurrent()) {
@@ -30,7 +30,7 @@ export function usePolledData<T>(
         setState((prev) => ({ data: prev.data, error }));
       }
     }
-  }, [fetcher]);
+  }, [fetcher, guard]);
 
   const runWrapper = useCallback(() => {
     void run();
@@ -38,9 +38,9 @@ export function usePolledData<T>(
 
   useEffect(() => {
     return () => {
-      guard.current.invalidate();
+      guard.invalidate();
     };
-  }, []);
+  }, [guard]);
 
   usePolling(runWrapper, intervalMs);
 

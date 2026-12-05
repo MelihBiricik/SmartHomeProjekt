@@ -1,14 +1,11 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
+import { useCallback } from "react";
 import { fetchJson } from "@/lib/fetch-json";
 import { usePolledData } from "./usePolledData";
-import { REFRESH_MS } from "@/lib/dashboard-options";
-import { groupTilesByRoom } from "@/lib/chart-data";
+import { DASHBOARD_REFRESH_MS } from "@/lib/dashboard-options";
 import { deriveDbState, StatusResponse } from "@/lib/db-state";
 import type { LatestReading, HistoryPoint, SensorStats } from "@/lib/queries";
-
-export type RoomOption = { roomId: number; roomName: string | null };
 
 const EMPTY_LATEST: LatestReading[] = [];
 const EMPTY_POINTS: HistoryPoint[] = [];
@@ -33,20 +30,10 @@ export function useDashboardData(roomId: number | null, hours: number) {
     return { status, latest, points: history.points, stats };
   }, [roomId, hours]);
 
-  const { data, error } = usePolledData(fetcher, REFRESH_MS);
+  const { data, error } = usePolledData(fetcher, DASHBOARD_REFRESH_MS);
   const { dbState, errorCode } = deriveDbState(data?.status ?? null, error);
 
   const latest = data?.latest ?? EMPTY_LATEST;
-  const roomOptions = useMemo<RoomOption[]>(() => {
-    const options: RoomOption[] = [];
-    const groups = groupTilesByRoom(latest);
-    for (const group of groups) {
-      if (group.roomId !== null) {
-        options.push({ roomId: group.roomId, roomName: group.roomName });
-      }
-    }
-    return options;
-  }, [latest]);
 
   return {
     latest,
@@ -54,6 +41,5 @@ export function useDashboardData(roomId: number | null, hours: number) {
     stats: data?.stats ?? EMPTY_STATS,
     dbState,
     errorCode,
-    roomOptions,
   };
 }

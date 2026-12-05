@@ -2,16 +2,21 @@
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { useDashboardData, type RoomOption } from "@/hooks/useDashboardData";
+import { useDashboardData } from "@/hooks/useDashboardData";
+import { useRoomFilter } from "@/hooks/useRoomFilter";
+import type { RoomOption } from "@/lib/room-options";
+import type { DbState } from "@/lib/db-state";
 import { HOUR_OPTIONS, DEFAULT_HOURS_OPTION, isHourOption } from "@/lib/dashboard-options";
 import { DEFAULT_METRIC, type Metric } from "@/lib/metrics";
 import { toChartRows, seriesFromPoints } from "@/lib/chart-data";
 import { RoomTile } from "./RoomTile";
 import { ReadingsChart } from "./ReadingsChart";
 import { StatsRow } from "./StatsRow";
-import { DbStatus, type DbState } from "./DbStatus";
+import { DbStatus } from "./DbStatus";
+import { RoomSelect } from "./RoomSelect";
+import { ChartCard } from "./ChartCard";
 import { MetricSwitch } from "./MetricSwitch";
-import styles from "./DashboardView.module.css";
+import styles from "./ReadingsLayout.module.css";
 
 interface FiltersProps {
   roomId: number | null;
@@ -37,23 +42,11 @@ function Filters({
   onMetricChange,
 }: FiltersProps) {
   const t = useTranslations("Dashboard");
-  const tr = useTranslations("Readings");
 
   return (
     <div className={styles.filters}>
       <DbStatus state={dbState} errorCode={errorCode} />
-      <select
-        aria-label={t("roomLabel")}
-        value={roomId ?? ""}
-        onChange={(e) => onRoomChange(e.target.value === "" ? null : Number(e.target.value))}
-      >
-        <option value="">{t("allRooms")}</option>
-        {roomOptions.map((room) => (
-          <option key={room.roomId} value={room.roomId}>
-            {room.roomName ?? tr("noRoom")}
-          </option>
-        ))}
-      </select>
+      <RoomSelect roomId={roomId} roomOptions={roomOptions} onChange={onRoomChange} />
       <select
         aria-label={t("rangeLabel")}
         value={hours}
@@ -78,14 +71,8 @@ export function DashboardView() {
   const [hours, setHours] = useState<number>(DEFAULT_HOURS_OPTION);
 
   const [metric, setMetric] = useState<Metric>(DEFAULT_METRIC);
-  const { latest, points, stats, dbState, errorCode, roomOptions } = useDashboardData(
-    roomId,
-    hours,
-  );
-  const visibleReadings = useMemo(
-    () => (roomId === null ? latest : latest.filter((r) => r.roomId === roomId)),
-    [roomId, latest],
-  );
+  const { latest, points, stats, dbState, errorCode } = useDashboardData(roomId, hours);
+  const { roomOptions, visibleLatest } = useRoomFilter(latest, roomId);
   const chartRows = useMemo(() => toChartRows(points, metric), [points, metric]);
   const series = useMemo(() => seriesFromPoints(points), [points]);
 
@@ -106,18 +93,19 @@ export function DashboardView() {
         onMetricChange={setMetric}
       />
       <div className={styles.tiles}>
-        {visibleReadings.length > 0 ? (
-          visibleReadings.map((r) => <RoomTile key={`${r.roomId}-${r.sensorId}`} reading={r} />)
+        {visibleLatest.length > 0 ? (
+          visibleLatest.map((r) => <RoomTile key={`${r.roomId}-${r.sensorId}`} reading={r} />)
         ) : (
-          <p className={styles.hint}>{t("noTiles")}</p>
+          <p className={styles.hint}>{tr("noTiles")}</p>
         )}
       </div>
       <StatsRow stats={stats} metric={metric} />
-      <section className={styles.card}>
-        <h2>{t("chartTitle", { metric: tr(`metrics.${metric}`) })}</h2>
-        <div className={styles.unit}>{t("chartSubtitle", { unit: tr(`units.${metric}`) })}</div>
+      <ChartCard
+        title={t("chartTitle", { metric: tr(`metrics.${metric}`) })}
+        subtitle={t("chartSubtitle", { unit: tr(`units.${metric}`) })}
+      >
         <ReadingsChart rows={chartRows} series={series} metric={metric} />
-      </section>
+      </ChartCard>
     </div>
   );
 }

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { HOUR_OPTIONS, DEFAULT_HOURS_OPTION, isHourOption, REFRESH_MS } from "./dashboard-options";
+import {
+  HOUR_OPTIONS,
+  DEFAULT_HOURS_OPTION,
+  isHourOption,
+  DASHBOARD_REFRESH_MS,
+} from "./dashboard-options";
 
 describe("dashboard-options", () => {
   describe("HOUR_OPTIONS", () => {
@@ -28,9 +33,9 @@ describe("dashboard-options", () => {
     });
   });
 
-  describe("REFRESH_MS", () => {
+  describe("DASHBOARD_REFRESH_MS", () => {
     it("is 30000", () => {
-      expect(REFRESH_MS).toBe(30000);
+      expect(DASHBOARD_REFRESH_MS).toBe(30000);
     });
   });
 });

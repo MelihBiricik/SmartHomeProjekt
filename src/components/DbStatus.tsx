@@ -2,8 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import styles from "./DbStatus.module.css";
-
-export type DbState = "loading" | "ok" | "offline" | "error";
+import type { DbState } from "@/lib/db-state";
 
 function errorKey(code: string | null): string {
   if (!code) return "unknown";
