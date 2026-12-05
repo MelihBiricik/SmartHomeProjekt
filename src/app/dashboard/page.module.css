@@ -1,0 +1,15 @@
+.head {
+  padding-top: 40px;
+  padding-bottom: 0;
+  margin-bottom: -8px;
+}
+
+.eyebrow {
+  display: block;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #026773;
+  margin-bottom: 8px;
+}

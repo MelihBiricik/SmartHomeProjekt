@@ -23,5 +23,51 @@
   "Home": {
     "title": "ITSol SmartHome",
     "subtitle": "The Next.js rewrite is in progress."
+  },
+  "Dashboard": {
+    "eyebrow": "Live dashboard",
+    "title": "Readings from your database",
+    "roomLabel": "Select room",
+    "allRooms": "All rooms",
+    "rangeLabel": "Select time range",
+    "ranges": {
+      "6": "Last 6 hours",
+      "24": "Last 24 hours",
+      "168": "Last 7 days",
+      "720": "Last 30 days"
+    },
+    "metricLabel": "Select metric",
+    "metrics": {
+      "temperature": "Temperature",
+      "humidity": "Humidity",
+      "pressure": "Pressure"
+    },
+    "noRoom": "No room",
+    "noData": "No data",
+    "noSensor": "No sensor assigned",
+    "noReadings": "{sensor} – no readings yet",
+    "updatedAt": "Updated {time}",
+    "noTiles": "No readings in the database yet.",
+    "chartTitle": "{metric} history",
+    "chartSubtitle": "{unit} · by room",
+    "noChartData": "No readings in this time range.",
+    "stats": {
+      "min": "Min",
+      "max": "Max",
+      "avg": "Avg",
+      "count": "{count} readings in range"
+    },
+    "status": {
+      "loading": "Connecting …",
+      "ok": "Database connected",
+      "offline": "Database offline",
+      "error": "Error"
+    },
+    "errors": {
+      "invalid_input": "The request was rejected as invalid.",
+      "internal": "The server reported an internal error.",
+      "network": "The server cannot be reached.",
+      "unknown": "Unexpected response from the server."
+    }
   }
 }

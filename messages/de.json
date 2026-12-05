@@ -23,5 +23,51 @@
   "Home": {
     "title": "ITSol SmartHome",
     "subtitle": "Die Next.js-Neuentwicklung ist in Arbeit."
+  },
+  "Dashboard": {
+    "eyebrow": "Live-Dashboard",
+    "title": "Messwerte aus Ihrer Datenbank",
+    "roomLabel": "Raum auswählen",
+    "allRooms": "Alle Räume",
+    "rangeLabel": "Zeitraum auswählen",
+    "ranges": {
+      "6": "Letzte 6 Stunden",
+      "24": "Letzte 24 Stunden",
+      "168": "Letzte 7 Tage",
+      "720": "Letzte 30 Tage"
+    },
+    "metricLabel": "Messgröße auswählen",
+    "metrics": {
+      "temperature": "Temperatur",
+      "humidity": "Luftfeuchtigkeit",
+      "pressure": "Luftdruck"
+    },
+    "noRoom": "Ohne Raum",
+    "noData": "Keine Daten",
+    "noSensor": "Kein Sensor zugeordnet",
+    "noReadings": "{sensor} – noch keine Messwerte",
+    "updatedAt": "Stand {time} Uhr",
+    "noTiles": "Noch keine Messwerte in der Datenbank.",
+    "chartTitle": "Verlauf: {metric}",
+    "chartSubtitle": "{unit} · nach Raum",
+    "noChartData": "Keine Messwerte im gewählten Zeitraum.",
+    "stats": {
+      "min": "Min",
+      "max": "Max",
+      "avg": "Ø",
+      "count": "{count} Messwerte im Zeitraum"
+    },
+    "status": {
+      "loading": "Verbinde …",
+      "ok": "Datenbank verbunden",
+      "offline": "Datenbank offline",
+      "error": "Fehler"
+    },
+    "errors": {
+      "invalid_input": "Die Anfrage wurde als ungültig abgelehnt.",
+      "internal": "Der Server meldet einen internen Fehler.",
+      "network": "Der Server ist nicht erreichbar.",
+      "unknown": "Unerwartete Antwort des Servers."
+    }
   }
 }
