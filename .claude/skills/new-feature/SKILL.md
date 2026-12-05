@@ -13,7 +13,7 @@ Go from the data to the page. Each step is its own small issue if the feature is
 4. **Auth**: decide whether the route/page is public. If not, make sure `src/proxy.ts` covers its path (admin-only paths need the admin role).
 5. **Tests** `<file>.test.ts` next to the code, written first: `createDb(":memory:")`, seed the rows the case needs, call the handler with `new Request("http://localhost/api/<name>?…")` or the query function directly. Cases: happy path (body), invalid input → 400, defaults and clamping, unauthenticated → 401 / wrong role → 403 (once auth exists).
 6. **i18n**: every visible text as a key in both `messages/de.json` and `messages/en.json`. Numbers/dates/prices via `formatPrice`/`formatDateTime`.
-7. **Frontend** `src/app/<page>/page.tsx` (Server Component) + `src/components/<Name>.tsx` (`"use client"` only if it polls, holds state or handles events). Client fetches catch errors and show them in the status indicator; polling uses `setInterval` in `useEffect` with cleanup. Charts as own SVG components, no chart library, no CDN. Theme colours `#026773` / `#024959` via CSS variables. A new page gets a link in the header nav.
+7. **Frontend** `src/app/<page>/page.tsx` (Server Component) + `src/components/<Name>.tsx` (`"use client"` only if it polls, holds state or handles events). Client fetches catch errors and show them in the status indicator; polling uses `setInterval` in `useEffect` with cleanup. Charts via the shared `ReadingsChart` (Recharts), no CDN. Theme colours `#026773` / `#024959` via CSS variables. A new page gets a link in the header nav.
 8. **README** `README.md`: add the endpoint to the API table (German description).
 9. **Check** with the `check` skill, then look at it with `npm run dev` / the `run` skill.
 

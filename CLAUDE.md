@@ -21,7 +21,7 @@ What each issue did, its review findings and its open nits are in the **closing 
 - **Auth.js credentials login** (#13), roles `admin`/`user`. `src/proxy.ts` (#14; Next 16 renamed `middleware.ts` to `proxy.ts`) protects `/dashboard`, `/live`, `/alerts`, `/admin`, `/orders` and `/api/*`; public are `/`, `/shop`, `/login`, `/api/status`, `/api/ingest`. `/admin` needs the admin role.
 - **Single write path for readings:** `recordReading` in `src/lib/readings.ts` (#15); the C# SmartHomeServer posts to `/api/ingest` with `Bearer INGEST_API_KEY`.
 - API keeps the behaviour of the legacy site: "latest readings" includes rooms without sensors/readings and sensors without a room; history is averaged into buckets (≥ 900 s, ≤ ~400 points per room); live returns raw rows (window 5 min–24 h, newest first). Living room and bedroom have no sensor on purpose and show as "no data" tiles.
-- Theme colours `#026773` / `#024959`. Charts are own SVG React components (no chart library).
+- Theme colours `#026773` / `#024959`. Charts use Recharts (npm, client components, no CDN) through the shared `ReadingsChart` component (#10).
 
 ## Code language
 - **English everywhere in code:** identifiers, comments, commit messages, PR and issue titles, agents, skills, scripts.
