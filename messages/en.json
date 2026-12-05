@@ -27,8 +27,6 @@
   "Dashboard": {
     "eyebrow": "Live dashboard",
     "title": "Readings from your database",
-    "roomLabel": "Select room",
-    "allRooms": "All rooms",
     "rangeLabel": "Select time range",
     "ranges": {
       "6": "Last 6 hours",
@@ -36,26 +34,31 @@
       "168": "Last 7 days",
       "720": "Last 30 days"
     },
-    "metricLabel": "Select metric",
-    "metrics": {
-      "temperature": "Temperature",
-      "humidity": "Humidity",
-      "pressure": "Pressure"
+    "chartTitle": "{metric} history",
+    "chartSubtitle": "{unit} · by room"
+  },
+  "Readings": {
+    "units": {
+      "temperature": "°C",
+      "humidity": "%",
+      "pressure": "hPa"
     },
     "noRoom": "No room",
     "noData": "No data",
     "noSensor": "No sensor assigned",
     "noReadings": "{sensor} – no readings yet",
     "updatedAt": "Updated {time}",
-    "noTiles": "No readings in the database yet.",
-    "chartTitle": "{metric} history",
-    "chartSubtitle": "{unit} · by room",
     "noChartData": "No readings in this time range.",
     "stats": {
       "min": "Min",
       "max": "Max",
       "avg": "Avg",
       "count": "{count} readings in range"
+    },
+    "metrics": {
+      "temperature": "Temperature",
+      "humidity": "Humidity",
+      "pressure": "Pressure"
     },
     "status": {
       "loading": "Connecting …",
@@ -68,6 +71,32 @@
       "internal": "The server reported an internal error.",
       "network": "The server cannot be reached.",
       "unknown": "Unexpected response from the server."
-    }
+    },
+    "metricLabel": "Select metric",
+    "roomLabel": "Select room",
+    "allRooms": "All rooms",
+    "noTiles": "No readings in the database yet."
+  },
+  "Live": {
+    "eyebrow": "Live monitor",
+    "title": "Real-time readings of all rooms",
+    "windowLabel": "Select time window",
+    "windows": {
+      "5": "Last 5 minutes",
+      "15": "Last 15 minutes",
+      "60": "Last 60 minutes",
+      "360": "Last 6 hours",
+      "1440": "Last 24 hours"
+    },
+    "chartTitle": "Live history: {metric}",
+    "chartSubtitle": "{unit} · by room · each point = one reading",
+    "tableTitle": "Newest readings",
+    "noTableData": "No readings in the selected window.",
+    "columns": {
+      "time": "Time",
+      "room": "Room",
+      "sensor": "Sensor"
+    },
+    "sensorName": "Sensor {id}"
   }
 }

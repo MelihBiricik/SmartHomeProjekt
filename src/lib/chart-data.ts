@@ -1,10 +1,18 @@
-import type { Metric } from "./dashboard-options";
-import type { HistoryPoint, LatestReading } from "./queries";
+import type { Metric } from "./metrics";
+import type { HistoryPoint, LatestReading, LiveReading } from "./queries";
 
 export type SeriesInfo = { key: string; sensorId: number; roomName: string | null };
 
 export function seriesKey(sensorId: number): string {
   return `s${sensorId}`;
+}
+
+function compareSeries(a: SeriesInfo, b: SeriesInfo): number {
+  if (a.roomName === b.roomName) return a.sensorId - b.sensorId;
+  // rooms without a name come last
+  if (a.roomName === null) return 1;
+  if (b.roomName === null) return -1;
+  return a.roomName.localeCompare(b.roomName);
 }
 
 export function seriesFromPoints(points: HistoryPoint[]): SeriesInfo[] {
@@ -21,22 +29,24 @@ export function seriesFromPoints(points: HistoryPoint[]): SeriesInfo[] {
   }
 
   const result = Array.from(sensorMap.values());
-  result.sort((a, b) => {
-    const aName = a.roomName;
-    const bName = b.roomName;
-
-    if (aName === bName) {
-      return a.sensorId - b.sensorId;
-    }
-
-    // null LAST means non-null comes first
-    if (aName === null) return 1;
-    if (bName === null) return -1;
-
-    return aName.localeCompare(bName);
-  });
+  result.sort(compareSeries);
 
   return result;
+}
+
+export function seriesFromLatest(latest: LatestReading[]): SeriesInfo[] {
+  const sensorMap = new Map<number, SeriesInfo>();
+
+  for (const reading of latest) {
+    if (reading.sensorId === null || sensorMap.has(reading.sensorId)) continue;
+    sensorMap.set(reading.sensorId, {
+      key: seriesKey(reading.sensorId),
+      sensorId: reading.sensorId,
+      roomName: reading.roomName,
+    });
+  }
+
+  return Array.from(sensorMap.values()).sort(compareSeries);
 }
 
 export type ChartRow = Record<string, number | null>;
@@ -77,6 +87,26 @@ export function toChartRows(points: HistoryPoint[], metric: Metric): ChartRow[] 
 
     result.push(row);
   }
+
+  return result;
+}
+
+export function liveToChartRows(readings: LiveReading[], metric: Metric): ChartRow[] {
+  const result: ChartRow[] = [];
+
+  for (const reading of readings) {
+    const value = reading[metric];
+    if (value === null) continue;
+
+    const row: ChartRow = {
+      [TS_KEY]: reading.ts,
+      [seriesKey(reading.sensorId)]: value,
+    };
+
+    result.push(row);
+  }
+
+  result.sort((a, b) => (a[TS_KEY] ?? 0) - (b[TS_KEY] ?? 0));
 
   return result;
 }

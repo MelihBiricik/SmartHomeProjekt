@@ -2,7 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { getTranslations } from "next-intl/server";
 import { DashboardView } from "@/components/DashboardView";
-import styles from "./page.module.css";
+import styles from "../readings-head.module.css";
 
 export default async function DashboardPage() {
   const t = await getTranslations("Dashboard");

@@ -5,7 +5,8 @@ import type { LatestReading } from "@/lib/queries";
 import styles from "./RoomTile.module.css";
 import { formatNumber, formatDateTime } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
-import { METRIC_UNITS, METRIC_DIGITS, METRICS, type Metric } from "@/lib/dashboard-options";
+import { METRIC_DIGITS, METRICS, type Metric } from "@/lib/metrics";
+import { EMPTY_VALUE } from "@/lib/empty-value";
 
 interface RoomTileProps {
   reading: LatestReading;
@@ -20,18 +21,18 @@ function MetricValue({
   locale: Locale;
   metric: Metric;
 }) {
-  const t = useTranslations("Dashboard");
+  const t = useTranslations("Readings");
   if (value === null) return null;
   return (
     <div className={styles.value}>
-      {formatNumber(value, locale, METRIC_DIGITS[metric])} {METRIC_UNITS[metric]}
+      {formatNumber(value, locale, METRIC_DIGITS[metric])} {t(`units.${metric}`)}
       <small>{t(`metrics.${metric}`)}</small>
     </div>
   );
 }
 
 export function RoomTile({ reading }: RoomTileProps) {
-  const t = useTranslations("Dashboard");
+  const t = useTranslations("Readings");
   const locale = useLocale() as Locale;
 
   const isEmpty = reading.sensorId === null || reading.ts === null;
@@ -52,7 +53,8 @@ export function RoomTile({ reading }: RoomTileProps) {
       <div className={styles.values}>
         {isEmpty ? (
           <div className={styles.value}>
-            –<small>{t("noData")}</small>
+            {EMPTY_VALUE}
+            <small>{t("noData")}</small>
           </div>
         ) : (
           METRICS.map((metric) => (

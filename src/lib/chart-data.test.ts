@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import type { Metric } from "./dashboard-options";
+import type { Metric } from "./metrics";
 import type { HistoryPoint, LatestReading } from "./queries";
 import { seriesFromPoints, toChartRows, groupTilesByRoom } from "./chart-data";
 

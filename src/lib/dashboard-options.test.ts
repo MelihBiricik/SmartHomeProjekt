@@ -3,10 +3,7 @@ import {
   HOUR_OPTIONS,
   DEFAULT_HOURS_OPTION,
   isHourOption,
-  METRICS,
-  METRIC_UNITS,
-  METRIC_DIGITS,
-  REFRESH_MS,
+  DASHBOARD_REFRESH_MS,
 } from "./dashboard-options";
 
 describe("dashboard-options", () => {
@@ -36,18 +33,9 @@ describe("dashboard-options", () => {
     });
   });
 
-  describe("METRICS", () => {
-    it("every METRIC has a unit and digits entry", () => {
-      for (const metric of METRICS) {
-        expect(METRIC_UNITS[metric]).toBeDefined();
-        expect(METRIC_DIGITS[metric]).toBeDefined();
-      }
-    });
-  });
-
-  describe("REFRESH_MS", () => {
+  describe("DASHBOARD_REFRESH_MS", () => {
     it("is 30000", () => {
-      expect(REFRESH_MS).toBe(30000);
+      expect(DASHBOARD_REFRESH_MS).toBe(30000);
     });
   });
 });
