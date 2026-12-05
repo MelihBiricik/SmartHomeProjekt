@@ -1,0 +1,44 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.loading {
+  background: #e6efef;
+  color: var(--color-muted);
+}
+
+.ok {
+  background: #e2f3ea;
+  color: #1e7a45;
+}
+
+.offline {
+  background: #f9e6e6;
+  color: #b03a3a;
+}
+
+.error {
+  background: #f9e6e6;
+  color: #b03a3a;
+}
+
+.message {
+  font-size: 13px;
+  color: #b03a3a;
+  max-width: 320px;
+  text-align: right;
+}
