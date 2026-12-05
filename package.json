@@ -16,7 +16,8 @@
     "prepare": "husky",
     "secretlint": "secretlint \"**/*\"",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx scripts/migrate.ts"
+    "db:migrate": "tsx scripts/migrate.ts",
+    "seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
