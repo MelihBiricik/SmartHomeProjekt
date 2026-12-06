@@ -1,10 +1,11 @@
 "use server";
 
-import { AuthError } from "next-auth";
+import { AuthError, CredentialsSignin } from "next-auth";
 import { redirect } from "next/navigation";
 import { signIn, signOut } from "@/auth";
 import { credentialsSchema } from "@/lib/users";
 import { DEFAULT_REDIRECT, sanitizeRedirect } from "@/lib/redirect";
+import { RATE_LIMITED_CODE } from "@/lib/authorize";
 
 export async function login(formData: FormData): Promise<void> {
   const rawUsername = String(formData.get("username") ?? "");
@@ -26,14 +27,18 @@ export async function login(formData: FormData): Promise<void> {
     });
   } catch (error) {
     if (error instanceof AuthError) {
-      redirect(loginErrorUrl(redirectTo));
+      redirect(loginErrorUrl(redirectTo, isRateLimited(error) ? "rate" : "invalid"));
     }
     throw error;
   }
 }
 
-function loginErrorUrl(redirectTo: string): string {
-  const base = "/login?error=invalid";
+function isRateLimited(error: AuthError): boolean {
+  return error instanceof CredentialsSignin && error.code === RATE_LIMITED_CODE;
+}
+
+function loginErrorUrl(redirectTo: string, reason = "invalid"): string {
+  const base = `/login?error=${reason}`;
   if (redirectTo === DEFAULT_REDIRECT) {
     return base;
   }
