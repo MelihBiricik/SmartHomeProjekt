@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { settings } from "@/db/schema";
-import { sql } from "drizzle-orm";
+import { inArray, sql } from "drizzle-orm";
 
 export const DATA_SOURCES = ["ingest", "simulator", "both"] as const;
 export type DataSource = (typeof DATA_SOURCES)[number];
@@ -26,7 +26,7 @@ export function getSettings(db: Db): Settings {
   const result = db
     .select({ key: settings.key, value: settings.value })
     .from(settings)
-    .where(sql`${settings.key} IN ('dataSource', 'simulatorIntervalSeconds')`)
+    .where(inArray(settings.key, ["dataSource", "simulatorIntervalSeconds"]))
     .all();
 
   const map = new Map(result.map((row) => [row.key, row.value]));

@@ -1,7 +1,6 @@
 import type { ReadingProfile } from "@/db/seed-data";
 import { DEFAULT_PROFILE } from "@/db/seed-data";
 
-// Named constants for simulation parameters
 const TEMPERATURE_SWING = 2.5;
 const TEMPERATURE_NOISE = 0.8;
 const HUMIDITY_SWING = 5;
@@ -11,19 +10,16 @@ const PRESSURE_NOISE = 1.5;
 const PRESSURE_PERIOD_MS = 8.64e7;
 const CYCLE_PHASE_HOURS = 6;
 
-// Type for reading values
 export type ReadingValues = {
   temperature: number;
   humidity: number;
   pressure: number;
 };
 
-// Helper function to round to 2 decimal places
 export function round2(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
-// Simulate environmental readings based on timestamp
 export function simulateValues(
   ts: number,
   random: () => number = Math.random,

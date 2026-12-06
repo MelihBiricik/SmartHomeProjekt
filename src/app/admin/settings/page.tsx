@@ -9,7 +9,7 @@ import {
 } from "@/lib/settings";
 import { getDb } from "@/db/client";
 import { saveSettings } from "./actions";
-import styles from "./settings.module.css";
+import styles from "../../form-card.module.css";
 
 export default async function AdminSettingsPage({
   searchParams,

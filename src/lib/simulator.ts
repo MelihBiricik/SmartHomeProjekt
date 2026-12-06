@@ -6,7 +6,8 @@ import { simulateValues } from "@/lib/reading-model";
 import { getSettings } from "@/lib/settings";
 import { READING_PROFILES, DEFAULT_PROFILE } from "@/db/seed-data";
 
-const DEFAULT_RETRY_DELAY_MS = 15000;
+const MS_PER_SECOND = 1000;
+const DEFAULT_RETRY_DELAY_MS = 15 * MS_PER_SECOND;
 
 export const SIMULATOR_GUARD_KEY = "__smartHomeSimulatorStarted";
 
@@ -17,7 +18,6 @@ export type SimulatorDeps = {
 };
 
 export function simulateTick(db: Db, now: number): number {
-  // Select all sensors left-joined with rooms
   const sensorRoomPairs = db
     .select({
       id: sensors.id,
@@ -45,20 +45,16 @@ export function simulateTick(db: Db, now: number): number {
   return count;
 }
 
+function guardStore(): Record<string, boolean | undefined> {
+  return globalThis as typeof globalThis & Record<string, boolean | undefined>;
+}
+
 export function startSimulator(deps: SimulatorDeps): boolean {
-  // Check if simulator is already running
-  const guard = (globalThis as typeof globalThis & Record<string, boolean | undefined>)[
-    SIMULATOR_GUARD_KEY
-  ];
-  if (guard === true) {
+  const store = guardStore();
+  if (store[SIMULATOR_GUARD_KEY] === true) {
     return false;
   }
-
-  // Mark as running
-  (globalThis as typeof globalThis & Record<string, boolean | undefined>)[SIMULATOR_GUARD_KEY] =
-    true;
-
-  // Run a round immediately
+  store[SIMULATOR_GUARD_KEY] = true;
   runRound(deps);
 
   return true;
@@ -73,7 +69,7 @@ function runRound(deps: SimulatorDeps): void {
       simulateTick(db, (deps.now ?? Date.now)());
     }
 
-    const delay = settings.simulatorIntervalSeconds * 1000;
+    const delay = settings.simulatorIntervalSeconds * MS_PER_SECOND;
     deps.setTimer(() => runRound(deps), delay);
   } catch (err) {
     console.error("Simulator tick failed", err);

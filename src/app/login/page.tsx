@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { login } from "./actions";
 import { sanitizeRedirect } from "@/lib/redirect";
-import styles from "./login.module.css";
+import styles from "../form-card.module.css";
 
 export const dynamic = "force-dynamic";
 

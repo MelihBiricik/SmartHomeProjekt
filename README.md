@@ -91,7 +91,8 @@ Fehler bei den Datenrouten: `500 { error, code }`; ungültige Eingaben: `400 { e
   - `temperature` (-40 bis 85), `humidity` (0 bis 100), `pressure` (300 bis 1100 hPa): jeweils optional oder `null`, mindestens ein Wert ist Pflicht.
   - `ts`: optional, Epoch-Millisekunden, höchstens 7 Tage alt und höchstens 5 Minuten in der Zukunft (Standard: jetzt).
 - Werte außerhalb der Bereiche werden abgelehnt, nicht begrenzt.
-- Prüfreihenfolge: 503, 429, 401, 413, 400, 404.
+- Prüfreihenfolge: 503, 429, 401, 409, 413, 400, 404/201.
+- Die Datenquelle (`dataSource`: `ingest`, `simulator` oder `both`) stellt ein Admin unter `/admin/settings` ein; bei `simulator` lehnt die Route Messwerte mit 409 ab.
 
 | Status | Antwort (JSON)                                    | Bedeutung                                                   |
 | ------ | ------------------------------------------------- | ----------------------------------------------------------- |
@@ -99,6 +100,7 @@ Fehler bei den Datenrouten: `500 { error, code }`; ungültige Eingaben: `400 { e
 | 400    | `{ error, code: "invalid_input" }`                | Ungültiges JSON oder ungültige Werte                        |
 | 401    | `{ error, code: "unauthorized" }`                 | Schlüssel fehlt oder ist falsch                             |
 | 404    | `{ error, code: "sensor_not_found" }`             | Unbekannte `sensorId`                                       |
+| 409    | `{ error, code: "ingest_disabled_by_mode" }`      | Datenquelle ist "Nur Simulator"                             |
 | 413    | `{ error, code: "payload_too_large" }`            | Body größer als 4096 Bytes                                  |
 | 429    | `{ error, code: "rate_limited" }` + `Retry-After` | Mehr als 120 Anfragen pro Minute je IP                      |
 | 503    | `{ error, code: "ingest_disabled" }`              | `INGEST_API_KEY` ist nicht gesetzt                          |
