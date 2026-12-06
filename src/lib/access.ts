@@ -41,13 +41,23 @@ export function normalizePathname(pathname: string): string | null {
     pathname = pathname.slice(0, -1);
   }
 
+  // Check for '.' or '..' segments
+  const segments = pathname.split("/");
+  if (segments.some((seg) => seg === "." || seg === "..")) {
+    return null;
+  }
+
   return pathname;
 }
 
 export function decideAccess(pathname: string, user: AccessUser): AccessDecision {
   const normalizedPathname = normalizePathname(pathname);
   if (normalizedPathname === null) {
-    return "forbidden";
+    // Check RAW pathname (lowercased) for /api prefix
+    if (pathname.toLowerCase().startsWith("/api")) {
+      return "unauthorized";
+    }
+    return "login";
   }
 
   // 1. Public Exact

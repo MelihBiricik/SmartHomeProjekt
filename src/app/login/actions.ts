@@ -6,7 +6,9 @@ import { redirect } from "next/navigation";
 import { signIn, signOut } from "@/auth";
 import { credentialsSchema } from "@/lib/users";
 import { DEFAULT_REDIRECT, sanitizeRedirect } from "@/lib/redirect";
-import { getClientIp, loginLimiter } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { checkLoginLimit } from "@/lib/login-limit";
+import { getEnv } from "@/lib/env";
 
 export async function login(formData: FormData): Promise<void> {
   const rawUsername = String(formData.get("username") ?? "");
@@ -20,8 +22,8 @@ export async function login(formData: FormData): Promise<void> {
     redirect(loginErrorUrl(redirectTo));
   }
 
-  const ip = getClientIp(await headers());
-  const limit = loginLimiter.check(`${ip}:${parsed.data.username.toLowerCase()}`);
+  const ip = getClientIp(await headers(), getEnv().TRUST_PROXY);
+  const limit = checkLoginLimit(parsed.data.username, ip);
   if (!limit.ok) {
     redirect(loginErrorUrl(redirectTo, "rate"));
   }

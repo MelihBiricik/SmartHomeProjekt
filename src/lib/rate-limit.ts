@@ -36,10 +36,15 @@ export const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 export const INGEST_LIMIT = 120;
 export const INGEST_WINDOW_MS = 60 * 1000;
 
-export const loginLimiter = createRateLimiter({ limit: LOGIN_LIMIT, windowMs: LOGIN_WINDOW_MS });
 export const ingestLimiter = createRateLimiter({ limit: INGEST_LIMIT, windowMs: INGEST_WINDOW_MS });
 
-export function getClientIp(headers: { get(name: string): string | null }): string {
+export function getClientIp(
+  headers: { get(name: string): string | null },
+  trustProxy: boolean,
+): string {
+  if (!trustProxy) {
+    return "local";
+  }
   const forwarded = headers.get("x-forwarded-for");
   if (forwarded) {
     const first = forwarded.split(",")[0]?.trim();

@@ -1,7 +1,14 @@
 import { auth } from "@/auth";
 import { handleRequest } from "@/lib/proxy-handler";
+import { NextRequest, NextFetchEvent } from "next/server";
 
-export const proxy = auth((req) => handleRequest(req, req.auth));
+export async function proxy(req: NextRequest, evt: NextFetchEvent): Promise<Response> {
+  const wrapped = (await auth((r) => handleRequest(r, r.auth))) as unknown as (
+    req: NextRequest,
+    evt: NextFetchEvent,
+  ) => Promise<Response> | Response;
+  return wrapped(req, evt);
+}
 
 // Excludes static assets and files with extensions
 export const config = {

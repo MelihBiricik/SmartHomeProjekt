@@ -46,14 +46,24 @@ describe("createRateLimiter", () => {
 });
 
 describe("getClientIp", () => {
-  it("extracts first IP from x-forwarded-for", () => {
-    const headers = { get: () => "1.2.3.4, 5.6.7.8" };
-    expect(getClientIp(headers)).toBe("1.2.3.4");
+  it("returns 'local' when trustProxy is false (XFF ignored)", () => {
+    const headers = { get: () => "1.2.3.4" };
+    expect(getClientIp(headers, false)).toBe("local");
   });
 
-  it("returns 'local' for empty string", () => {
+  it("extracts first IP from x-forwarded-for when trustProxy is true", () => {
+    const headers = { get: () => "1.2.3.4, 5.6.7.8" };
+    expect(getClientIp(headers, true)).toBe("1.2.3.4");
+  });
+
+  it("returns 'local' for blank header when trustProxy is true", () => {
     const headers = { get: () => " " };
-    expect(getClientIp(headers)).toBe("local");
+    expect(getClientIp(headers, true)).toBe("local");
+  });
+
+  it("returns 'local' for null header when trustProxy is true", () => {
+    const headers = { get: () => null };
+    expect(getClientIp(headers, true)).toBe("local");
   });
 });
 

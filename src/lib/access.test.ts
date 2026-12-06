@@ -28,7 +28,11 @@ describe("decideAccess", () => {
       ["/api//rooms", "unauthorized"],
       ["/api/rooms/", "unauthorized"],
       ["/%61pi/rooms", "unauthorized"],
-      ["/api/%E0%A4%A", "forbidden"],
+      ["/api/%E0%A4%A", "unauthorized"],
+      ["/api/status/../rooms", "unauthorized"],
+      ["/api/status%2F..%2Frooms", "unauthorized"],
+      ["/api/status/%2e%2e/rooms", "unauthorized"],
+      ["/api/./rooms", "unauthorized"],
     ])("%s returns %s", (path, expected) => {
       expect(decideAccess(path, null)).toBe(expected);
     });
@@ -90,11 +94,20 @@ describe("decideAccess", () => {
   });
 });
 
+describe("dot segments on pages", () => {
+  it.each(["/shop/../dashboard", "/shop%2F..%2Fdashboard"])("%s redirects to login", (path) => {
+    expect(decideAccess(path, null)).toBe("login");
+  });
+});
+
 describe("normalizePathname", () => {
   it.each([
     ["/a//b/", "/a/b"],
     ["/", "/"],
     ["/%E0%A4%A", null],
+    ["/api/status/../rooms", null],
+    ["/api/status%2F..%2Frooms", null],
+    ["/shop/./x", null],
   ])("%s === %s", (input, expected) => {
     expect(normalizePathname(input)).toBe(expected);
   });

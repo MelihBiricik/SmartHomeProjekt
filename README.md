@@ -86,7 +86,8 @@ Fehler bei den Datenrouten: `500 { error, code }`; ungültige Eingaben: `400 { e
 - Alle anderen `/api/*`-Routen liefern ohne Anmeldung `401`.
 - `/dashboard`, `/live`, `/alerts`, `/orders` und `/admin` leiten ohne Anmeldung auf `/login` um.
 - `/admin` und `/api/admin/*` sind nur für die Rolle `admin` erreichbar (sonst `403`).
-- Login: höchstens 5 Versuche pro 15 Minuten je IP und Benutzername.
+- Login: höchstens 5 Versuche pro 15 Minuten je Benutzername (unabhängig von der IP, Groß-/Kleinschreibung egal) und zusätzlich je IP und Benutzername.
+- `X-Forwarded-For` wird nur beachtet, wenn `TRUST_PROXY=true` gesetzt ist (nur hinter einem vertrauenswürdigen Reverse Proxy); sonst zählen alle Anfragen als eine IP.
 - Sicherheits-Header: CSP mit Nonce, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`.
 
 ## Legacy-API-Endpunkte (Express, bis #23)
