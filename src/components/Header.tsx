@@ -2,9 +2,13 @@ import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import LanguageSwitch from "./LanguageSwitch";
 import styles from "./Header.module.css";
+import { auth } from "@/auth";
+import { logout } from "@/app/login/actions";
 
 export async function Header() {
   const t = await getTranslations("Header");
+  const session = await auth();
+  const tAuth = await getTranslations("Auth");
 
   const NAV_ITEMS = [
     { href: "/", key: "home" },
@@ -30,6 +34,24 @@ export async function Header() {
           ))}
         </nav>
         <LanguageSwitch />
+        <div className={styles.account}>
+          {session?.user ? (
+            <>
+              <span className={styles.user}>
+                {tAuth("loggedInAs", { username: session.user.name ?? "" })}
+              </span>
+              <form action={logout}>
+                <button type="submit" className={styles.logout}>
+                  {tAuth("logout")}
+                </button>
+              </form>
+            </>
+          ) : (
+            <Link href="/login" className={styles.loginLink}>
+              {tAuth("login")}
+            </Link>
+          )}
+        </div>
       </div>
     </header>
   );

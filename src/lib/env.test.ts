@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { parseEnv, getEnv, resetEnvCache } from "./env";
+import { parseEnv, getEnv, resetEnvCache, requireAuthSecret } from "./env";
 
 describe("parseEnv", () => {
   it("empty source gives DATABASE_PATH and optional keys undefined", () => {
@@ -43,5 +43,32 @@ describe("getEnv", () => {
     const env1 = getEnv();
     const env2 = getEnv();
     expect(env1).toBe(env2);
+  });
+});
+
+describe("requireAuthSecret", () => {
+  beforeEach(() => {
+    resetEnvCache();
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("returns the secret when AUTH_SECRET is 'x'.repeat(32)", () => {
+    vi.stubEnv("AUTH_SECRET", "x".repeat(32));
+    const secret = requireAuthSecret();
+    expect(secret).toBe("x".repeat(32));
+  });
+
+  it("throws 'AUTH_SECRET is not set' when AUTH_SECRET stubbed to ''", () => {
+    vi.stubEnv("AUTH_SECRET", "");
+    expect(() => requireAuthSecret()).toThrow("AUTH_SECRET is not set");
+  });
+
+  it("the thrown message does not contain any secret value", () => {
+    vi.stubEnv("AUTH_SECRET", "");
+    expect(() => requireAuthSecret()).not.toThrow(/x{8}/);
+    expect(() => requireAuthSecret()).toThrow(/^AUTH_SECRET is not set$/);
   });
 });
