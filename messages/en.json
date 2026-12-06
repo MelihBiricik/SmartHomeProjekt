@@ -109,5 +109,20 @@
     "login": "Login",
     "logout": "Logout",
     "loggedInAs": "Signed in as {username}"
+  },
+  "Admin": {
+    "title": "Settings",
+    "dataSourceLabel": "Data source",
+    "dataSource": {
+      "ingest": "Ingest only (real sensors)",
+      "simulator": "Simulator only",
+      "both": "Ingest and simulator"
+    },
+    "intervalLabel": "Simulator interval (seconds)",
+    "intervalHint": "Between {min} and {max} seconds.",
+    "save": "Save",
+    "saved": "Settings saved.",
+    "errorDataSource": "Invalid data source.",
+    "errorInterval": "The interval must be between {min} and {max} seconds."
   }
 }

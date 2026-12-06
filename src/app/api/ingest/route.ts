@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getDb } from "@/db/client";
 import { recordReading, SensorNotFoundError } from "@/lib/readings";
 import { getEnv } from "@/lib/env";
+import { getSettings } from "@/lib/settings";
 import { ingestLimiter, getClientIp } from "@/lib/rate-limit";
 import { apiError, badRequest } from "@/lib/api-error";
 import { createIngestSchema, MAX_BODY_BYTES } from "@/lib/ingest-schema";
@@ -55,6 +56,11 @@ async function ingest(request: Request): Promise<NextResponse> {
 
   if (!isAuthorized(request, INGEST_API_KEY)) {
     return json({ error: "Unauthorized", code: "unauthorized" }, 401);
+  }
+
+  // This check follows the key check so only authenticated clients learn the mode
+  if (getSettings(getDb()).dataSource === "simulator") {
+    return json({ error: "Conflict", code: "ingest_disabled_by_mode" }, 409);
   }
 
   if (isDeclaredTooLarge(request)) {

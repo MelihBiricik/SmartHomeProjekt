@@ -20,7 +20,8 @@
       color: #21353a;
     }
 
-    input {
+    input,
+    select {
       padding: 10px 12px;
       border: 1.5px solid #d8e4e5;
       border-radius: 10px;
