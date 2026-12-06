@@ -1,14 +1,11 @@
 "use server";
 
-import { AuthError } from "next-auth";
-import { headers } from "next/headers";
+import { AuthError, CredentialsSignin } from "next-auth";
 import { redirect } from "next/navigation";
 import { signIn, signOut } from "@/auth";
 import { credentialsSchema } from "@/lib/users";
 import { DEFAULT_REDIRECT, sanitizeRedirect } from "@/lib/redirect";
-import { getClientIp } from "@/lib/rate-limit";
-import { checkLoginLimit } from "@/lib/login-limit";
-import { getEnv } from "@/lib/env";
+import { RATE_LIMITED_CODE } from "@/lib/authorize";
 
 export async function login(formData: FormData): Promise<void> {
   const rawUsername = String(formData.get("username") ?? "");
@@ -22,12 +19,6 @@ export async function login(formData: FormData): Promise<void> {
     redirect(loginErrorUrl(redirectTo));
   }
 
-  const ip = getClientIp(await headers(), getEnv().TRUST_PROXY);
-  const limit = checkLoginLimit(parsed.data.username, ip);
-  if (!limit.ok) {
-    redirect(loginErrorUrl(redirectTo, "rate"));
-  }
-
   try {
     await signIn("credentials", {
       username: parsed.data.username,
@@ -36,10 +27,14 @@ export async function login(formData: FormData): Promise<void> {
     });
   } catch (error) {
     if (error instanceof AuthError) {
-      redirect(loginErrorUrl(redirectTo));
+      redirect(loginErrorUrl(redirectTo, isRateLimited(error) ? "rate" : "invalid"));
     }
     throw error;
   }
+}
+
+function isRateLimited(error: AuthError): boolean {
+  return error instanceof CredentialsSignin && error.code === RATE_LIMITED_CODE;
 }
 
 function loginErrorUrl(redirectTo: string, reason = "invalid"): string {

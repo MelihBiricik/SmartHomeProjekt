@@ -1,8 +1,9 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { getDb } from "@/db/client";
-import { requireAuthSecret } from "@/lib/env";
-import { credentialsSchema, verifyCredentials } from "@/lib/users";
+import { authorizeCredentials } from "@/lib/authorize";
+import { getEnv, requireAuthSecret } from "@/lib/env";
+import { checkLoginLimit } from "@/lib/login-limit";
 
 const SESSION_MAX_AGE_SECONDS = 8 * 60 * 60;
 
@@ -23,12 +24,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth(() => ({
         username: {},
         password: {},
       },
-      async authorize(raw) {
-        const parsed = credentialsSchema.safeParse(raw);
-        if (!parsed.success) return null;
-        const user = await verifyCredentials(getDb(), parsed.data.username, parsed.data.password);
-        return user ? { id: String(user.id), name: user.username, role: user.role } : null;
-      },
+      authorize: (raw, request) =>
+        authorizeCredentials(raw, request.headers, {
+          db: getDb(),
+          checkLimit: checkLoginLimit,
+          trustProxy: getEnv().TRUST_PROXY,
+        }),
     }),
   ],
   callbacks: {
