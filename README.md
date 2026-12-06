@@ -77,8 +77,53 @@ Die CI (`.github/workflows/check.yml`) führt `.claude/scripts/check.sh` (Lint, 
 | `GET /api/readings/live?minutes=60&limit=1000&roomId=` | `[{ id, sensorId, roomId, ts, temperature, humidity, pressure }]`                                           | Rohe Messwerte, neueste zuerst; `minutes` 5-1440, `limit` 1-10000 (begrenzt)                                          |
 | `GET /api/stats?hours=24&roomId=`                      | `[{ sensorId, roomId, roomName, count, temperature: { min, max, avg }, humidity, pressure }]`               | Min/Max/Durchschnitt je Sensor; `hours` 1-2160 (begrenzt)                                                             |
 | `GET /api/status`                                      | `{ db: "ok" }` oder `{ db: "offline" }`                                                                     | Prüft die Datenbank-Verbindung                                                                                        |
+| `POST /api/ingest`                                     | `{ id, sensorId, ts }`                                                                                      | Speichert einen Messwert (Bearer-Schlüssel, siehe Ingest-Schnittstelle)                                               |
 
 Fehler bei den Datenrouten: `500 { error, code }`; ungültige Eingaben: `400 { error, code }`. Zahlen außerhalb des erlaubten Bereichs werden begrenzt; nicht numerische Werte (`abc`, `12x`) und ein ungültiges `roomId` ergeben `400`.
+
+### Ingest-Schnittstelle für den C#-SmartHomeServer
+
+`POST /api/ingest` speichert einen Messwert und ist der einzige Schreibweg für Messwerte. Der Schlüssel steht als `INGEST_API_KEY` (mindestens 16 Zeichen) in der `.env`; ohne Schlüssel ist die Route deaktiviert.
+
+- Header: `Authorization: Bearer <INGEST_API_KEY>` (Vergleich in konstanter Zeit).
+- Body: JSON, höchstens 4096 Bytes.
+  - `sensorId`: ganze Zahl > 0.
+  - `temperature` (-40 bis 85), `humidity` (0 bis 100), `pressure` (300 bis 1100 hPa): jeweils optional oder `null`, mindestens ein Wert ist Pflicht.
+  - `ts`: optional, Epoch-Millisekunden, höchstens 7 Tage alt und höchstens 5 Minuten in der Zukunft (Standard: jetzt).
+- Werte außerhalb der Bereiche werden abgelehnt, nicht begrenzt.
+- Prüfreihenfolge: 503, 429, 401, 413, 400, 404.
+
+| Status | Antwort (JSON)                                    | Bedeutung                                                   |
+| ------ | ------------------------------------------------- | ----------------------------------------------------------- |
+| 201    | `{ id, sensorId, ts }`                            | Messwert gespeichert, `lastSeenAt` des Sensors aktualisiert |
+| 400    | `{ error, code: "invalid_input" }`                | Ungültiges JSON oder ungültige Werte                        |
+| 401    | `{ error, code: "unauthorized" }`                 | Schlüssel fehlt oder ist falsch                             |
+| 404    | `{ error, code: "sensor_not_found" }`             | Unbekannte `sensorId`                                       |
+| 413    | `{ error, code: "payload_too_large" }`            | Body größer als 4096 Bytes                                  |
+| 429    | `{ error, code: "rate_limited" }` + `Retry-After` | Mehr als 120 Anfragen pro Minute je IP                      |
+| 503    | `{ error, code: "ingest_disabled" }`              | `INGEST_API_KEY` ist nicht gesetzt                          |
+
+Beispiel mit curl:
+
+```bash
+curl -X POST http://localhost:3000/api/ingest \
+  -H "Authorization: Bearer $INGEST_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"sensorId":1,"temperature":21.5,"humidity":48,"pressure":1013}'
+```
+
+Beispiel in C# (Schlüssel aus der Konfiguration, nicht im Code):
+
+```csharp
+var apiKey = configuration["IngestApiKey"]
+    ?? throw new InvalidOperationException("IngestApiKey fehlt in der Konfiguration");
+using var client = new HttpClient { BaseAddress = new Uri("http://localhost:3000") };
+client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
+
+var reading = new { sensorId = 1, temperature = 21.5, humidity = 48, pressure = 1013 };
+var response = await client.PostAsJsonAsync("/api/ingest", reading);
+response.EnsureSuccessStatusCode();
+```
 
 ### Zugriffsschutz
 
