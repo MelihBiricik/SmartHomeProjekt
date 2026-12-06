@@ -8,6 +8,7 @@ const envSchema = z.object({
     z.string().min(16).optional(),
   ),
   NODE_ENV: z.enum(["development", "production", "test"]).default("production"),
+  NEXT_PHASE: z.preprocess((val) => (val === "" ? undefined : val), z.string().optional()),
   TRUST_PROXY: z.preprocess((v) => v === "true" || v === "1", z.boolean()),
 });
 

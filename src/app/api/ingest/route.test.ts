@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createDb } from "@/db/client";
 import { sensors, readings } from "@/db/schema";
 import { resetEnvCache } from "@/lib/env";
+import { updateSettings } from "@/lib/settings";
 import { INGEST_LIMIT } from "@/lib/rate-limit";
 import { POST } from "./route";
 import { eq } from "drizzle-orm";
@@ -154,6 +155,26 @@ describe("POST /api/ingest", () => {
     expect(res.status).toBe(401);
     const json = await res.json();
     expect(json).toEqual({ error: "Unauthorized", code: "unauthorized" });
+  });
+
+  it("returns 409 in simulator mode with a valid key and stores nothing", async () => {
+    updateSettings(db, { dataSource: "simulator", simulatorIntervalSeconds: 15 });
+    const res = await POST(call(validBody));
+    expect(res.status).toBe(409);
+    expect(await res.json()).toEqual({ error: "Conflict", code: "ingest_disabled_by_mode" });
+    expect(db.select().from(readings).all()).toHaveLength(0);
+  });
+
+  it("returns 401 in simulator mode with a wrong key (mode not leaked)", async () => {
+    updateSettings(db, { dataSource: "simulator", simulatorIntervalSeconds: 15 });
+    const res = await POST(call(validBody, { Authorization: "Bearer wrong-key-1234567890" }));
+    expect(res.status).toBe(401);
+  });
+
+  it("accepts readings in both mode", async () => {
+    updateSettings(db, { dataSource: "both", simulatorIntervalSeconds: 15 });
+    const res = await POST(call(validBody));
+    expect(res.status).toBe(201);
   });
 
   it("should return 429 rate_limited after exceeding quota", async () => {

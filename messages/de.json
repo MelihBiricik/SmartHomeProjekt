@@ -109,5 +109,20 @@
     "login": "Login",
     "logout": "Logout",
     "loggedInAs": "Angemeldet als {username}"
+  },
+  "Admin": {
+    "title": "Einstellungen",
+    "dataSourceLabel": "Datenquelle",
+    "dataSource": {
+      "ingest": "Nur Ingest (echte Sensoren)",
+      "simulator": "Nur Simulator",
+      "both": "Ingest und Simulator"
+    },
+    "intervalLabel": "Simulator-Intervall (Sekunden)",
+    "intervalHint": "Zwischen {min} und {max} Sekunden.",
+    "save": "Speichern",
+    "saved": "Einstellungen gespeichert.",
+    "errorDataSource": "Ungültige Datenquelle.",
+    "errorInterval": "Das Intervall muss zwischen {min} und {max} Sekunden liegen."
   }
 }

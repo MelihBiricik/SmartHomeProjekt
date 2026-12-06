@@ -1,5 +1,6 @@
 import { eq } from "drizzle-orm";
 import type { Db } from "./client";
+import { simulateValues } from "@/lib/reading-model";
 import { rooms, sensors, readings, products } from "./schema";
 import {
   SEED_ROOMS,
@@ -69,32 +70,12 @@ function seedReadings(tx: Tx, now: number): void {
 
     const roomName = sensor.roomId === null ? undefined : roomNames.get(sensor.roomId);
     const profile = (roomName && READING_PROFILES[roomName]) || DEFAULT_PROFILE;
-
     const points: (typeof readings.$inferInsert)[] = [];
     const start = now - READING_DAYS * 24 * 60 * 60 * 1000;
 
     for (let ts = start; ts <= now; ts += READING_INTERVAL_MS) {
-      const date = new Date(ts);
-      const hour = date.getHours() + date.getMinutes() / 60;
-      const dailyCycle = Math.sin(((hour - 6) / 24) * 2 * Math.PI);
-
-      const temperature =
-        Math.round((profile.temperature + dailyCycle * 2.5 + (Math.random() - 0.5) * 0.8) * 100) /
-        100;
-      const humidity =
-        Math.round((profile.humidity - dailyCycle * 5 + (Math.random() - 0.5) * 4) * 100) / 100;
-      const pressure =
-        Math.round(
-          (profile.pressure + Math.sin(ts / 8.64e7) * 6 + (Math.random() - 0.5) * 1.5) * 100,
-        ) / 100;
-
-      points.push({
-        sensorId: sensor.id,
-        ts,
-        temperature,
-        humidity,
-        pressure,
-      });
+      const values = simulateValues(ts, Math.random, profile);
+      points.push({ sensorId: sensor.id, ts, ...values });
     }
 
     for (let i = 0; i < points.length; i += INSERT_CHUNK_SIZE) {
