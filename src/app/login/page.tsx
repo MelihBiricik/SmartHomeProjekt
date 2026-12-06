@@ -20,7 +20,7 @@ export default async function LoginPage({
         <h1>{t("title")}</h1>
         {params.error ? (
           <p role="alert" className={styles.error}>
-            {t("invalidCredentials")}
+            {params.error === "rate" ? t("tooManyAttempts") : t("invalidCredentials")}
           </p>
         ) : null}
         <input type="hidden" name="redirectTo" value={redirectTo} />

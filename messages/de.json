@@ -105,6 +105,7 @@
     "password": "Passwort",
     "submit": "Anmelden",
     "invalidCredentials": "Benutzername oder Passwort ist falsch.",
+    "tooManyAttempts": "Zu viele Anmeldeversuche. Bitte später erneut versuchen.",
     "login": "Login",
     "logout": "Logout",
     "loggedInAs": "Angemeldet als {username}"

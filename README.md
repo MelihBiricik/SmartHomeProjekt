@@ -80,6 +80,15 @@ Die CI (`.github/workflows/check.yml`) führt `.claude/scripts/check.sh` (Lint, 
 
 Fehler bei den Datenrouten: `500 { error, code }`; ungültige Eingaben: `400 { error, code }`. Zahlen außerhalb des erlaubten Bereichs werden begrenzt; nicht numerische Werte (`abc`, `12x`) und ein ungültiges `roomId` ergeben `400`.
 
+### Zugriffsschutz
+
+- Öffentlich: `/`, `/shop`, `/login`, `/api/status`, `/api/ingest` (eigene Schlüsselprüfung) und `/api/auth/*`.
+- Alle anderen `/api/*`-Routen liefern ohne Anmeldung `401`.
+- `/dashboard`, `/live`, `/alerts`, `/orders` und `/admin` leiten ohne Anmeldung auf `/login` um.
+- `/admin` und `/api/admin/*` sind nur für die Rolle `admin` erreichbar (sonst `403`).
+- Login: höchstens 5 Versuche pro 15 Minuten je IP und Benutzername.
+- Sicherheits-Header: CSP mit Nonce, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`.
+
 ## Legacy-API-Endpunkte (Express, bis #23)
 
 | Endpunkt                               | Beschreibung                                                                                           |

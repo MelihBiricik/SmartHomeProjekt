@@ -7,6 +7,7 @@ const envSchema = z.object({
     (val) => (val === "" ? undefined : val),
     z.string().min(16).optional(),
   ),
+  NODE_ENV: z.enum(["development", "production", "test"]).default("production"),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -42,4 +43,8 @@ export function requireAuthSecret(): string {
     throw new Error("AUTH_SECRET is not set");
   }
   return authSecret;
+}
+
+export function isDevelopment(): boolean {
+  return getEnv().NODE_ENV === "development";
 }

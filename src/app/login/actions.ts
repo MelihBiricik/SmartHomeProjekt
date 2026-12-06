@@ -1,10 +1,12 @@
 "use server";
 
 import { AuthError } from "next-auth";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { signIn, signOut } from "@/auth";
 import { credentialsSchema } from "@/lib/users";
 import { DEFAULT_REDIRECT, sanitizeRedirect } from "@/lib/redirect";
+import { getClientIp, loginLimiter } from "@/lib/rate-limit";
 
 export async function login(formData: FormData): Promise<void> {
   const rawUsername = String(formData.get("username") ?? "");
@@ -16,6 +18,12 @@ export async function login(formData: FormData): Promise<void> {
 
   if (!parsed.success) {
     redirect(loginErrorUrl(redirectTo));
+  }
+
+  const ip = getClientIp(await headers());
+  const limit = loginLimiter.check(`${ip}:${parsed.data.username.toLowerCase()}`);
+  if (!limit.ok) {
+    redirect(loginErrorUrl(redirectTo, "rate"));
   }
 
   try {
@@ -32,8 +40,8 @@ export async function login(formData: FormData): Promise<void> {
   }
 }
 
-function loginErrorUrl(redirectTo: string): string {
-  const base = "/login?error=invalid";
+function loginErrorUrl(redirectTo: string, reason = "invalid"): string {
+  const base = `/login?error=${reason}`;
   if (redirectTo === DEFAULT_REDIRECT) {
     return base;
   }
