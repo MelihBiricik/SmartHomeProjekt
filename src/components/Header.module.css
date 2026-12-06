@@ -56,3 +56,33 @@
 .nav a:hover {
   background: #e6efef;
 }
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user {
+  font-size: 14px;
+  color: #5d7378;
+}
+
+.logout {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #d8e4e5;
+  background: #fff;
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.loginLink {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--color-primary-dark);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}

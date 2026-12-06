@@ -35,3 +35,11 @@ export function getEnv(): Env {
 export function resetEnvCache(): void {
   cachedEnv = null;
 }
+
+export function requireAuthSecret(): string {
+  const authSecret = getEnv().AUTH_SECRET;
+  if (authSecret === undefined) {
+    throw new Error("AUTH_SECRET is not set");
+  }
+  return authSecret;
+}

@@ -98,5 +98,15 @@
       "sensor": "Sensor"
     },
     "sensorName": "Sensor {id}"
+  },
+  "Auth": {
+    "title": "Anmelden",
+    "username": "Benutzername",
+    "password": "Passwort",
+    "submit": "Anmelden",
+    "invalidCredentials": "Benutzername oder Passwort ist falsch.",
+    "login": "Login",
+    "logout": "Logout",
+    "loggedInAs": "Angemeldet als {username}"
   }
 }
