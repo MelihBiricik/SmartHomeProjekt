@@ -1,0 +1,22 @@
+.nav {
+  padding: 24px 24px 0;
+
+  ul {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

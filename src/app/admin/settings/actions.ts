@@ -1,15 +1,12 @@
 "use server";
 
-import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db/client";
 import { settingsSchema, updateSettings } from "@/lib/settings";
+import { requireAdmin } from "@/lib/require-admin";
 
 export async function saveSettings(formData: FormData): Promise<void> {
-  const session = await auth();
-  if (session?.user?.role !== "admin") {
-    redirect("/login");
-  }
+  await requireAdmin();
 
   const parsed = settingsSchema.safeParse({
     dataSource: formData.get("dataSource"),
