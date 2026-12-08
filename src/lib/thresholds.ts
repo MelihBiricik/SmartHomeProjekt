@@ -15,36 +15,25 @@ export const thresholdSchema = z
     max: z.coerce.number().optional(),
   })
   .superRefine((data, ctx) => {
-    if (data.min === undefined && data.max === undefined) {
-      ctx.addIssue({
-        code: "custom",
-        message: "At least one of min or max must be provided",
-      });
-    }
-
-    const range = METRIC_RANGES[data.metric];
-
-    if (data.min !== undefined && (data.min < range.min || data.min > range.max)) {
-      ctx.addIssue({
-        code: "custom",
-        message: `Min value ${data.min} is out of range for metric ${data.metric}`,
-      });
-    }
-
-    if (data.max !== undefined && (data.max < range.min || data.max > range.max)) {
-      ctx.addIssue({
-        code: "custom",
-        message: `Max value ${data.max} is out of range for metric ${data.metric}`,
-      });
-    }
-
-    if (data.min !== undefined && data.max !== undefined && data.min > data.max) {
-      ctx.addIssue({
-        code: "custom",
-        message: "Min value cannot be greater than max value",
-      });
-    }
+    for (const message of thresholdProblems(data)) ctx.addIssue({ code: "custom", message });
   });
+
+type ThresholdBounds = { metric: Metric; min?: number; max?: number };
+
+function isInRange(value: number | undefined, metric: Metric): boolean {
+  const range = METRIC_RANGES[metric];
+  return value === undefined || (value >= range.min && value <= range.max);
+}
+
+function thresholdProblems({ metric, min, max }: ThresholdBounds): string[] {
+  const problems: string[] = [];
+  if (min === undefined && max === undefined)
+    problems.push("At least one of min or max is required");
+  if (!isInRange(min, metric)) problems.push(`Min ${min} is out of range for ${metric}`);
+  if (!isInRange(max, metric)) problems.push(`Max ${max} is out of range for ${metric}`);
+  if (min !== undefined && max !== undefined && min > max) problems.push("Min must not exceed max");
+  return problems;
+}
 
 export type ThresholdInput = z.infer<typeof thresholdSchema>;
 

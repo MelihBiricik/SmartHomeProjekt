@@ -61,7 +61,7 @@ export default async function AdminThresholdsPage({ searchParams }: AdminThresho
 
               <label htmlFor="roomId">
                 {t("thresholdRoomLabel")}
-                <select id="roomId" name="roomId" required>
+                <select id="roomId" name="roomId">
                   <option value="">{t("thresholdGlobal")}</option>
                   {rooms.map((r) => (
                     <option key={r.id} value={r.id}>
