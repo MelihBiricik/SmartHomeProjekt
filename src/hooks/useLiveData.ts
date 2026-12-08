@@ -5,10 +5,11 @@ import { fetchJson } from "@/lib/fetch-json";
 import { usePolledData } from "./usePolledData";
 import { LIVE_REFRESH_MS, LIVE_LIMIT } from "@/lib/live-options";
 import { deriveDbState, StatusResponse } from "@/lib/db-state";
-import type { LatestReading, LiveReading } from "@/lib/queries";
+import type { LiveReading } from "@/lib/queries";
+import type { LatestReadingWithStatus } from "@/lib/sensor-health";
 
 // Module-level fallbacks
-const EMPTY_LATEST: LatestReading[] = [];
+const EMPTY_LATEST: LatestReadingWithStatus[] = [];
 const EMPTY_READINGS: LiveReading[] = [];
 
 /**
@@ -21,7 +22,7 @@ export function useLiveData(roomId: number | null, minutes: number) {
       "?minutes=" + minutes + "&limit=" + LIVE_LIMIT + (roomId !== null ? "&roomId=" + roomId : "");
     const [status, latest, readings] = await Promise.all([
       fetchJson<StatusResponse>("/api/status"),
-      fetchJson<LatestReading[]>("/api/readings/latest"),
+      fetchJson<LatestReadingWithStatus[]>("/api/readings/latest"),
       fetchJson<LiveReading[]>("/api/readings/live" + query),
     ]);
     return { status, latest, readings };

@@ -6,7 +6,12 @@ import { useDashboardData } from "@/hooks/useDashboardData";
 import { useRoomFilter } from "@/hooks/useRoomFilter";
 import type { RoomOption } from "@/lib/room-options";
 import type { DbState } from "@/lib/db-state";
-import { HOUR_OPTIONS, DEFAULT_HOURS_OPTION, isHourOption } from "@/lib/dashboard-options";
+import {
+  HOUR_OPTIONS,
+  DEFAULT_HOURS_OPTION,
+  isHourOption,
+  exportHref,
+} from "@/lib/dashboard-options";
 import { DEFAULT_METRIC, type Metric } from "@/lib/metrics";
 import { toChartRows, seriesFromPoints } from "@/lib/chart-data";
 import { RoomTile } from "./RoomTile";
@@ -26,6 +31,7 @@ interface FiltersProps {
   roomOptions: RoomOption[];
   dbState: DbState;
   errorCode: string | null;
+  exportUrl: string;
   onRoomChange: (id: number | null) => void;
   onHoursChange: (hours: number) => void;
   onMetricChange: (metric: Metric) => void;
@@ -38,6 +44,7 @@ function Filters({
   roomOptions,
   dbState,
   errorCode,
+  exportUrl,
   onRoomChange,
   onHoursChange,
   onMetricChange,
@@ -63,6 +70,16 @@ function Filters({
         ))}
       </select>
       <MetricSwitch metric={metric} onChange={onMetricChange} />
+      <a
+        href={exportUrl}
+        download
+        className={styles.exportLink}
+        onClick={(e) => {
+          e.currentTarget.href = exportHref(roomId, hours, Date.now());
+        }}
+      >
+        {t("exportCsv")}
+      </a>
     </div>
   );
 }
@@ -72,6 +89,8 @@ export function DashboardView() {
   const [hours, setHours] = useState<number>(DEFAULT_HOURS_OPTION);
 
   const [metric, setMetric] = useState<Metric>(DEFAULT_METRIC);
+  const [openedAt] = useState(() => Date.now());
+  const exportUrl = exportHref(roomId, hours, openedAt);
   const { latest, points, stats, dbState, errorCode } = useDashboardData(roomId, hours);
   const { roomOptions, visibleLatest } = useRoomFilter(latest, roomId);
   const chartRows = useMemo(() => toChartRows(points, metric), [points, metric]);
@@ -90,6 +109,7 @@ export function DashboardView() {
         roomOptions={roomOptions}
         dbState={dbState}
         errorCode={errorCode}
+        exportUrl={exportUrl}
         onRoomChange={setRoomId}
         onHoursChange={setHours}
         onMetricChange={setMetric}

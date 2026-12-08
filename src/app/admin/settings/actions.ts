@@ -11,11 +11,17 @@ export async function saveSettings(formData: FormData): Promise<void> {
   const parsed = settingsSchema.safeParse({
     dataSource: formData.get("dataSource"),
     simulatorIntervalSeconds: formData.get("simulatorIntervalSeconds"),
+    offlineTimeoutMinutes: formData.get("offlineTimeoutMinutes"),
   });
 
   if (!parsed.success) {
     const path = parsed.error.issues[0]?.path[0];
-    const errorParam = path === "dataSource" ? "dataSource" : "interval";
+    const errorParam =
+      path === "dataSource"
+        ? "dataSource"
+        : path === "offlineTimeoutMinutes"
+          ? "offline"
+          : "interval";
     redirect(`/admin/settings?error=${errorParam}`);
   }
 

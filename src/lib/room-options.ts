@@ -26,10 +26,10 @@ export function roomOptionsFromLatest(latest: LatestReading[]): RoomOption[] {
  * @param roomId - Room ID to filter by, or null to return all readings
  * @returns Filtered array of latest readings
  */
-export function filterLatestByRoom(
-  latest: LatestReading[],
+export function filterLatestByRoom<T extends LatestReading>(
+  latest: T[],
   roomId: number | null,
-): LatestReading[] {
+): T[] {
   if (roomId === null) {
     return latest;
   }

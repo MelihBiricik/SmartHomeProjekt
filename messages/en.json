@@ -36,7 +36,8 @@
       "720": "Last 30 days"
     },
     "chartTitle": "{metric} history",
-    "chartSubtitle": "{unit} · by room"
+    "chartSubtitle": "{unit} · by room",
+    "exportCsv": "Export CSV"
   },
   "Readings": {
     "units": {
@@ -76,7 +77,9 @@
     "metricLabel": "Select metric",
     "roomLabel": "Select room",
     "allRooms": "All rooms",
-    "noTiles": "No readings in the database yet."
+    "noTiles": "No readings in the database yet.",
+    "sensorOffline": "Offline",
+    "sensorNever": "Never seen"
   },
   "Live": {
     "eyebrow": "Live monitor",
@@ -166,7 +169,10 @@
     "thresholdNoMin": "no minimum",
     "thresholdNoMax": "no maximum",
     "errorThresholdInvalid": "Invalid threshold: set at least one bound within the sensor range, and the minimum must not exceed the maximum.",
-    "errorThresholdNotFound": "The threshold or room no longer exists."
+    "errorThresholdNotFound": "The threshold or room no longer exists.",
+    "offlineLabel": "Sensor counts as offline after (minutes)",
+    "offlineHint": "Between {min} and {max} minutes without a reading.",
+    "errorOffline": "The offline timeout must be between {min} and {max} minutes."
   },
   "Alerts": {
     "title": "Alerts",
@@ -198,5 +204,13 @@
     "banner": "{count, plural, one {# open alert} other {# open alerts}}",
     "bannerLink": "View alerts",
     "bannerError": "Alerts could not be loaded."
+  },
+  "Export": {
+    "time": "Time",
+    "room": "Room",
+    "sensor": "Sensor",
+    "temperature": "Temperature (°C)",
+    "humidity": "Humidity (%)",
+    "pressure": "Pressure (hPa)"
   }
 }

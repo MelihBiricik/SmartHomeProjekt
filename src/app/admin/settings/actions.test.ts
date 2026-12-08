@@ -5,6 +5,7 @@ import {
   getSettings,
   DEFAULT_DATA_SOURCE,
   DEFAULT_SIMULATOR_INTERVAL_SECONDS,
+  DEFAULT_OFFLINE_TIMEOUT_MINUTES,
 } from "@/lib/settings";
 import { saveSettings } from "./actions";
 
@@ -21,10 +22,11 @@ vi.mock("@/db/client", async (orig) => ({
   getDb: () => holder.db,
 }));
 
-function form(dataSource: string, interval: string): FormData {
+function form(dataSource: string, interval: string, offline = "30"): FormData {
   const data = new FormData();
   data.set("dataSource", dataSource);
   data.set("simulatorIntervalSeconds", interval);
+  data.set("offlineTimeoutMinutes", offline);
   return data;
 }
 
@@ -45,6 +47,7 @@ describe("saveSettings", () => {
     expect(getSettings(db)).toEqual({
       dataSource: DEFAULT_DATA_SOURCE,
       simulatorIntervalSeconds: DEFAULT_SIMULATOR_INTERVAL_SECONDS,
+      offlineTimeoutMinutes: DEFAULT_OFFLINE_TIMEOUT_MINUTES,
     });
   }
 
@@ -65,7 +68,11 @@ describe("saveSettings", () => {
     await expect(saveSettings(form("simulator", "30"))).rejects.toThrow(
       "REDIRECT:/admin/settings?saved=1",
     );
-    expect(getSettings(db)).toEqual({ dataSource: "simulator", simulatorIntervalSeconds: 30 });
+    expect(getSettings(db)).toEqual({
+      dataSource: "simulator",
+      simulatorIntervalSeconds: 30,
+      offlineTimeoutMinutes: 30,
+    });
   });
 
   it.each(["4", "301", "abc"])("rejects interval %s", async (interval) => {
@@ -80,6 +87,14 @@ describe("saveSettings", () => {
     asAdmin();
     await expect(saveSettings(form("bogus", "30"))).rejects.toThrow(
       "REDIRECT:/admin/settings?error=dataSource",
+    );
+    expectUnchanged();
+  });
+
+  it.each(["0", "1441", "abc"])("rejects offline timeout %s", async (offline) => {
+    asAdmin();
+    await expect(saveSettings(form("both", "30", offline))).rejects.toThrow(
+      "REDIRECT:/admin/settings?error=offline",
     );
     expectUnchanged();
   });

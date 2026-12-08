@@ -20,6 +20,7 @@ describe("decideAccess", () => {
     it.each([
       ["/api/rooms", "unauthorized"],
       ["/api/readings", "unauthorized"],
+      ["/api/readings/export.csv", "unauthorized"],
       ["/api/stats", "unauthorized"],
       ["/api/alerts", "unauthorized"],
       ["/api/unknown", "unauthorized"],
