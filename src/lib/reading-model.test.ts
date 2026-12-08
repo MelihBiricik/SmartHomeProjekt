@@ -50,7 +50,7 @@ describe("reading-model", () => {
       // Check that they have at most 2 decimal places
       const hasMaxTwoDecimals = (val: number) => {
         const str = val.toString();
-        const match = str.match(/^-?\d+\.\d{0,2}$/);
+        const match = str.match(/^-?\d+(\.\d{1,2})?$/);
         return match !== null;
       };
 
