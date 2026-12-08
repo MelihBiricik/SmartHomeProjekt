@@ -21,19 +21,16 @@ export function evaluateReading(tx: AlertWriter, input: EvaluateReadingInput): A
   for (const metric of METRICS) {
     const value = values[metric];
 
-    // Skip if value is null or undefined
     if (value == null) {
       continue;
     }
 
     const threshold = effectiveThreshold(tx, roomId, metric);
 
-    // Skip if threshold is null
     if (threshold == null) {
       continue;
     }
 
-    // Check bounds (bounds themselves are OK)
     const isViolation =
       (threshold.min !== null && value < threshold.min) ||
       (threshold.max !== null && value > threshold.max);
@@ -42,7 +39,6 @@ export function evaluateReading(tx: AlertWriter, input: EvaluateReadingInput): A
       continue;
     }
 
-    // Check for existing open alert (acknowledgedAt IS NULL)
     const existingOpenAlert = tx
       .select()
       .from(alerts)
@@ -59,7 +55,6 @@ export function evaluateReading(tx: AlertWriter, input: EvaluateReadingInput): A
       continue;
     }
 
-    // Insert new alert and collect result
     const newAlert = tx
       .insert(alerts)
       .values({

@@ -13,7 +13,6 @@ import { requireAdmin } from "@/lib/require-admin";
 
 const PATH = "/admin/thresholds";
 
-// Helper function to safely get a string value from FormData
 function field(formData: FormData, key: string): string | undefined {
   const value = formData.get(key);
   if (typeof value === "string" && value.trim() !== "") {

@@ -43,11 +43,14 @@ describe("recordReading", () => {
     expect(readingsRows[0]?.temperature).toBe(15);
   });
 
-  it("records reading without alert for non-temperature metric", () => {
-    recordReading(db, { sensorId, humidity: 50, ts: 3000 });
+  it("evaluates each metric against its own threshold", () => {
+    upsertThreshold(db, thresholdSchema.parse({ metric: "humidity", min: 30, max: 60 }));
+
+    recordReading(db, { sensorId, temperature: 15, humidity: 80, ts: 3000 });
 
     const alertsRows = db.select().from(alerts).all();
-    expect(alertsRows).toHaveLength(0);
+    expect(alertsRows).toHaveLength(1);
+    expect(alertsRows[0]).toMatchObject({ metric: "humidity", value: 80, min: 30, max: 60 });
   });
 
   it("rolls back on trigger failure", () => {

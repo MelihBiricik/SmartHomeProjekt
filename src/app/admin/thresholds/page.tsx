@@ -28,9 +28,9 @@ export default async function AdminThresholdsPage({ searchParams }: AdminThresho
   const t = await getTranslations("Admin");
   const tr = await getTranslations("Readings");
 
-  const db = await getDb();
-  const thresholds = await listThresholds(db);
-  const rooms = await listRooms(db);
+  const db = getDb();
+  const thresholds = listThresholds(db);
+  const rooms = listRooms(db);
 
   return (
     <>
@@ -49,7 +49,7 @@ export default async function AdminThresholdsPage({ searchParams }: AdminThresho
           <form action={saveThresholdAction} className={styles.form}>
             <div className={styles.stack}>
               <label htmlFor="metric">
-                {t("thresholdMetric")}
+                {t("thresholdMetricLabel")}
                 <select id="metric" name="metric" required>
                   {METRICS.map((m) => (
                     <option key={m} value={m}>
@@ -60,7 +60,7 @@ export default async function AdminThresholdsPage({ searchParams }: AdminThresho
               </label>
 
               <label htmlFor="roomId">
-                {t("thresholdRoom")}
+                {t("thresholdRoomLabel")}
                 <select id="roomId" name="roomId" required>
                   <option value="">{t("thresholdGlobal")}</option>
                   {rooms.map((r) => (
@@ -72,13 +72,13 @@ export default async function AdminThresholdsPage({ searchParams }: AdminThresho
               </label>
 
               <label htmlFor="min">
-                {t("thresholdMin")}
-                <input id="min" name="min" type="number" step="any" required />
+                {t("thresholdMinLabel")}
+                <input id="min" name="min" type="number" step="any" />
               </label>
 
               <label htmlFor="max">
-                {t("thresholdMax")}
-                <input id="max" name="max" type="number" step="any" required />
+                {t("thresholdMaxLabel")}
+                <input id="max" name="max" type="number" step="any" />
               </label>
 
               <button type="submit" className={styles.button}>
@@ -101,8 +101,8 @@ export default async function AdminThresholdsPage({ searchParams }: AdminThresho
                     <span>{row.max === null ? t("thresholdNoMax") : `${row.max} ${unit}`}</span>
                     <form action={deleteThresholdAction}>
                       <input type="hidden" name="id" value={row.id} />
-                      <label>
-                        <input type="checkbox" name="confirm" required />
+                      <label htmlFor={`confirm-${row.id}`}>
+                        <input id={`confirm-${row.id}`} type="checkbox" name="confirm" required />
                         {t("thresholdDeleteConfirm")}
                       </label>
                       <button type="submit">{t("thresholdDelete")}</button>

@@ -87,7 +87,7 @@ export function upsertThreshold(db: Db, input: ThresholdInput): Threshold {
       .get();
   }
 
-  const result = db
+  return db
     .insert(thresholds)
     .values({
       metric,
@@ -97,8 +97,6 @@ export function upsertThreshold(db: Db, input: ThresholdInput): Threshold {
     })
     .returning()
     .get();
-
-  return result;
 }
 
 export function deleteThreshold(db: Db, id: number): void {
