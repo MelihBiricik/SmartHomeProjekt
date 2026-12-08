@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import type { LatestReading } from "@/lib/queries";
+import type { LatestReadingWithStatus } from "@/lib/sensor-health";
 import styles from "./RoomTile.module.css";
 import { formatMetricValue, formatDateTime } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
@@ -9,7 +9,7 @@ import { METRICS, type Metric } from "@/lib/metrics";
 import { EMPTY_VALUE } from "@/lib/empty-value";
 
 interface RoomTileProps {
-  reading: LatestReading;
+  reading: LatestReadingWithStatus;
 }
 
 function MetricValue({
@@ -42,6 +42,11 @@ export function RoomTile({ reading }: RoomTileProps) {
       <div className={styles.room}>
         <span className={styles.dot} />
         {reading.roomName ?? t("noRoom")}
+        {reading.sensorStatus === "offline" || reading.sensorStatus === "never" ? (
+          <span className={styles.badge} role="status">
+            {t(reading.sensorStatus === "offline" ? "sensorOffline" : "sensorNever")}
+          </span>
+        ) : null}
       </div>
       <div className={styles.time}>
         {isEmpty

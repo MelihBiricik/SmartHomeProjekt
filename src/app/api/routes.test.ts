@@ -5,6 +5,8 @@ import { GET as getStatus } from "./status/route";
 import { GET as getSensors } from "./sensors/route";
 import { createDb } from "@/db/client";
 import { rooms, sensors, readings } from "@/db/schema";
+import { updateSettings } from "@/lib/settings";
+import { eq } from "drizzle-orm";
 
 // Mock setup
 const holder = vi.hoisted(() => ({ db: undefined as unknown }));
@@ -85,6 +87,7 @@ describe("GET /api/readings/latest", () => {
         temperature: 21,
         humidity: 50,
         pressure: 1013,
+        sensorStatus: "never",
       },
       {
         roomId: 2,
@@ -95,6 +98,7 @@ describe("GET /api/readings/latest", () => {
         temperature: null,
         humidity: null,
         pressure: null,
+        sensorStatus: null,
       },
       {
         roomId: null,
@@ -105,8 +109,54 @@ describe("GET /api/readings/latest", () => {
         temperature: null,
         humidity: null,
         pressure: null,
+        sensorStatus: "never",
       },
     ]);
+  });
+});
+
+describe("GET /api/readings/latest sensorStatus", () => {
+  const statuses = async () => {
+    const data = (await (await getReadings()).json()) as {
+      sensorId: number | null;
+      sensorStatus: string | null;
+    }[];
+    return data.map((row) => [row.sensorId, row.sensorStatus]);
+  };
+
+  it("reports online, offline, never and null", async () => {
+    const now = Date.now();
+    testDb
+      .update(sensors)
+      .set({ lastSeenAt: now - 60_000 })
+      .where(eq(sensors.id, 1))
+      .run();
+    expect(await statuses()).toEqual([
+      [1, "online"],
+      [null, null],
+      [2, "never"],
+    ]);
+
+    testDb
+      .update(sensors)
+      .set({ lastSeenAt: now - 31 * 60_000 })
+      .where(eq(sensors.id, 1))
+      .run();
+    expect((await statuses())[0]).toEqual([1, "offline"]);
+  });
+
+  it("honours the offlineTimeoutMinutes setting", async () => {
+    updateSettings(testDb, {
+      dataSource: "ingest",
+      simulatorIntervalSeconds: 15,
+      offlineTimeoutMinutes: 120,
+    });
+    testDb
+      .update(sensors)
+      .set({ lastSeenAt: Date.now() - 31 * 60_000 })
+      .where(eq(sensors.id, 1))
+      .run();
+    expect((await statuses())[0]).toEqual([1, "online"]);
   });
 });
 

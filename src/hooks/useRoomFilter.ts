@@ -9,10 +9,10 @@ import { roomOptionsFromLatest, filterLatestByRoom, type RoomOption } from "@/li
  * @param roomId - The ID of the currently selected room, or null to show all readings.
  * @returns An object containing the available room options and the filtered list of readings.
  */
-export function useRoomFilter(
-  latest: LatestReading[],
+export function useRoomFilter<T extends LatestReading>(
+  latest: T[],
   roomId: number | null,
-): { roomOptions: RoomOption[]; visibleLatest: LatestReading[] } {
+): { roomOptions: RoomOption[]; visibleLatest: T[] } {
   const roomOptions = useMemo(() => {
     return roomOptionsFromLatest(latest);
   }, [latest]);

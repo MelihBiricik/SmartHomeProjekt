@@ -36,7 +36,8 @@
       "720": "Letzte 30 Tage"
     },
     "chartTitle": "Verlauf: {metric}",
-    "chartSubtitle": "{unit} · nach Raum"
+    "chartSubtitle": "{unit} · nach Raum",
+    "exportCsv": "CSV-Export"
   },
   "Readings": {
     "units": {
@@ -76,7 +77,9 @@
     "metricLabel": "Messgröße auswählen",
     "roomLabel": "Raum auswählen",
     "allRooms": "Alle Räume",
-    "noTiles": "Noch keine Messwerte in der Datenbank."
+    "noTiles": "Noch keine Messwerte in der Datenbank.",
+    "sensorOffline": "Offline",
+    "sensorNever": "Nie gesehen"
   },
   "Live": {
     "eyebrow": "Live-Überwachung",
@@ -166,7 +169,10 @@
     "thresholdNoMin": "kein Minimum",
     "thresholdNoMax": "kein Maximum",
     "errorThresholdInvalid": "Ungültiger Grenzwert: mindestens eine Grenze im Sensorbereich angeben, das Minimum darf das Maximum nicht überschreiten.",
-    "errorThresholdNotFound": "Der Grenzwert oder Raum existiert nicht mehr."
+    "errorThresholdNotFound": "Der Grenzwert oder Raum existiert nicht mehr.",
+    "offlineLabel": "Sensor gilt als offline nach (Minuten)",
+    "offlineHint": "Zwischen {min} und {max} Minuten ohne Messwert.",
+    "errorOffline": "Der Offline-Zeitraum muss zwischen {min} und {max} Minuten liegen."
   },
   "Alerts": {
     "title": "Alarme",
@@ -198,5 +204,13 @@
     "banner": "{count, plural, one {# offener Alarm} other {# offene Alarme}}",
     "bannerLink": "Alarme ansehen",
     "bannerError": "Alarme konnten nicht geladen werden."
+  },
+  "Export": {
+    "time": "Zeit",
+    "room": "Raum",
+    "sensor": "Sensor",
+    "temperature": "Temperatur (°C)",
+    "humidity": "Luftfeuchtigkeit (%)",
+    "pressure": "Luftdruck (hPa)"
   }
 }

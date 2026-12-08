@@ -5,8 +5,8 @@ import { recordReading } from "@/lib/readings";
 import { simulateValues } from "@/lib/reading-model";
 import { getSettings } from "@/lib/settings";
 import { READING_PROFILES, DEFAULT_PROFILE } from "@/db/seed-data";
+import { MS_PER_SECOND } from "@/lib/time";
 
-const MS_PER_SECOND = 1000;
 const DEFAULT_RETRY_DELAY_MS = 15 * MS_PER_SECOND;
 
 export const SIMULATOR_GUARD_KEY = "__smartHomeSimulatorStarted";

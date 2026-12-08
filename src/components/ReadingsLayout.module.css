@@ -52,3 +52,19 @@
 .card + .card {
   margin-top: 24px;
 }
+
+.exportLink {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-primary);
+  color: var(--color-primary-dark);
+  background: #fff;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.exportLink:hover {
+  background: var(--color-primary);
+  color: #fff;
+}

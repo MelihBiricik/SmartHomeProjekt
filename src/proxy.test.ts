@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { NextRequest, NextFetchEvent } from "next/server";
 import { proxy, config } from "./proxy";
 
@@ -44,9 +45,22 @@ describe("proxy", () => {
 
   it("should have correct matcher configuration", () => {
     expect(config.matcher).toBeInstanceOf(Array);
-    expect(config.matcher).toHaveLength(1);
+    expect(config.matcher).toHaveLength(2);
     expect(config.matcher[0]).toContain("_next/static");
     expect(config.matcher[0]).toContain("_next/image");
     expect(config.matcher[0]).toContain("favicon.ico");
+  });
+
+  it("matches every API path and pages but not static assets", () => {
+    const apiAndPages = ["/api/readings/export.csv", "/api/rooms", "/dashboard", "/admin/settings"];
+    const staticAssets = ["/_next/static/x.js", "/favicon.ico"];
+
+    apiAndPages.forEach((url) => {
+      expect(unstable_doesMiddlewareMatch({ config, url })).toBe(true);
+    });
+
+    staticAssets.forEach((url) => {
+      expect(unstable_doesMiddlewareMatch({ config, url })).toBe(false);
+    });
   });
 });

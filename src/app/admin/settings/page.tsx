@@ -6,6 +6,8 @@ import {
   DATA_SOURCES,
   SIMULATOR_MIN_SECONDS,
   SIMULATOR_MAX_SECONDS,
+  OFFLINE_TIMEOUT_MIN_MINUTES,
+  OFFLINE_TIMEOUT_MAX_MINUTES,
 } from "@/lib/settings";
 import { getDb } from "@/db/client";
 import { saveSettings } from "./actions";
@@ -42,6 +44,15 @@ export default async function AdminSettingsPage({
           </p>
         )}
 
+        {error === "offline" && (
+          <p role="alert" className={styles.error}>
+            {t("errorOffline", {
+              min: OFFLINE_TIMEOUT_MIN_MINUTES,
+              max: OFFLINE_TIMEOUT_MAX_MINUTES,
+            })}
+          </p>
+        )}
+
         <form action={saveSettings} className={styles.form}>
           <label htmlFor="dataSource">{t("dataSourceLabel")}</label>
           <select id="dataSource" name="dataSource" defaultValue={current.dataSource}>
@@ -64,6 +75,24 @@ export default async function AdminSettingsPage({
             defaultValue={current.simulatorIntervalSeconds}
           />
           <p>{t("intervalHint", { min: SIMULATOR_MIN_SECONDS, max: SIMULATOR_MAX_SECONDS })}</p>
+
+          <label htmlFor="offlineTimeoutMinutes">{t("offlineLabel")}</label>
+          <input
+            id="offlineTimeoutMinutes"
+            name="offlineTimeoutMinutes"
+            type="number"
+            min={OFFLINE_TIMEOUT_MIN_MINUTES}
+            max={OFFLINE_TIMEOUT_MAX_MINUTES}
+            step={1}
+            required
+            defaultValue={current.offlineTimeoutMinutes}
+          />
+          <p>
+            {t("offlineHint", {
+              min: OFFLINE_TIMEOUT_MIN_MINUTES,
+              max: OFFLINE_TIMEOUT_MAX_MINUTES,
+            })}
+          </p>
 
           <button type="submit" className={styles.button}>
             {t("save")}
