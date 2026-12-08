@@ -15,6 +15,7 @@ export async function Header() {
     { href: "/shop", key: "shop" },
     { href: "/dashboard", key: "dashboard" },
     { href: "/live", key: "live" },
+    { href: "/alerts", key: "alerts" },
   ];
 
   return (

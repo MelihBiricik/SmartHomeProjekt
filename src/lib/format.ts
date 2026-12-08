@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import { METRIC_DIGITS, type Metric } from "./metrics";
 
 export const TIME_ZONE = "Europe/Berlin";
 
@@ -25,6 +26,13 @@ export function formatNumber(value: number, locale: Locale, fractionDigits = 1):
     minimumFractionDigits: fractionDigits,
     maximumFractionDigits: fractionDigits,
   }).format(value);
+}
+
+/**
+ * Formats a metric value using the appropriate number of decimal places.
+ */
+export function formatMetricValue(value: number, metric: Metric, locale: Locale): string {
+  return formatNumber(value, locale, METRIC_DIGITS[metric]);
 }
 
 /**

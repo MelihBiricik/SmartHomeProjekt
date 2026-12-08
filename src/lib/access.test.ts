@@ -21,6 +21,7 @@ describe("decideAccess", () => {
       ["/api/rooms", "unauthorized"],
       ["/api/readings", "unauthorized"],
       ["/api/stats", "unauthorized"],
+      ["/api/alerts", "unauthorized"],
       ["/api/unknown", "unauthorized"],
       ["/api", "unauthorized"],
       ["/apix", "allow"], // Not /api, so allow
@@ -66,6 +67,7 @@ describe("decideAccess", () => {
       it.each([
         ["/dashboard", "user"],
         ["/api/rooms", "user"],
+        ["/api/alerts", "user"],
         ["/administrator", "user"],
       ])("%s returns %s", (path, role) => {
         expect(decideAccess(path, { role: role as "admin" | "user" })).toBe("allow");

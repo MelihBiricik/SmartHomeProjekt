@@ -10,7 +10,8 @@
     "home": "Home",
     "shop": "Shop",
     "dashboard": "Dashboard",
-    "live": "Live"
+    "live": "Live",
+    "alerts": "Alerts"
   },
   "LanguageSwitch": {
     "label": "Language",
@@ -166,5 +167,36 @@
     "thresholdNoMax": "no maximum",
     "errorThresholdInvalid": "Invalid threshold: set at least one bound within the sensor range, and the minimum must not exceed the maximum.",
     "errorThresholdNotFound": "The threshold or room no longer exists."
+  },
+  "Alerts": {
+    "title": "Alerts",
+    "hint": "Threshold violations reported by the sensors.",
+    "filterLabel": "Filter alerts",
+    "status": {
+      "open": "Open",
+      "acknowledged": "Acknowledged",
+      "all": "All"
+    },
+    "cols": {
+      "time": "Time",
+      "room": "Room",
+      "sensor": "Sensor",
+      "metric": "Metric",
+      "value": "Value",
+      "range": "Limits",
+      "state": "State"
+    },
+    "noMin": "no minimum",
+    "noMax": "no maximum",
+    "stateOpen": "Open",
+    "stateAcknowledged": "Acknowledged {time}",
+    "acknowledge": "Acknowledge",
+    "empty": "No alerts in this view.",
+    "acknowledgedDone": "Alert acknowledged.",
+    "errorNotFound": "Alert not found.",
+    "errorInvalid": "Invalid input.",
+    "banner": "{count, plural, one {# open alert} other {# open alerts}}",
+    "bannerLink": "View alerts",
+    "bannerError": "Alerts could not be loaded."
   }
 }

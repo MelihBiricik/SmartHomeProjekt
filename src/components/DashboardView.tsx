@@ -15,6 +15,7 @@ import { StatsRow } from "./StatsRow";
 import { DbStatus } from "./DbStatus";
 import { RoomSelect } from "./RoomSelect";
 import { ChartCard } from "./ChartCard";
+import { AlertBanner } from "./AlertBanner";
 import { MetricSwitch } from "./MetricSwitch";
 import styles from "./ReadingsLayout.module.css";
 
@@ -81,6 +82,7 @@ export function DashboardView() {
 
   return (
     <div className="container">
+      <AlertBanner />
       <Filters
         roomId={roomId}
         hours={hours}

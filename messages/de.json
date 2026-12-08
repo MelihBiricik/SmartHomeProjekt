@@ -10,7 +10,8 @@
     "home": "Start",
     "shop": "Shop",
     "dashboard": "Dashboard",
-    "live": "Live"
+    "live": "Live",
+    "alerts": "Alarme"
   },
   "LanguageSwitch": {
     "label": "Sprache",
@@ -166,5 +167,36 @@
     "thresholdNoMax": "kein Maximum",
     "errorThresholdInvalid": "Ungültiger Grenzwert: mindestens eine Grenze im Sensorbereich angeben, das Minimum darf das Maximum nicht überschreiten.",
     "errorThresholdNotFound": "Der Grenzwert oder Raum existiert nicht mehr."
+  },
+  "Alerts": {
+    "title": "Alarme",
+    "hint": "Grenzwertverletzungen der Sensoren.",
+    "filterLabel": "Alarme filtern",
+    "status": {
+      "open": "Offen",
+      "acknowledged": "Bestätigt",
+      "all": "Alle"
+    },
+    "cols": {
+      "time": "Zeit",
+      "room": "Raum",
+      "sensor": "Sensor",
+      "metric": "Messgröße",
+      "value": "Wert",
+      "range": "Grenzwerte",
+      "state": "Status"
+    },
+    "noMin": "kein Minimum",
+    "noMax": "kein Maximum",
+    "stateOpen": "Offen",
+    "stateAcknowledged": "Bestätigt am {time}",
+    "acknowledge": "Bestätigen",
+    "empty": "Keine Alarme in dieser Ansicht.",
+    "acknowledgedDone": "Alarm bestätigt.",
+    "errorNotFound": "Alarm nicht gefunden.",
+    "errorInvalid": "Ungültige Eingabe.",
+    "banner": "{count, plural, one {# offener Alarm} other {# offene Alarme}}",
+    "bannerLink": "Alarme ansehen",
+    "bannerError": "Alarme konnten nicht geladen werden."
   }
 }
