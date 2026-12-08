@@ -95,4 +95,46 @@ describe("seedDatabase", () => {
       expect(product.descriptionEn).toBeTruthy();
     });
   });
+
+  it("seeds tags and includes in de and en for all 5 products", () => {
+    const db = createDb(":memory:");
+    seedDatabase(db, now);
+    const rows = db.select().from(products).all();
+    expect(rows).toHaveLength(5);
+    for (const row of rows) {
+      expect(row.tagDe).not.toBe("");
+      expect(row.tagEn).not.toBe("");
+      const includesDe = JSON.parse(row.includesDe) as string[];
+      const includesEn = JSON.parse(row.includesEn) as string[];
+      expect(includesDe).toHaveLength(4);
+      expect(includesEn).toHaveLength(4);
+      expect(includesDe.every((s) => s !== "")).toBe(true);
+      expect(includesEn.every((s) => s !== "")).toBe(true);
+    }
+    expect(rows.find((r) => r.slug === "komplett")?.tagDe).toBe("Bundle · Sparpreis");
+  });
+
+  it("updates tag and includes of an already seeded DB without touching other fields", () => {
+    const db = createDb(":memory:");
+    seedDatabase(db, now);
+    db.update(products)
+      .set({ tagDe: "", tagEn: "", includesDe: "[]", includesEn: "[]", nameDe: "Custom" })
+      .where(eq(products.slug, "server"))
+      .run();
+    seedDatabase(db, now);
+    const server = db.select().from(products).where(eq(products.slug, "server")).get();
+    expect(server?.tagDe).toBe("Software · Download");
+    expect(JSON.parse(server?.includesDe ?? "[]")).toHaveLength(4);
+    expect(server?.nameDe).toBe("Custom");
+  });
+
+  it("second run changes nothing", () => {
+    const db = createDb(":memory:");
+    seedDatabase(db, now);
+    const before = db.select().from(products).orderBy(products.id).all();
+    seedDatabase(db, now);
+    const after = db.select().from(products).orderBy(products.id).all();
+    expect(after).toEqual(before);
+    expect(after).toHaveLength(5);
+  });
 });

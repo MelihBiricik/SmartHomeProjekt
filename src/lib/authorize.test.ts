@@ -12,6 +12,9 @@ function headersFrom(ip: string): Headers {
   return new Headers({ "x-forwarded-for": ip });
 }
 
+// LOGIN_LIMIT bcrypt comparisons at cost 12 take several seconds under parallel test load.
+const BCRYPT_LOOP_TIMEOUT_MS = 30_000;
+
 describe("authorizeCredentials", () => {
   let db: Db;
   let deps: Parameters<typeof authorizeCredentials>[2];
@@ -39,21 +42,25 @@ describe("authorizeCredentials", () => {
     expect(await authorizeCredentials({ username: "x" }, headers, deps)).toBe(null);
   });
 
-  it("limits one username even when every request sends another X-Forwarded-For", async () => {
-    for (let i = 0; i < LOGIN_LIMIT; i++) {
-      const result = await authorizeCredentials(
-        { username: USERNAME, password: "wrong" },
-        headersFrom(`10.0.0.${i}`),
+  it(
+    "limits one username even when every request sends another X-Forwarded-For",
+    { timeout: BCRYPT_LOOP_TIMEOUT_MS },
+    async () => {
+      for (let i = 0; i < LOGIN_LIMIT; i++) {
+        const result = await authorizeCredentials(
+          { username: USERNAME, password: "wrong" },
+          headersFrom(`10.0.0.${i}`),
+          deps,
+        );
+        expect(result).toBe(null);
+      }
+      const blocked = authorizeCredentials(
+        { username: USERNAME, password: PASSWORD },
+        headersFrom("10.0.0.99"),
         deps,
       );
-      expect(result).toBe(null);
-    }
-    const blocked = authorizeCredentials(
-      { username: USERNAME, password: PASSWORD },
-      headersFrom("10.0.0.99"),
-      deps,
-    );
-    await expect(blocked).rejects.toBeInstanceOf(LoginRateLimitedError);
-    await expect(blocked).rejects.toMatchObject({ code: RATE_LIMITED_CODE });
-  });
+      await expect(blocked).rejects.toBeInstanceOf(LoginRateLimitedError);
+      await expect(blocked).rejects.toMatchObject({ code: RATE_LIMITED_CODE });
+    },
+  );
 });
