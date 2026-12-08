@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import { evaluateReading } from "./alerts";
 import type { Db } from "@/db/client";
 import { readings, sensors, type Reading } from "@/db/schema";
 
@@ -53,6 +54,18 @@ export function recordReading(
       })
       .where(eq(sensors.id, input.sensorId))
       .run();
+
+    // Evaluate reading
+    evaluateReading(tx, {
+      sensorId: input.sensorId,
+      roomId: sensor.roomId,
+      values: {
+        temperature: input.temperature,
+        humidity: input.humidity,
+        pressure: input.pressure,
+      },
+      ts,
+    });
 
     return inserted;
   });

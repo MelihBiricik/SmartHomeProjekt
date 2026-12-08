@@ -149,6 +149,22 @@
     "errorInvalid": "Invalid input.",
     "errorExists": "A room with this name already exists.",
     "errorNotFound": "The room or sensor no longer exists.",
-    "errorConfirm": "Please confirm the deletion."
+    "errorConfirm": "Please confirm the deletion.",
+    "navThresholds": "Thresholds",
+    "thresholdsTitle": "Thresholds",
+    "thresholdsHint": "A room threshold replaces the global one for that metric. Alerts are created when a reading is below the minimum or above the maximum.",
+    "thresholdMetricLabel": "Metric",
+    "thresholdRoomLabel": "Room",
+    "thresholdGlobal": "All rooms (global)",
+    "thresholdMinLabel": "Minimum",
+    "thresholdMaxLabel": "Maximum",
+    "thresholdSave": "Save threshold",
+    "thresholdDelete": "Delete",
+    "thresholdDeleteConfirm": "Yes, delete this threshold",
+    "thresholdsEmpty": "No thresholds yet.",
+    "thresholdNoMin": "no minimum",
+    "thresholdNoMax": "no maximum",
+    "errorThresholdInvalid": "Invalid threshold: set at least one bound within the sensor range, and the minimum must not exceed the maximum.",
+    "errorThresholdNotFound": "The threshold or room no longer exists."
   }
 }

@@ -149,6 +149,22 @@
     "errorInvalid": "Ungültige Eingabe.",
     "errorExists": "Ein Raum mit diesem Namen existiert bereits.",
     "errorNotFound": "Der Raum oder Sensor existiert nicht mehr.",
-    "errorConfirm": "Bitte bestätige das Löschen."
+    "errorConfirm": "Bitte bestätige das Löschen.",
+    "navThresholds": "Grenzwerte",
+    "thresholdsTitle": "Grenzwerte",
+    "thresholdsHint": "Ein Raum-Grenzwert ersetzt den globalen Grenzwert für diese Messgröße. Alarme entstehen, wenn ein Messwert unter dem Minimum oder über dem Maximum liegt.",
+    "thresholdMetricLabel": "Messgröße",
+    "thresholdRoomLabel": "Raum",
+    "thresholdGlobal": "Alle Räume (global)",
+    "thresholdMinLabel": "Minimum",
+    "thresholdMaxLabel": "Maximum",
+    "thresholdSave": "Grenzwert speichern",
+    "thresholdDelete": "Löschen",
+    "thresholdDeleteConfirm": "Ja, diesen Grenzwert löschen",
+    "thresholdsEmpty": "Noch keine Grenzwerte.",
+    "thresholdNoMin": "kein Minimum",
+    "thresholdNoMax": "kein Maximum",
+    "errorThresholdInvalid": "Ungültiger Grenzwert: mindestens eine Grenze im Sensorbereich angeben, das Minimum darf das Maximum nicht überschreiten.",
+    "errorThresholdNotFound": "Der Grenzwert oder Raum existiert nicht mehr."
   }
 }

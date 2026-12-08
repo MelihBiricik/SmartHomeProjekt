@@ -6,6 +6,7 @@ const ADMIN_NAV_ITEMS = [
   { href: "/admin/settings", labelKey: "navSettings" },
   { href: "/admin/rooms", labelKey: "navRooms" },
   { href: "/admin/sensors", labelKey: "navSensors" },
+  { href: "/admin/thresholds", labelKey: "navThresholds" },
 ] as const;
 
 export async function AdminNav() {
