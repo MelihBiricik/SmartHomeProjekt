@@ -1,0 +1,83 @@
+.filters {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.tab {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #d8e4e5;
+  background: #fff;
+  color: #21353a;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.tabActive {
+  background: var(--color-primary-dark);
+  color: #fff;
+  border-color: var(--color-primary-dark);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #d8e4e5;
+}
+
+.table th {
+  color: var(--color-muted);
+}
+
+.empty {
+  color: var(--color-muted);
+  padding: 24px 0;
+}
+
+.notice {
+  color: #1e7a45;
+  background: #e2f3ea;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.error {
+  color: #b3261e;
+  background: #fdeceb;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+.ackForm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ackForm button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  background: var(--color-primary-dark);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}

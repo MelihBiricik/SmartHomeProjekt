@@ -14,6 +14,7 @@ import { MetricSwitch } from "./MetricSwitch";
 import { LiveTable } from "./LiveTable";
 import { RoomSelect } from "./RoomSelect";
 import { ChartCard } from "./ChartCard";
+import { AlertBanner } from "./AlertBanner";
 import styles from "./ReadingsLayout.module.css";
 
 export function LiveView() {
@@ -32,6 +33,7 @@ export function LiveView() {
 
   return (
     <div className="container">
+      <AlertBanner />
       <div className={styles.filters}>
         <DbStatus state={dbState} errorCode={errorCode} />
         <RoomSelect roomId={roomId} roomOptions={roomOptions} onChange={setRoomId} />

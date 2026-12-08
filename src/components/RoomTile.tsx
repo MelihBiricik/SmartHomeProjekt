@@ -3,9 +3,9 @@
 import { useLocale, useTranslations } from "next-intl";
 import type { LatestReading } from "@/lib/queries";
 import styles from "./RoomTile.module.css";
-import { formatNumber, formatDateTime } from "@/lib/format";
+import { formatMetricValue, formatDateTime } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
-import { METRIC_DIGITS, METRICS, type Metric } from "@/lib/metrics";
+import { METRICS, type Metric } from "@/lib/metrics";
 import { EMPTY_VALUE } from "@/lib/empty-value";
 
 interface RoomTileProps {
@@ -25,7 +25,7 @@ function MetricValue({
   if (value === null) return null;
   return (
     <div className={styles.value}>
-      {formatNumber(value, locale, METRIC_DIGITS[metric])} {t(`units.${metric}`)}
+      {formatMetricValue(value, metric, locale)} {t(`units.${metric}`)}
       <small>{t(`metrics.${metric}`)}</small>
     </div>
   );
