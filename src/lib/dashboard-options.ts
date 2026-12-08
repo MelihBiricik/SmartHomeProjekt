@@ -1,3 +1,5 @@
+import { MS_PER_HOUR } from "./time";
+
 export const DASHBOARD_REFRESH_MS = 30_000;
 
 export const HOUR_OPTIONS = [6, 24, 168, 720] as const;
@@ -7,8 +9,6 @@ export const DEFAULT_HOURS_OPTION: HourOption = 168;
 export function isHourOption(value: number): value is HourOption {
   return (HOUR_OPTIONS as readonly number[]).includes(value);
 }
-
-const MS_PER_HOUR = 3_600_000;
 
 export function exportHref(roomId: number | null, hours: number, now: number): string {
   const params = new URLSearchParams();

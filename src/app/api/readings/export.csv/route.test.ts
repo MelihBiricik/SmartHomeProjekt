@@ -1,10 +1,17 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { createDb } from "@/db/client";
+import { createDb, type Db } from "@/db/client";
+import { MAX_EXPORT_ROWS } from "@/lib/readings-export";
 import { rooms, sensors, readings } from "@/db/schema";
 import de from "../../../../../messages/de.json";
 import en from "../../../../../messages/en.json";
 
-const holder = vi.hoisted(() => ({ db: undefined as unknown, locale: "de" }));
+const holder = vi.hoisted(() => ({
+  db: undefined as unknown,
+  locale: "de",
+  session: { user: { role: "admin" } } as { user: { role: string } } | null,
+}));
+
+vi.mock("@/auth", () => ({ auth: async () => holder.session }));
 
 vi.mock("@/db/client", async (orig) => ({
   ...(await orig<typeof import("@/db/client")>()),
@@ -25,6 +32,7 @@ beforeEach(() => {
   const db = createDb(":memory:");
   holder.db = db;
   holder.locale = "de";
+  holder.session = { user: { role: "admin" } };
 
   db.insert(rooms)
     .values([
@@ -139,4 +147,34 @@ describe("GET /api/readings/export.csv", () => {
     const body = await response.json();
     expect(body).toEqual({ error: "Not found", code: "room_not_found" });
   });
+
+  it('(9) no session -> 401 body { error: "Unauthorized", code: "unauthorized" }', async () => {
+    holder.session = null;
+    const response = await GET(new Request("http://localhost/api/readings/export.csv"));
+    expect(response.status).toBe(401);
+    const body = await response.json();
+    expect(body).toEqual({ error: "Unauthorized", code: "unauthorized" });
+  });
+
+  it("(10) more than MAX_EXPORT_ROWS rows -> 400 export_too_large", async () => {
+    const rowsToInsert = MAX_EXPORT_ROWS + 1;
+    const ts = Date.now() - 1000;
+
+    const chunkSize = 1000;
+    for (let i = 0; i < rowsToInsert; i += chunkSize) {
+      const chunk = Array.from({ length: Math.min(chunkSize, rowsToInsert - i) }, () => ({
+        sensorId: 1,
+        ts,
+        temperature: 1,
+        humidity: 1,
+        pressure: 1,
+      }));
+      (holder.db as Db).insert(readings).values(chunk).run();
+    }
+
+    const response = await GET(new Request("http://localhost/api/readings/export.csv"));
+    expect(response.status).toBe(400);
+    const body = await response.json();
+    expect(body).toEqual({ error: "Export too large", code: "export_too_large" });
+  }, 60000);
 });

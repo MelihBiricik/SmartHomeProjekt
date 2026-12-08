@@ -4,10 +4,11 @@ import type { Db } from "@/db/client";
 import { rooms, sensors, readings } from "@/db/schema";
 import type { CsvRow } from "./csv";
 import { formatCsvTimestamp } from "./csv";
+import { MS_PER_DAY } from "./time";
 
-export const MS_PER_DAY = 86_400_000;
 export const MAX_EXPORT_DAYS = 90;
 export const DEFAULT_EXPORT_DAYS = 7;
+export const MAX_EXPORT_ROWS = 200_000;
 
 export const exportQuerySchema = z.object({
   roomId: z.coerce.number().int().positive().optional(),
@@ -69,6 +70,7 @@ export function getExportRows(
       ),
     )
     .orderBy(asc(readings.ts), asc(readings.id))
+    .limit(MAX_EXPORT_ROWS + 1)
     .all();
 }
 

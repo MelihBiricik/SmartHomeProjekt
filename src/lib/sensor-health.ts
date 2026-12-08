@@ -1,12 +1,11 @@
 import type { Db } from "@/db/client";
 import { getLatestReadings, listSensors, type LatestReading } from "./queries";
 import { getSettings } from "./settings";
+import { MS_PER_MINUTE } from "./time";
 
 export const SENSOR_STATUSES = ["online", "offline", "never"] as const;
 
 export type SensorStatus = (typeof SENSOR_STATUSES)[number];
-
-const MS_PER_MINUTE = 60000;
 
 export function sensorStatus(
   lastSeenAt: number | null,

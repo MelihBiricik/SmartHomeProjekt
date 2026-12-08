@@ -2,6 +2,13 @@ import { NextResponse } from "next/server";
 import type { ZodError } from "zod";
 
 /**
+ * Returns a standardized 400 Bad Request response.
+ */
+export function badRequestCode(code: string, message: string): NextResponse {
+  return NextResponse.json({ error: message, code }, { status: 400 });
+}
+
+/**
  * Handles generic API errors by logging them and returning a standardized error response.
  */
 export function apiError(err: unknown): NextResponse {
@@ -19,5 +26,5 @@ export function badRequest(error: ZodError): NextResponse {
     "Invalid input",
     error.issues.map((issue) => issue.path.join(".")),
   );
-  return NextResponse.json({ error: "Invalid input", code: "invalid_input" }, { status: 400 });
+  return badRequestCode("invalid_input", "Invalid input");
 }

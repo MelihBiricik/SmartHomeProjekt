@@ -10,7 +10,7 @@ export async function proxy(req: NextRequest, evt: NextFetchEvent): Promise<Resp
   return wrapped(req, evt);
 }
 
-// Excludes static assets and files with extensions
+// Excludes static assets and files with extensions, includes API paths with dots
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)", "/api/:path*"],
 };

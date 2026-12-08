@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getDb } from "@/db/client";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/config";
-import { apiError, badRequest } from "@/lib/api-error";
+import { apiError, badRequest, badRequestCode } from "@/lib/api-error";
 import { toCsv } from "@/lib/csv";
 import {
   exportFilename,
@@ -12,6 +12,8 @@ import {
   roomExists,
 } from "@/lib/readings-export";
 import { searchParamsToObject } from "@/lib/schemas";
+import { auth } from "@/auth";
+import { MAX_EXPORT_ROWS } from "@/lib/readings-export";
 
 export const dynamic = "force-dynamic";
 
@@ -25,9 +27,13 @@ export async function GET(request: Request): Promise<Response> {
       return badRequest(parsed.error);
     }
 
+    const session = await auth();
+    if (!session)
+      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401 });
+
     const range = resolveExportRange(parsed.data, Date.now());
     if (range === null) {
-      return NextResponse.json({ error: "Invalid input", code: "invalid_input" }, { status: 400 });
+      return badRequestCode("invalid_input", "Invalid input");
     }
 
     const db = getDb();
@@ -37,8 +43,11 @@ export async function GET(request: Request): Promise<Response> {
 
     const rows = getExportRows(db, { roomId: parsed.data.roomId, ...range });
 
+    if (rows.length > MAX_EXPORT_ROWS) {
+      return badRequestCode("export_too_large", "Export too large");
+    }
+
     const locale = await getLocale();
-    const safeLocale = isLocale(locale) ? locale : DEFAULT_LOCALE;
     const t = await getTranslations("Export");
     const headers = {
       time: t("time"),
@@ -49,7 +58,7 @@ export async function GET(request: Request): Promise<Response> {
       pressure: t("pressure"),
     };
 
-    const csv = toCsv(rows, { locale: safeLocale, headers });
+    const csv = toCsv(rows, { locale: isLocale(locale) ? locale : DEFAULT_LOCALE, headers });
 
     return new Response(csv, {
       headers: {

@@ -7,13 +7,13 @@ import {
   roomExists,
   getExportRows,
   exportFilename,
-  MS_PER_DAY,
   MAX_EXPORT_DAYS,
   DEFAULT_EXPORT_DAYS,
 } from "./readings-export";
 
-let db = createDb(":memory:");
+import { MS_PER_DAY } from "./time";
 
+let db = createDb(":memory:");
 describe("exportQuerySchema", () => {
   it("empty object is ok", () => {
     const result = exportQuerySchema.safeParse({});
