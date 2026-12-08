@@ -8,6 +8,7 @@ import {
   READING_PROFILES,
   DEFAULT_PROFILE,
   SEED_PRODUCTS,
+  type SeedProduct,
 } from "./seed-data";
 
 const READING_DAYS = 7;
@@ -87,11 +88,32 @@ function seedReadings(tx: Tx, now: number): void {
 }
 
 function seedProducts(tx: Tx): void {
-  const existingSlugs = tx.select({ slug: products.slug }).from(products).all();
-  const existingSet = new Set(existingSlugs.map((p) => p.slug));
-  const toInsert = SEED_PRODUCTS.filter((p) => !existingSet.has(p.slug));
-  if (toInsert.length) {
-    tx.insert(products).values(toInsert).run();
+  const toProductRow = (p: SeedProduct) => ({
+    ...p,
+    includesDe: JSON.stringify(p.includesDe),
+    includesEn: JSON.stringify(p.includesEn),
+  });
+
+  for (const p of SEED_PRODUCTS) {
+    const existing = tx
+      .select({ slug: products.slug })
+      .from(products)
+      .where(eq(products.slug, p.slug))
+      .get();
+
+    if (!existing) {
+      tx.insert(products).values(toProductRow(p)).run();
+    } else {
+      tx.update(products)
+        .set({
+          tagDe: p.tagDe,
+          tagEn: p.tagEn,
+          includesDe: JSON.stringify(p.includesDe),
+          includesEn: JSON.stringify(p.includesEn),
+        })
+        .where(eq(products.slug, p.slug))
+        .run();
+    }
   }
 }
 

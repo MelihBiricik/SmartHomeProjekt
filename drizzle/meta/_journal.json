@@ -15,6 +15,13 @@
       "when": 1796757263210,
       "tag": "0001_calm_gunslinger",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796767051541,
+      "tag": "0002_last_gertrude_yorkes",
+      "breakpoints": true
     }
   ]
 }

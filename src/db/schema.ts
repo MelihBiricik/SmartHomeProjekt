@@ -85,6 +85,10 @@ export const products = sqliteTable("products", {
   priceCents: integer("price_cents").notNull(),
   image: text("image"),
   active: integer("active", { mode: "boolean" }).notNull().default(true),
+  tagDe: text("tag_de").notNull().default(""),
+  tagEn: text("tag_en").notNull().default(""),
+  includesDe: text("includes_de").notNull().default("[]"),
+  includesEn: text("includes_en").notNull().default("[]"),
 });
 
 export const orders = sqliteTable("orders", {

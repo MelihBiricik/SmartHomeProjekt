@@ -24,12 +24,30 @@ export type SeedProduct = {
   descriptionEn: string;
   priceCents: number;
   image: string;
+  tagDe: string;
+  tagEn: string;
+  includesDe: string[];
+  includesEn: string[];
 };
 
 export const SEED_PRODUCTS: SeedProduct[] = [
   {
     slug: "server",
     image: "server",
+    tagDe: "Software · Download",
+    tagEn: "Software · Download",
+    includesDe: [
+      "Server-Software für Windows (Download)",
+      "Datenbank-Skript (MySQL)",
+      "Ausführliche Installationsanleitung",
+      "Kostenlose Updates für 12 Monate",
+    ],
+    includesEn: [
+      "Server software for Windows (download)",
+      "Database script (MySQL)",
+      "Detailed installation guide",
+      "Free updates for 12 months",
+    ],
     priceCents: 4999,
     nameDe: "SmartHomeServer",
     nameEn: "SmartHomeServer",
@@ -41,6 +59,20 @@ export const SEED_PRODUCTS: SeedProduct[] = [
   {
     slug: "sensor",
     image: "chip",
+    tagDe: "Hardware · Bausatz",
+    tagEn: "Hardware · Kit",
+    includesDe: [
+      "Adafruit Feather-Board (ESP8266)",
+      "BME280-Sensormodul",
+      "USB-Kabel und USB-Netzteil",
+      "Aufbau- und Flash-Anleitung",
+    ],
+    includesEn: [
+      "Adafruit Feather board (ESP8266)",
+      "BME280 sensor module",
+      "USB cable and USB power adapter",
+      "Assembly and flashing guide",
+    ],
     priceCents: 3490,
     nameDe: "SmartHomeSensor",
     nameEn: "SmartHomeSensor",
@@ -52,6 +84,20 @@ export const SEED_PRODUCTS: SeedProduct[] = [
   {
     slug: "sensor-akku",
     image: "akku",
+    tagDe: "Hardware · Bausatz",
+    tagEn: "Hardware · Kit",
+    includesDe: [
+      "Adafruit Feather-Board (ESP8266)",
+      "BME280-Sensormodul",
+      "LiPo-Akku 2000 mAh + Ladeelektronik",
+      "Aufbau- und Flash-Anleitung",
+    ],
+    includesEn: [
+      "Adafruit Feather board (ESP8266)",
+      "BME280 sensor module",
+      "LiPo battery 2000 mAh + charging electronics",
+      "Assembly and flashing guide",
+    ],
     priceCents: 4490,
     nameDe: "SmartHomeSensor Akku-Edition",
     nameEn: "SmartHomeSensor Battery Edition",
@@ -63,6 +109,20 @@ export const SEED_PRODUCTS: SeedProduct[] = [
   {
     slug: "web",
     image: "monitor",
+    tagDe: "Software · Download",
+    tagEn: "Software · Download",
+    includesDe: [
+      "Web-Applikation (Download)",
+      "Live-Diagramme für alle Räume",
+      "Alarmierung bei Grenzwerten",
+      "Wetterdaten-Historie",
+    ],
+    includesEn: [
+      "Web application (download)",
+      "Live charts for all rooms",
+      "Alerts when thresholds are exceeded",
+      "Weather data history",
+    ],
     priceCents: 2999,
     nameDe: "SmartHomeWeb",
     nameEn: "SmartHomeWeb",
@@ -74,6 +134,20 @@ export const SEED_PRODUCTS: SeedProduct[] = [
   {
     slug: "komplett",
     image: "paket",
+    tagDe: "Bundle · Sparpreis",
+    tagEn: "Bundle · Special price",
+    includesDe: [
+      "1× SmartHomeServer (Download)",
+      "1× SmartHomeWeb (Download)",
+      "3× SmartHomeSensor (Bausatz)",
+      "Schnellstart-Anleitung",
+    ],
+    includesEn: [
+      "1× SmartHomeServer (download)",
+      "1× SmartHomeWeb (download)",
+      "3× SmartHomeSensor (kit)",
+      "Quick start guide",
+    ],
     priceCents: 12900,
     nameDe: "SmartHome Komplett-Set",
     nameEn: "SmartHome Complete Set",
