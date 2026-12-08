@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `thresholds_global_metric_idx` ON `thresholds` (`metric`) WHERE room_id IS NULL;

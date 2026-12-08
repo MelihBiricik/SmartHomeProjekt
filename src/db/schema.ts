@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import { index, integer, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 export const METRICS = ["temperature", "humidity", "pressure"] as const;
@@ -41,7 +42,12 @@ export const thresholds = sqliteTable(
     min: real("min"),
     max: real("max"),
   },
-  (t) => [uniqueIndex("thresholds_room_metric_idx").on(t.roomId, t.metric)],
+  (t) => [
+    uniqueIndex("thresholds_room_metric_idx").on(t.roomId, t.metric),
+    uniqueIndex("thresholds_global_metric_idx")
+      .on(t.metric)
+      .where(sql`room_id IS NULL`),
+  ],
 );
 
 export const alerts = sqliteTable(
