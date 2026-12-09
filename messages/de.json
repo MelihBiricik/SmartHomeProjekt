@@ -13,7 +13,8 @@
     "live": "Live",
     "alerts": "Alarme",
     "cart": "Warenkorb",
-    "cartCount": "Warenkorb, {count} Artikel"
+    "cartCount": "Warenkorb, {count} Artikel",
+    "orders": "Bestellungen"
   },
   "LanguageSwitch": {
     "label": "Sprache",
@@ -256,5 +257,49 @@
     "vatNote": "inkl. 19 % MwSt., zzgl. Versand",
     "checkout": "Zur Kasse gehen",
     "loading": "Warenkorb wird geladen …"
+  },
+  "Checkout": {
+    "title": "Kasse",
+    "demoBanner": "Demo – keine Zahlung. Es wird nichts bezahlt und nichts geliefert.",
+    "summary": "Ihre Bestellung",
+    "detailsTitle": "Lieferdaten",
+    "name": "Name",
+    "address": "Lieferadresse",
+    "email": "E-Mail",
+    "quantityTimes": "{quantity} ×",
+    "total": "Gesamt",
+    "submit": "Bestellung aufgeben (Demo)",
+    "submitting": "Wird gesendet …",
+    "empty": "Ihr Warenkorb ist leer.",
+    "toShop": "Zum Shop",
+    "backToCart": "Zurück zum Warenkorb",
+    "errorInvalid": "Bitte prüfen Sie Ihre Eingaben.",
+    "errorEmptyCart": "Ihr Warenkorb ist leer.",
+    "errorUnknownProduct": "Ein Produkt im Warenkorb ist nicht mehr verfügbar. Bitte aktualisieren Sie den Warenkorb.",
+    "errorUnexpected": "Die Bestellung konnte nicht gespeichert werden. Bitte versuchen Sie es später erneut."
+  },
+  "Orders": {
+    "title": "Meine Bestellungen",
+    "empty": "Sie haben noch keine Bestellungen.",
+    "toShop": "Zum Shop",
+    "orderNumber": "Bestellung Nr. {id}",
+    "details": "Details",
+    "itemCount": "{count} Artikel",
+    "date": "Datum",
+    "status": "Status",
+    "total": "Gesamt",
+    "demoBanner": "Demo – keine Zahlung. Diese Bestellung wurde nicht bezahlt und wird nicht geliefert.",
+    "product": "Produkt",
+    "quantity": "Menge",
+    "unitPrice": "Einzelpreis",
+    "lineTotal": "Summe",
+    "items": "Positionen",
+    "customer": "Besteller",
+    "shippingAddress": "Lieferadresse",
+    "backToList": "Zurück zu den Bestellungen",
+    "statusNew": "Neu",
+    "statusPaid": "Bezahlt",
+    "statusShipped": "Versendet",
+    "statusCancelled": "Storniert"
   }
 }

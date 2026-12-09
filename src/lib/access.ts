@@ -23,6 +23,7 @@ export const PROTECTED_PAGE_PREFIXES = [
   "/live",
   "/alerts",
   "/orders",
+  "/checkout",
   "/admin",
 ] as const;
 

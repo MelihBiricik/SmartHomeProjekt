@@ -18,6 +18,7 @@ export async function Header() {
     { href: "/live", key: "live" },
     { href: "/alerts", key: "alerts" },
   ];
+  const navItems = session?.user ? [...NAV_ITEMS, { href: "/orders", key: "orders" }] : NAV_ITEMS;
 
   return (
     <header className={styles.header}>
@@ -29,7 +30,7 @@ export async function Header() {
           </span>
         </Link>
         <nav className={styles.nav} aria-label={t("navLabel")}>
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <Link key={item.key} href={item.href} className={styles.navLink}>
               {t(item.key)}
             </Link>

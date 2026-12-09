@@ -47,6 +47,8 @@ describe("decideAccess", () => {
       ["/live", "login"],
       ["/alerts", "login"],
       ["/orders", "login"],
+      ["/checkout", "login"],
+      ["/checkout/", "login"],
       ["/admin", "login"],
       ["/admin/users", "login"],
       ["/dashboard/", "login"],

@@ -13,7 +13,8 @@
     "live": "Live",
     "alerts": "Alerts",
     "cart": "Cart",
-    "cartCount": "Cart, {count} items"
+    "cartCount": "Cart, {count} items",
+    "orders": "Orders"
   },
   "LanguageSwitch": {
     "label": "Language",
@@ -256,5 +257,49 @@
     "vatNote": "incl. 19% VAT, plus shipping",
     "checkout": "Proceed to checkout",
     "loading": "Loading cart …"
+  },
+  "Checkout": {
+    "title": "Checkout",
+    "demoBanner": "Demo – no payment. Nothing is paid and nothing is delivered.",
+    "summary": "Your order",
+    "detailsTitle": "Delivery details",
+    "name": "Name",
+    "address": "Delivery address",
+    "email": "Email",
+    "quantityTimes": "{quantity} ×",
+    "total": "Total",
+    "submit": "Place order (demo)",
+    "submitting": "Sending …",
+    "empty": "Your cart is empty.",
+    "toShop": "Go to the shop",
+    "backToCart": "Back to the cart",
+    "errorInvalid": "Please check your input.",
+    "errorEmptyCart": "Your cart is empty.",
+    "errorUnknownProduct": "A product in your cart is no longer available. Please update your cart.",
+    "errorUnexpected": "The order could not be saved. Please try again later."
+  },
+  "Orders": {
+    "title": "My orders",
+    "empty": "You have no orders yet.",
+    "toShop": "Go to the shop",
+    "orderNumber": "Order no. {id}",
+    "details": "Details",
+    "itemCount": "{count} items",
+    "date": "Date",
+    "status": "Status",
+    "total": "Total",
+    "demoBanner": "Demo – no payment. This order was not paid and will not be delivered.",
+    "product": "Product",
+    "quantity": "Quantity",
+    "unitPrice": "Unit price",
+    "lineTotal": "Subtotal",
+    "items": "Items",
+    "customer": "Customer",
+    "shippingAddress": "Delivery address",
+    "backToList": "Back to orders",
+    "statusNew": "New",
+    "statusPaid": "Paid",
+    "statusShipped": "Shipped",
+    "statusCancelled": "Cancelled"
   }
 }
