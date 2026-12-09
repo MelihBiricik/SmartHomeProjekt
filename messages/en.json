@@ -11,7 +11,9 @@
     "shop": "Shop",
     "dashboard": "Dashboard",
     "live": "Live",
-    "alerts": "Alerts"
+    "alerts": "Alerts",
+    "cart": "Cart",
+    "cartCount": "Cart, {count} items"
   },
   "LanguageSwitch": {
     "label": "Language",
@@ -22,8 +24,26 @@
     "text": "ITSol SmartHome – school project of it.schule stuttgart"
   },
   "Home": {
-    "title": "ITSol SmartHome",
-    "subtitle": "The Next.js rewrite is in progress."
+    "badge": "IoT system for your home",
+    "titleLead": "Your home.",
+    "titleAccent": "Intelligently",
+    "titleRest": "connected.",
+    "intro": "With the ITSol SmartHome system you monitor temperature, humidity and air pressure in every room – live, precise and traceable over weeks. Just order the kit and get started.",
+    "ctaShop": "Go to the shop →",
+    "ctaDashboard": "Open live dashboard",
+    "overviewEyebrow": "System overview",
+    "overviewTitle": "From sensor to chart – everything from one source",
+    "overviewText": "Three components, one system: SmartSense measures, the SmartHome server stores, the web dashboard displays.",
+    "measureTitle": "1 · Measure",
+    "measureText": "The SmartHomeSensor (Adafruit Feather) records temperature, humidity and air pressure in every room – kitchen, bathroom, living room, garage or balcony.",
+    "storeTitle": "2 · Store",
+    "storeText": "The SmartHome server receives the data over Wi-Fi and writes it to a database, so your readings are kept for weeks and months.",
+    "evaluateTitle": "3 · Evaluate",
+    "evaluateText": "The live dashboard shows all rooms at a glance: current values, history charts and statistics with minimum, maximum and average.",
+    "teaserEyebrow": "SmartHome product line",
+    "teaserTitle": "As a kit or a download – right in the shop",
+    "teaserText": "SmartHomeServer, SmartHomeSensor and SmartHomeWeb: you find all components of the product line in our shop.",
+    "teaserCta": "View all products →"
   },
   "Dashboard": {
     "eyebrow": "Live dashboard",
@@ -212,5 +232,29 @@
     "temperature": "Temperature (°C)",
     "humidity": "Humidity (%)",
     "pressure": "Pressure (hPa)"
+  },
+  "Shop": {
+    "eyebrow": "Shop",
+    "title": "The SmartHome product line",
+    "subtitle": "Kits and downloads for your connected home.",
+    "includesLabel": "What's included",
+    "addToCart": "Add to cart",
+    "added": "{name} was added to the cart.",
+    "empty": "No products are available right now."
+  },
+  "Cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "toShop": "Go to the shop",
+    "product": "Product",
+    "quantity": "Quantity",
+    "price": "Price",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "remove": "Remove",
+    "total": "Total",
+    "vatNote": "incl. 19% VAT, plus shipping",
+    "checkout": "Proceed to checkout",
+    "loading": "Loading cart …"
   }
 }

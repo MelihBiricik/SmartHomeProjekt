@@ -7,6 +7,7 @@ describe("decideAccess", () => {
       ["/"],
       ["/shop"],
       ["/shop/cart"],
+      ["/cart"],
       ["/login"],
       ["/api/status"],
       ["/api/ingest"],
