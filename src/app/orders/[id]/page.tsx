@@ -11,15 +11,6 @@ import { formatDateTime, formatPrice } from "@/lib/format";
 import { isLocale, DEFAULT_LOCALE } from "@/i18n/config";
 import headStyles from "../../readings-head.module.css";
 import styles from "../orders.module.css";
-import type { Order } from "@/db/schema";
-
-type OrderStatus = Order["status"];
-const STATUS_KEYS: Record<OrderStatus, string> = {
-  new: "statusNew",
-  paid: "statusPaid",
-  shipped: "statusShipped",
-  cancelled: "statusCancelled",
-};
 
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
@@ -51,6 +42,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
   const t = await getTranslations("Orders");
+  const tStatus = await getTranslations("OrderStatus");
 
   return (
     <main>
@@ -67,7 +59,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           <dt>{t("date")}</dt>
           <dd>{formatDateTime(order.createdAt, locale)}</dd>
           <dt>{t("status")}</dt>
-          <dd>{t(STATUS_KEYS[order.status])}</dd>
+          <dd>{tStatus(order.status)}</dd>
           <dt>{t("customer")}</dt>
           <dd>
             {order.customerName} ({order.customerEmail})
