@@ -6,7 +6,6 @@ import { listOrdersForUser } from "@/lib/orders";
 import { isLocale, DEFAULT_LOCALE } from "@/i18n/config";
 import { formatDateTime, formatPrice } from "@/lib/format";
 import Link from "next/link";
-import type { Order } from "@/db/schema";
 import headStyles from "../readings-head.module.css";
 import styles from "./orders.module.css";
 import { z } from "zod";
@@ -28,14 +27,8 @@ export default async function OrdersPage() {
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
   const t = await getTranslations("Orders");
+  const tStatus = await getTranslations("OrderStatus");
   const list = listOrdersForUser(getDb(), userId);
-
-  const STATUS_KEYS: Record<Order["status"], string> = {
-    new: "statusNew",
-    paid: "statusPaid",
-    shipped: "statusShipped",
-    cancelled: "statusCancelled",
-  };
 
   return (
     <main>
@@ -61,7 +54,7 @@ export default async function OrdersPage() {
                 </Link>
                 <span>{formatDateTime(order.createdAt, locale)}</span>
                 <span>{t("itemCount", { count: order.itemCount })}</span>
-                <span>{t(STATUS_KEYS[order.status])}</span>
+                <span>{tStatus(order.status)}</span>
                 <b>{formatPrice(order.totalCents, locale)}</b>
               </li>
             ))}

@@ -193,7 +193,28 @@
     "errorThresholdNotFound": "The threshold or room no longer exists.",
     "offlineLabel": "Sensor counts as offline after (minutes)",
     "offlineHint": "Between {min} and {max} minutes without a reading.",
-    "errorOffline": "The offline timeout must be between {min} and {max} minutes."
+    "errorOffline": "The offline timeout must be between {min} and {max} minutes.",
+    "navOrders": "Orders",
+    "ordersTitle": "All orders",
+    "ordersEmpty": "No orders found.",
+    "ordersFilterLabel": "Filter by status",
+    "ordersFilterAll": "All",
+    "ordersColId": "No.",
+    "ordersColDate": "Date",
+    "ordersColCustomer": "Customer",
+    "ordersColUser": "User",
+    "ordersColItems": "Items",
+    "ordersColTotal": "Total",
+    "ordersColStatus": "Status",
+    "ordersColChange": "Change status",
+    "ordersNoUser": "(deleted)",
+    "ordersChangeTo": "Set status to",
+    "ordersChange": "Change",
+    "ordersUpdated": "Order {id} updated.",
+    "errorTransition": "This status change is not allowed.",
+    "ordersPrev": "Previous",
+    "ordersNext": "Next",
+    "ordersPageInfo": "Page {page} of {pages} ({total} orders)"
   },
   "Alerts": {
     "title": "Alerts",
@@ -296,10 +317,12 @@
     "items": "Items",
     "customer": "Customer",
     "shippingAddress": "Delivery address",
-    "backToList": "Back to orders",
-    "statusNew": "New",
-    "statusPaid": "Paid",
-    "statusShipped": "Shipped",
-    "statusCancelled": "Cancelled"
+    "backToList": "Back to orders"
+  },
+  "OrderStatus": {
+    "new": "New",
+    "paid": "Paid",
+    "shipped": "Shipped",
+    "cancelled": "Cancelled"
   }
 }

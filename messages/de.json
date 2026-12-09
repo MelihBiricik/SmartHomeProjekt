@@ -193,7 +193,28 @@
     "errorThresholdNotFound": "Der Grenzwert oder Raum existiert nicht mehr.",
     "offlineLabel": "Sensor gilt als offline nach (Minuten)",
     "offlineHint": "Zwischen {min} und {max} Minuten ohne Messwert.",
-    "errorOffline": "Der Offline-Zeitraum muss zwischen {min} und {max} Minuten liegen."
+    "errorOffline": "Der Offline-Zeitraum muss zwischen {min} und {max} Minuten liegen.",
+    "navOrders": "Bestellungen",
+    "ordersTitle": "Alle Bestellungen",
+    "ordersEmpty": "Keine Bestellungen gefunden.",
+    "ordersFilterLabel": "Nach Status filtern",
+    "ordersFilterAll": "Alle",
+    "ordersColId": "Nr.",
+    "ordersColDate": "Datum",
+    "ordersColCustomer": "Kunde",
+    "ordersColUser": "Benutzer",
+    "ordersColItems": "Artikel",
+    "ordersColTotal": "Summe",
+    "ordersColStatus": "Status",
+    "ordersColChange": "Status ändern",
+    "ordersNoUser": "(gelöscht)",
+    "ordersChangeTo": "Status setzen auf",
+    "ordersChange": "Ändern",
+    "ordersUpdated": "Bestellung {id} aktualisiert.",
+    "errorTransition": "Dieser Statuswechsel ist nicht erlaubt.",
+    "ordersPrev": "Zurück",
+    "ordersNext": "Weiter",
+    "ordersPageInfo": "Seite {page} von {pages} ({total} Bestellungen)"
   },
   "Alerts": {
     "title": "Alarme",
@@ -296,10 +317,12 @@
     "items": "Positionen",
     "customer": "Besteller",
     "shippingAddress": "Lieferadresse",
-    "backToList": "Zurück zu den Bestellungen",
-    "statusNew": "Neu",
-    "statusPaid": "Bezahlt",
-    "statusShipped": "Versendet",
-    "statusCancelled": "Storniert"
+    "backToList": "Zurück zu den Bestellungen"
+  },
+  "OrderStatus": {
+    "new": "Neu",
+    "paid": "Bezahlt",
+    "shipped": "Versendet",
+    "cancelled": "Storniert"
   }
 }

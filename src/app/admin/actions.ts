@@ -1,7 +1,16 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { z } from "zod";
 import { getDb } from "@/db/client";
+import { ORDER_STATUSES } from "@/db/schema";
+import {
+  InvalidStatusTransitionError,
+  OrderNotFoundError,
+  adminOrdersQuerySchema,
+  buildOrdersHref,
+  changeOrderStatus,
+} from "@/lib/admin-orders";
 import { requireAdmin } from "@/lib/require-admin";
 import {
   roomNameSchema,
@@ -126,4 +135,39 @@ export async function assignSensorRoomAction(formData: FormData): Promise<void> 
     failWith(SENSORS_PATH, error);
   }
   redirect(`${SENSORS_PATH}?saved=1`);
+}
+
+const changeOrderStatusSchema = z.object({
+  orderId: z.coerce.number().int().positive(),
+  status: z.enum(ORDER_STATUSES),
+});
+
+export async function changeOrderStatusAction(formData: FormData): Promise<void> {
+  await requireAdmin();
+
+  // Keeps the list's filter and page; junk values fall back to the defaults.
+  const list = adminOrdersQuerySchema.parse({
+    status: formData.get("filter") ?? undefined,
+    page: formData.get("page") ?? undefined,
+  });
+  const input = changeOrderStatusSchema.safeParse({
+    orderId: formData.get("orderId"),
+    status: formData.get("status"),
+  });
+  if (!input.success) {
+    redirect(buildOrdersHref({ ...list, error: "invalid" }));
+  }
+
+  try {
+    changeOrderStatus(getDb(), input.data.orderId, input.data.status);
+  } catch (error) {
+    if (error instanceof OrderNotFoundError) {
+      redirect(buildOrdersHref({ ...list, error: "notFound" }));
+    }
+    if (error instanceof InvalidStatusTransitionError) {
+      redirect(buildOrdersHref({ ...list, error: "transition" }));
+    }
+    throw error;
+  }
+  redirect(buildOrdersHref({ ...list, updated: input.data.orderId }));
 }
