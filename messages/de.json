@@ -11,7 +11,9 @@
     "shop": "Shop",
     "dashboard": "Dashboard",
     "live": "Live",
-    "alerts": "Alarme"
+    "alerts": "Alarme",
+    "cart": "Warenkorb",
+    "cartCount": "Warenkorb, {count} Artikel"
   },
   "LanguageSwitch": {
     "label": "Sprache",
@@ -22,8 +24,26 @@
     "text": "ITSol SmartHome – Schulprojekt der it.schule stuttgart"
   },
   "Home": {
-    "title": "ITSol SmartHome",
-    "subtitle": "Die Next.js-Neuentwicklung ist in Arbeit."
+    "badge": "IoT-System für Ihr Zuhause",
+    "titleLead": "Ihr Zuhause.",
+    "titleAccent": "Intelligent",
+    "titleRest": "vernetzt.",
+    "intro": "Mit dem SmartHome-System von ITSol überwachen Sie Temperatur, Luftfeuchtigkeit und Luftdruck in jedem Raum – live, präzise und über Wochen zurückverfolgbar. Einfach als Bausatz bestellen und loslegen.",
+    "ctaShop": "Zum WebShop →",
+    "ctaDashboard": "Live-Dashboard öffnen",
+    "overviewEyebrow": "System-Übersicht",
+    "overviewTitle": "Vom Sensor bis zum Diagramm – alles aus einer Hand",
+    "overviewText": "Drei Komponenten, ein System: SmartSense misst, der SmartHome-Server speichert, das Web-Dashboard zeigt an.",
+    "measureTitle": "1 · Messen",
+    "measureText": "Der SmartHomeSensor (Adafruit Feather) erfasst Temperatur, Luftfeuchtigkeit und Luftdruck in jedem Raum – Küche, Bad, Wohnzimmer, Garage oder Balkon.",
+    "storeTitle": "2 · Speichern",
+    "storeText": "Der SmartHome-Server empfängt die Daten per WLAN und schreibt sie in eine Datenbank – so bleiben Ihre Messwerte über Wochen und Monate erhalten.",
+    "evaluateTitle": "3 · Auswerten",
+    "evaluateText": "Das Live-Dashboard zeigt alle Räume auf einen Blick: aktuelle Werte, Verläufe als Diagramm und Statistiken mit Minimum, Maximum und Durchschnitt.",
+    "teaserEyebrow": "Produktreihe SmartHome",
+    "teaserTitle": "Als Bausatz oder Download – direkt im WebShop",
+    "teaserText": "SmartHomeServer, SmartHomeSensor und SmartHomeWeb: alle Komponenten der Produktreihe finden Sie in unserem WebShop.",
+    "teaserCta": "Alle Produkte ansehen →"
   },
   "Dashboard": {
     "eyebrow": "Live-Dashboard",
@@ -212,5 +232,29 @@
     "temperature": "Temperatur (°C)",
     "humidity": "Luftfeuchtigkeit (%)",
     "pressure": "Luftdruck (hPa)"
+  },
+  "Shop": {
+    "eyebrow": "WebShop",
+    "title": "Die SmartHome-Produktreihe",
+    "subtitle": "Bausätze und Downloads für Ihr vernetztes Zuhause.",
+    "includesLabel": "Lieferumfang",
+    "addToCart": "In den Warenkorb",
+    "added": "{name} wurde zum Warenkorb hinzugefügt.",
+    "empty": "Aktuell sind keine Produkte verfügbar."
+  },
+  "Cart": {
+    "title": "Warenkorb",
+    "empty": "Ihr Warenkorb ist leer.",
+    "toShop": "Zum WebShop",
+    "product": "Produkt",
+    "quantity": "Menge",
+    "price": "Preis",
+    "decrease": "Menge verringern",
+    "increase": "Menge erhöhen",
+    "remove": "Entfernen",
+    "total": "Gesamtsumme",
+    "vatNote": "inkl. 19 % MwSt., zzgl. Versand",
+    "checkout": "Zur Kasse gehen",
+    "loading": "Warenkorb wird geladen …"
   }
 }

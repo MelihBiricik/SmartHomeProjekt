@@ -96,6 +96,14 @@ describe("seedDatabase", () => {
     });
   });
 
+  it("no product description claims to send commands to devices", () => {
+    const db = createDb(":memory:");
+    seedDatabase(db, now);
+    for (const product of db.select().from(products).all()) {
+      expect(product.descriptionDe).not.toMatch(/befehle/i);
+      expect(product.descriptionEn).not.toMatch(/commands/i);
+    }
+  });
   it("seeds tags and includes in de and en for all 5 products", () => {
     const db = createDb(":memory:");
     seedDatabase(db, now);

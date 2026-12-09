@@ -127,9 +127,9 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     nameDe: "SmartHomeWeb",
     nameEn: "SmartHomeWeb",
     descriptionDe:
-      "Das Web-Dashboard für Ihren Browser: Wetterdaten anzeigen, Historie durchsuchen, Alarmierung einrichten und Befehle an Geräte senden – von jedem Gerät im Heimnetz.",
+      "Das Web-Dashboard für Ihren Browser: Wetterdaten anzeigen, Historie durchsuchen, Alarmierung einrichten – von jedem Gerät im Heimnetz.",
     descriptionEn:
-      "The web dashboard for your browser: view weather data, browse the history, set up alerts and send commands to devices, from any device on your home network.",
+      "The web dashboard for your browser: view weather data, browse the history, set up alerts, from any device on your home network.",
   },
   {
     slug: "komplett",

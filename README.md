@@ -132,7 +132,7 @@ response.EnsureSuccessStatusCode();
 
 ### Zugriffsschutz
 
-- Öffentlich: `/`, `/shop`, `/login`, `/api/status`, `/api/ingest` (eigene Schlüsselprüfung) und `/api/auth/*`.
+- Öffentlich: `/`, `/shop`, `/cart`, `/login`, `/api/status`, `/api/ingest` (eigene Schlüsselprüfung) und `/api/auth/*`.
 - Alle anderen `/api/*`-Routen liefern ohne Anmeldung `401`.
 - `/dashboard`, `/live`, `/alerts`, `/orders` und `/admin` leiten ohne Anmeldung auf `/login` um.
 - `/admin` und `/api/admin/*` sind nur für die Rolle `admin` erreichbar (sonst `403`).

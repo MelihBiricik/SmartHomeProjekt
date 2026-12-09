@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import LanguageSwitch from "./LanguageSwitch";
+import { CartLink } from "./CartLink";
 import styles from "./Header.module.css";
 import { auth } from "@/auth";
 import { logout } from "@/app/login/actions";
@@ -35,6 +36,7 @@ export async function Header() {
           ))}
         </nav>
         <LanguageSwitch />
+        <CartLink />
         <div className={styles.account}>
           {session?.user ? (
             <>

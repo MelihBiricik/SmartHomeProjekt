@@ -10,6 +10,7 @@ export function matchesPrefix(pathname: string, prefix: string): boolean {
 export const PUBLIC_EXACT: readonly string[] = ["/"];
 export const PUBLIC_PREFIXES = [
   "/shop",
+  "/cart",
   "/login",
   "/api/status",
   "/api/ingest",
