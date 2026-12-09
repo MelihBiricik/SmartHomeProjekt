@@ -85,7 +85,11 @@ function remove(productId: number): void {
   writeCart(removeFromCart(readCart(), productId));
 }
 
+function clear(): void {
+  writeCart([]);
+}
+
 export function useCart() {
   const cart = useSyncExternalStore(subscribe, readCart, () => EMPTY_CART);
-  return { cart, count: cartCount(cart), add, setQuantity, remove };
+  return { cart, count: cartCount(cart), add, setQuantity, remove, clear };
 }

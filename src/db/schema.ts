@@ -96,6 +96,7 @@ export const orders = sqliteTable("orders", {
   userId: integer("user_id").references(() => users.id, { onDelete: "set null" }),
   customerName: text("customer_name").notNull(),
   customerEmail: text("customer_email").notNull(),
+  customerAddress: text("customer_address").notNull().default(""),
   status: text("status", { enum: ORDER_STATUSES }).notNull().default("new"),
   totalCents: integer("total_cents").notNull(),
   createdAt: integer("created_at").notNull(),
@@ -111,6 +112,7 @@ export const orderItems = sqliteTable("order_items", {
     .references(() => products.id, { onDelete: "restrict" }),
   quantity: integer("quantity").notNull(),
   unitPriceCents: integer("unit_price_cents").notNull(),
+  productName: text("product_name").notNull().default(""),
 });
 
 export const settings = sqliteTable("settings", {
