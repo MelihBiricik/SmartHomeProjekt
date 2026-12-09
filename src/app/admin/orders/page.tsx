@@ -20,7 +20,7 @@ import styles from "./admin-orders.module.css";
 
 const ERROR_KEYS: Record<string, string> = {
   invalid: "errorInvalid",
-  notFound: "errorNotFound",
+  notFound: "ordersErrorNotFound",
   transition: "errorTransition",
 };
 
