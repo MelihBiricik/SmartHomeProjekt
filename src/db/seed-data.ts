@@ -38,13 +38,13 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     tagEn: "Software · Download",
     includesDe: [
       "Server-Software für Windows (Download)",
-      "Datenbank-Skript (MySQL)",
+      "Datenbank-Skript",
       "Ausführliche Installationsanleitung",
       "Kostenlose Updates für 12 Monate",
     ],
     includesEn: [
       "Server software for Windows (download)",
-      "Database script (MySQL)",
+      "Database script",
       "Detailed installation guide",
       "Free updates for 12 months",
     ],
@@ -52,9 +52,9 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     nameDe: "SmartHomeServer",
     nameEn: "SmartHomeServer",
     descriptionDe:
-      "Die Server-Applikation empfängt die Daten Ihrer Sensoren per WLAN und speichert sie in einer MySQL-Datenbank. Mit WPF-Oberfläche, Multi-Threading und integrierter MockUp-Funktion zum Testen.",
+      "Die Server-Applikation empfängt die Daten Ihrer Sensoren per WLAN und speichert sie in einer Datenbank. Mit WPF-Oberfläche, Multi-Threading und integrierter MockUp-Funktion zum Testen.",
     descriptionEn:
-      "The server application receives your sensors' data over Wi-Fi and stores it in a MySQL database. With a WPF interface, multi-threading and a built-in mock-up mode for testing.",
+      "The server application receives your sensors' data over Wi-Fi and stores it in a database. With a WPF interface, multi-threading and a built-in mock-up mode for testing.",
   },
   {
     slug: "sensor",
