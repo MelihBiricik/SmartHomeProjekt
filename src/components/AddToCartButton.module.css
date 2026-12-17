@@ -1,0 +1,31 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.button {
+  background: #026773;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #024959;
+}
+
+.button:focus-visible {
+  outline: 2px solid #024959;
+  outline-offset: 2px;
+}
+
+.status {
+  font-size: 13px;
+  color: #5d7378;
+  min-height: 20px;
+}

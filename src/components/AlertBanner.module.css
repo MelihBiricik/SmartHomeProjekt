@@ -1,0 +1,31 @@
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin: 16px 0;
+  border-radius: 10px;
+  background: #fdeceb;
+  color: #b3261e;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.banner a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin: 16px 0;
+  border-radius: 10px;
+  background: #f9e6e6;
+  color: #b03a3a;
+  font-size: 13px;
+}

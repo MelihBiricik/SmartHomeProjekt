@@ -1,0 +1,12 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  height: 300px;
+}
+
+.empty {
+  color: #5d7378;
+  text-align: center;
+  padding: 80px 0;
+  font-size: 14px;
+}
