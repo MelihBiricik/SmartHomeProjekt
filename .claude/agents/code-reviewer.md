@@ -9,12 +9,12 @@ Review the current changes against the base branch: `BASE=$(python3 .claude/scri
 
 ## Check
 - **Gate:** `.claude/scripts/check.sh` exits 0 (lint, typecheck, tests, build). Anything red = finding (blocking).
-- **Acceptance criteria:** every point of the issue is done, and nothing unrelated was changed. Legacy files (`app.js`, `server.js`, `seed.js`, `public/`, `tests/`, `smartHomeNeue.sql`) are untouched unless the issue is #23.
+- **Acceptance criteria:** every point of the issue is done, and nothing unrelated was changed.
 - **Auth (blocking):** every new page or route handler is covered by the protection in `src/proxy.ts` (or checks the session itself), unless it is explicitly public (`/`, `/shop`, `/login`, `/api/status`, `/api/ingest`). Admin pages and admin APIs check the `admin` role. Before #14 is merged, list each new route that will need protection, without blocking.
 - **Input validation (blocking):** every query parameter, body and route param goes through a zod schema with defaults and min/max clamping; invalid input gives 400, never a 500 or `NaN` in a query.
 - **SQL safety (blocking):** only the Drizzle query builder. Run `git diff $BASE...HEAD | grep -nE '^\+.*(sql\.raw|\.exec\(|\.prepare\(|(SELECT|INSERT|UPDATE|DELETE) )'` and check every hit; the `sql` tag is fine only with interpolated values.
 - **XSS and secrets (blocking):** no `dangerouslySetInnerHTML`, `eval` or `new Function`; no secrets or keys in code; `process.env` only in `src/lib/env.ts`; error responses come from `apiError` and expose no stack traces or SQL.
-- **API contract:** route handlers are thin (zod → query function in `src/lib/` that takes `db` first → `NextResponse.json`). Behaviour ported from the legacy app is preserved (rooms without sensors/readings in "latest", sensors without a room, bucketed history, live window). A new or changed endpoint is in the README API table.
+- **API contract:** route handlers are thin (zod → query function in `src/lib/` that takes `db` first → `NextResponse.json`). The documented API behaviour is preserved (rooms without sensors/readings in "latest", sensors without a room, bucketed history, live window). A new or changed endpoint is in the README API table.
 - **i18n:** no hard-coded UI strings in components; every new key exists in **both** `messages/de.json` and `messages/en.json`. Run `node -e` or `jq` to compare the key sets if messages changed. Numbers, dates and prices go through the locale-aware helpers.
 - **Types and React:** no `any`, no `@ts-ignore`/`@ts-expect-error` without a reason, no non-null `!` on data that can be missing. `"use client"` only where needed; effects clean up their timers; client `fetch` errors are caught and shown.
 - **English code:** identifiers and comments are English.

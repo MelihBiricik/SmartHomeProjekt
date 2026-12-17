@@ -12,7 +12,7 @@ You handle a single Taskboard issue. You are Claude (Sonnet): you write the spec
 Code and comments are **English**; UI texts go into `messages/de.json` (German) and `messages/en.json` (English) under the same keys. Commit messages and PR texts are English. Follow the rules in CLAUDE.md (zod input, Drizzle only, `apiError`, `env.ts`, auth, no `dangerouslySetInnerHTML`). Never ask the user anything. Never read `.env*` files (except `.env.example`) or `.claude/settings.local.json`; tests never need a real database file (`createDb(":memory:")`). Never commit with `--no-verify`.
 
 ## A) New issue (`Implement issue #<n>`)
-1. `python3 .claude/scripts/taskboard.py show <n>`, then read CLAUDE.md, the closing comments of the issues it depends on, and the files the issue touches. For a port, read the legacy source it names (`app.js`, `seed.js`, `public/js/*.js`).
+1. `python3 .claude/scripts/taskboard.py show <n>`, then read CLAUDE.md, the closing comments of the issues it depends on, and the files the issue touches.
 2. **Design decision needed?** (DB schema beyond the issue text, UX/layout, what a page shows, shop prices/products) → `taskboard.py comment <n> "<question + options>"`, `taskboard.py label <n> needs-design`, `taskboard.py move <n> "To Do"`, report `parked`, stop.
 3. `taskboard.py branch <n>` (branches from the base branch, see `taskboard.py base`).
 4. New dependencies the issue names (e.g. `drizzle-orm better-sqlite3 zod next-intl`) → `npm install <pkg>` yourself before generating code, and check their real API in `node_modules/<pkg>` (README, `.d.ts`) so the spec names functions that exist.

@@ -12,7 +12,7 @@ Agents run in the background: after starting one, **wait for its report (Yield)*
 
 ## 0. Pick
 - Argument given → that issue. Otherwise `taskboard.py next`. `EMPTY: …` → report "queue empty" and stop (in `/loop`, end the loop).
-- `git status --short` must be empty and the branch must be the base branch (`taskboard.py base`; `rewrite/nextjs` until #23); otherwise stop and report.
+- `git status --short` must be empty and the branch must be the base branch (`taskboard.py base`); otherwise stop and report.
 - `taskboard.py move <n> "In progress"`
 
 ## 1. Implement (issue-runner: Sonnet + free models)

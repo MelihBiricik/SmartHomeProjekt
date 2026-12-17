@@ -29,9 +29,8 @@ import time
 REPO = "MelihBiricik/SmartHomeProjekt"
 OWNER = "MelihBiricik"
 PROJECT_NUM = "7"
-# Branch that issue branches start from and PRs merge into. "rewrite/nextjs" until #23 merges the
-# Next.js rewrite; then set it back to "main".
-BASE_BRANCH = "rewrite/nextjs"
+# Branch that issue branches start from and PRs merge into.
+BASE_BRANCH = "main"
 BOARD_FIELDS = ("Status", "Priority", "Size")
 LABELS = {"needs-design": ("d93f0b", "Needs a design decision by Claude/the user before coding")}
 NEVER_COMMIT = (".claude/settings.local.json", ".env", ".DS_Store", ".pem", ".key", ".p12", "id_rsa", "id_ed25519")

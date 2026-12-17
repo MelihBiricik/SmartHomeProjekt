@@ -8,7 +8,7 @@ description: Turn a feature request, refactoring goal or bug list for SmartHomeP
 Planning is Claude's job (main session). Output goes onto the board with `python3 .claude/scripts/taskboard.py create`.
 
 ## Steps
-1. **Understand:** read CLAUDE.md, the relevant files (`src/db/schema.ts`, `src/lib/`, `src/app/`; the legacy `app.js`/`public/js/` when porting) and `taskboard.py list`, so you don't duplicate open cards.
+1. **Understand:** read CLAUDE.md, the relevant files (`src/db/schema.ts`, `src/lib/`, `src/app/`) and `taskboard.py list`, so you don't duplicate open cards.
 2. **Decide what you can:** endpoint paths, zod query parameters (defaults + limits), English function names, response shape, i18n keys, public or protected, which existing pattern to copy (`new-feature` skill). Anything the user must decide (DB schema, what a page shows, layout, shop products/prices) becomes its own issue labelled `needs-design`, with the options written out.
 3. **Cut:** one issue = one deliverable the free models can do in one go (about 1 route + its tests, or 1 page/component, or one bug fix). Order the dependencies: schema before API, API (+ tests + README) before frontend, and `needs-design` before what depends on it. Mention "Depends on #n" in the body.
 4. **Create** each issue with this body template:
